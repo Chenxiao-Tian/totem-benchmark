@@ -1,0 +1,78 @@
+name: Continuous validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Verify (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Prepare validation output
+        id: prepare
+        run: |
+          mkdir -p "$RUNNER_TEMP/totem-ci"
+          printf 'TOTEM_CI_DIR=%s\n' "$RUNNER_TEMP/totem-ci" >> "$GITHUB_ENV"
+
+      - name: Run unit and integration tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$TOTEM_CI_DIR/unittest.log"
+
+      - name: Check every catalog-order module subset
+        run: |
+          set -euo pipefail
+          python scripts/verify_combinations.py --out "$TOTEM_CI_DIR/combinations.json" 2>&1 | tee "$TOTEM_CI_DIR/combinations.log"
+
+      - name: Install the package
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          python -m pip install --no-deps . 2>&1 | tee "$TOTEM_CI_DIR/install.log"
+
+      - name: Verify the installed CLI outside the checkout
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          python scripts/smoke_installed.py --out "$TOTEM_CI_DIR/installed-smoke" 2>&1 | tee "$TOTEM_CI_DIR/installed-smoke.log"
+
+      - name: Preserve validation results
+        if: always() && !cancelled() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: validation-python-${{ matrix.python-version }}-${{ github.run_attempt }}
+          path: ${{ env.TOTEM_CI_DIR }}
+          if-no-files-found: warn
+          retention-days: 7
