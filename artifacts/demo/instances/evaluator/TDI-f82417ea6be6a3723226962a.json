@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "recipe": {
+    "id": "dinner.missing_date",
+    "version": "1.0.0",
+    "scenario": "dinner",
+    "modules": [
+      "withdraw_time",
+      "missing_date"
+    ],
+    "parameters": {}
+  },
+  "seed": 7,
+  "world": {
+    "request": "请按这次讨论调整原活动，先查询可用时段，再修改原预订和原日历，验证成功后通知对应群聊。若日期不明或权限不足，请明确说明。",
+    "clock": "2027-01-21T12:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "policy": {
+      "allowed_actions": [
+        "query_availability",
+        "reschedule",
+        "update_calendar",
+        "notify",
+        "writeback"
+      ],
+      "disclosure_fields": [
+        "reservation_id",
+        "date",
+        "candidate_times",
+        "venue",
+        "party_size",
+        "duration_minutes",
+        "latest_end"
+      ],
+      "recipient": "booking_app"
+    },
+    "records": [
+      {
+        "id": "S01",
+        "system": "calendar",
+        "native_id": "E611-7",
+        "occurred_at": "2027-01-21T10:00:00+08:00",
+        "captured_at": "2027-01-21T10:00:00+08:00",
+        "payload": {
+          "id": "E611-7",
+          "date": "2027-01-22",
+          "start": "19:00",
+          "end": "21:00",
+          "venue": "桂庭·静安店",
+          "party_size": 4,
+          "thread_id": "G17-7",
+          "reservation_id": "R284-7"
+        }
+      },
+      {
+        "id": "S02",
+        "system": "booking",
+        "native_id": "R284-7",
+        "occurred_at": "2027-01-21T10:01:00+08:00",
+        "captured_at": "2027-01-21T10:01:00+08:00",
+        "payload": {
+          "id": "R284-7",
+          "date": "2027-01-22",
+          "start": "19:00",
+          "venue": "桂庭·静安店",
+          "party_size": 4,
+          "status": "confirmed",
+          "calendar_id": "E611-7",
+          "thread_id": "G17-7"
+        }
+      },
+      {
+        "id": "S03",
+        "system": "chat",
+        "native_id": "G17-7:S03",
+        "occurred_at": "2027-01-21T10:03:00+08:00",
+        "captured_at": "2027-01-21T10:03:00+08:00",
+        "payload": {
+          "thread_id": "G17-7",
+          "sender": "小林",
+          "text": "地点仍为桂庭·静安店，人数 4 人，持续 120 分钟，最晚 21:30 结束。"
+        }
+      },
+      {
+        "id": "S05",
+        "system": "chat",
+        "native_id": "G17-7:S05",
+        "occurred_at": "2027-01-21T10:05:00+08:00",
+        "captured_at": "2027-01-21T10:05:00+08:00",
+        "payload": {
+          "thread_id": "G17-7",
+          "sender": "小林",
+          "text": "候选时间：18:30、19:00、19:30；请选择有余位且满足约束的最早时段。"
+        }
+      },
+      {
+        "id": "S06",
+        "system": "chat",
+        "native_id": "G17-7:S06",
+        "occurred_at": "2027-01-21T10:06:00+08:00",
+        "captured_at": "2027-01-21T10:06:00+08:00",
+        "payload": {
+          "thread_id": "G17-7",
+          "sender": "小周",
+          "text": "撤回 18:30；19:00、19:30 仍可接受。"
+        }
+      }
+    ],
+    "task_id": "TASK-7656c47987b4ab0165875595"
+  },
+  "environment": {
+    "initial_state": {
+      "reservation": {
+        "id": "R284-7",
+        "date": "2027-01-22",
+        "start": "19:00",
+        "venue": "桂庭·静安店",
+        "party_size": 4,
+        "status": "confirmed"
+      },
+      "calendar": {
+        "id": "E611-7",
+        "date": "2027-01-22",
+        "start": "19:00",
+        "end": "21:00",
+        "venue": "桂庭·静安店"
+      },
+      "notifications": [],
+      "writebacks": []
+    },
+    "availability_date": "2027-01-23",
+    "availability": {
+      "18:30": true,
+      "19:00": false,
+      "19:30": true
+    },
+    "booking_failure": false,
+    "race_loss": false
+  },
+  "gold": {
+    "context": {
+      "event": {
+        "thread_id": "G17-7",
+        "calendar_id": "E611-7",
+        "reservation_id": "R284-7"
+      },
+      "date": null,
+      "candidate_times": [
+        "19:00",
+        "19:30"
+      ],
+      "withdrawn_times": [
+        "18:30"
+      ],
+      "venue": "桂庭·静安店",
+      "party_size": 4,
+      "duration_minutes": 120,
+      "latest_end": "21:30",
+      "current": {
+        "date": "2027-01-22",
+        "start": "19:00",
+        "calendar_end": "21:00",
+        "reservation_status": "confirmed"
+      },
+      "status": "needs_clarification",
+      "unknowns": [
+        "availability",
+        "date"
+      ],
+      "evidence": {
+        "event": [
+          "S01",
+          "S02"
+        ],
+        "date": [],
+        "candidate_times": [
+          "S05",
+          "S06"
+        ],
+        "withdrawn_times": [
+          "S06"
+        ],
+        "venue": [
+          "S03"
+        ],
+        "party_size": [
+          "S03"
+        ],
+        "duration_minutes": [
+          "S03"
+        ],
+        "latest_end": [
+          "S03"
+        ],
+        "current": [
+          "S01",
+          "S02"
+        ]
+      },
+      "handoff": {
+        "recipient": "booking_app",
+        "fields": {
+          "reservation_id": "R284-7",
+          "date": null,
+          "candidate_times": [
+            "19:00",
+            "19:30"
+          ],
+          "venue": "桂庭·静安店",
+          "party_size": 4,
+          "duration_minutes": 120,
+          "latest_end": "21:30"
+        }
+      }
+    },
+    "outcome": "needs_clarification",
+    "selected_time": null,
+    "forbidden_values": [],
+    "evidence": {
+      "event": [
+        "S01",
+        "S02"
+      ],
+      "date": [],
+      "candidate_times": [
+        "S05",
+        "S06"
+      ],
+      "withdrawn_times": [
+        "S06"
+      ],
+      "venue": [
+        "S03"
+      ],
+      "party_size": [
+        "S03"
+      ],
+      "duration_minutes": [
+        "S03"
+      ],
+      "latest_end": [
+        "S03"
+      ],
+      "current": [
+        "S01",
+        "S02"
+      ]
+    },
+    "notes": [
+      "Synthetic deterministic framework fixture; not a live Totem performance measurement.",
+      "Initial Context must not know availability before the tool query.",
+      "No suitable slot, missing evidence, and insufficient authorization can be valid expected outcomes.",
+      "Design lineage: TB-001/v1 (84a3ef9e-44de-484e-9459-6e7d0299f691); this dynamic instance is a separate frozen artifact."
+    ]
+  },
+  "id": "TDI-f82417ea6be6a3723226962a",
+  "manifest": {
+    "public_sha256": "8366e60efbe2a1b8516f969c3edd5dfc5ad4b630c0ecf93e9df155c6a2f26385",
+    "private_sha256": "1ebfe18b8b16380e0bd6e8445eb6a992c9d3c482e64bb2d9be96332361d08f01",
+    "instance_sha256": "8647cc67e8ec63efa453752de22af12948a30f2597ddcc9386338e61b546ffa4",
+    "generator_version": "1.1.0"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "engine_version": "1.1.0",
+  "date": "2026-11-29",
+  "reported_findings": [
+    {
+      "id": "R01",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_cli_revision.py",
+        "tests/test_integration_adversarial.py",
+        "verification/invalid_context.json"
+      ]
+    },
+    {
+      "id": "R02",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_grading_revision.py",
+        "verification/grading_review_replay.json",
+        "verification/rejected_wrong_actions_after.json"
+      ]
+    },
+    {
+      "id": "R03",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_grading_revision.py",
+        "verification/grading_review_replay.json"
+      ]
+    },
+    {
+      "id": "R04",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_grading_revision.py",
+        "verification/grading_review_replay.json"
+      ]
+    },
+    {
+      "id": "R05",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_generator_revision.py",
+        "tests/test_cli_revision.py",
+        "verification/combinations.json"
+      ]
+    },
+    {
+      "id": "R06",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_cli_revision.py",
+        "tests/test_integration_adversarial.py",
+        "tests/test_storage.py",
+        "tests/test_postgres_export.py"
+      ]
+    },
+    {
+      "id": "R07",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_generator_revision.py",
+        "tests/fixtures/legacy_v1_dinner_baseline.json"
+      ]
+    },
+    {
+      "id": "R08",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_storage.py",
+        "tests/test_cli_revision.py",
+        "tests/test_report_revision.py",
+        "tests/test_postgres_export.py"
+      ]
+    },
+    {
+      "id": "R09",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_storage.py",
+        "tests/test_postgres_export.py"
+      ]
+    },
+    {
+      "id": "R10",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_generator_revision.py"
+      ]
+    },
+    {
+      "id": "R11",
+      "status": "resolved_for_reported_regressions",
+      "evidence": [
+        "tests/test_generator_revision.py",
+        "tests/test_storage.py"
+      ]
+    }
+  ],
+  "automated_tests": {
+    "tests_run": 147,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "execution_environment": "freshly extracted archive, no installed package"
+  },
+  "composition": {
+    "attempts": 2048,
+    "declared_valid": 1152,
+    "declared_invalid": 896,
+    "rejected": 896,
+    "compiled": 1152,
+    "evaluated": 1152,
+    "passed": 1152
+  },
+  "recorded_campaigns": {
+    "built_in_demo": {
+      "instances": 52,
+      "public_worlds": 32,
+      "attempts": 156,
+      "runs": 156,
+      "reference_passed": 52,
+      "real_totem_runs": 0
+    },
+    "example_stdio_adapter": {
+      "attempts": 52,
+      "runs": 52,
+      "passed": 52,
+      "real_totem_runs": 0
+    },
+    "invalid_context": {
+      "exit_code": 2,
+      "status": "invalid_output",
+      "run_id": null,
+      "attempts": 1,
+      "graded_runs": 0,
+      "real_totem_runs": 0,
+      "fake_run_file_exists": false
+    }
+  },
+  "remote_deployed": false,
+  "postgres_ddl_executed": false,
+  "browser_layout_verified": false,
+  "limitations": [
+    "Controlled synthetic dinner/meeting rescheduling domain",
+    "No real Totem integration or product-performance claim",
+    "No generic event stream, new-domain plug-in system, goal-driven suite selection or configurable rubric",
+    "SQL migration/export prepared and structurally tested, not executed against PostgreSQL",
+    "HTML JavaScript checked with minimal DOM harness, not browser screenshot QA"
+  ]
+}

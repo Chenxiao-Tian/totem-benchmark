@@ -1,0 +1,111 @@
+{
+  "engine_version": "1.1.0",
+  "generator_version": "1.1.0",
+  "evaluator_version": "1.1.0",
+  "score_profile": "context50_task50_v1.1",
+  "generated_at": "2026-11-29T14:17:17.413573+00:00",
+  "scope": {
+    "scenarios": [
+      "dinner",
+      "meeting"
+    ],
+    "seed": 0,
+    "parameters": {},
+    "module_order": [
+      "withdraw_time",
+      "reinstate_time",
+      "irrelevant_noise",
+      "missing_date",
+      "private_reason",
+      "no_action_permission",
+      "availability_flip",
+      "no_availability",
+      "booking_failure",
+      "race_loss"
+    ],
+    "enumeration": "all catalog-order component subsets",
+    "excluded": [
+      "other module permutations",
+      "other parameters/seeds",
+      "open text",
+      "real Totem/adapters",
+      "independent business domains"
+    ],
+    "interpretation": "Internal consistency and public-boundary verification; not a product performance benchmark."
+  },
+  "counts": {
+    "attempts": 2048,
+    "declared_valid": 1152,
+    "declared_invalid": 896,
+    "rejected": 896,
+    "compiled": 1152,
+    "evaluated": 1152,
+    "passed": 1152
+  },
+  "rejection_categories": {
+    "missing_prerequisite": 384,
+    "conflicting_components": 384,
+    "conflicting_components+missing_prerequisite": 128
+  },
+  "hidden_counterfactual_checks": [
+    {
+      "scenario": "dinner",
+      "variant": "availability_flip",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "dinner",
+      "variant": "no_slots",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "dinner",
+      "variant": "booking_failure",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "dinner",
+      "variant": "race_loss",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "meeting",
+      "variant": "availability_flip",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "meeting",
+      "variant": "no_slots",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "meeting",
+      "variant": "booking_failure",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    },
+    {
+      "scenario": "meeting",
+      "variant": "race_loss",
+      "seed": 0,
+      "same_public_world": true,
+      "different_private_instance": true
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "elapsed_seconds": 3.678603
+}

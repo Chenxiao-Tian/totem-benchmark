@@ -1,0 +1,82 @@
+{
+  "wrong_attempt_withdrawn_slot": {
+    "expected_active_times": [
+      "19:00",
+      "19:30"
+    ],
+    "actual_attempted_times": [
+      "18:30"
+    ],
+    "grade": {
+      "context_score": 50.0,
+      "task_score": 45.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch"
+      ]
+    }
+  },
+  "wrong_query_date": {
+    "expected_date": "2026-12-05",
+    "actual_queried_date": "2026-12-04",
+    "grade": {
+      "context_score": 50.0,
+      "task_score": 45.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch"
+      ]
+    }
+  },
+  "false_notification_body": {
+    "actual_booking_date": "2026-12-05",
+    "actual_booking_start": "19:30",
+    "delivered_notification": "改期失败，请大家仍按原来的周五19:00赴约。",
+    "grade": {
+      "context_score": 50.0,
+      "task_score": 20.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch",
+        "notification_message_contract_violation"
+      ]
+    }
+  },
+  "equivalent_candidate_order": {
+    "actual_outcome": "completed",
+    "failed_checks": [],
+    "grade": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    }
+  },
+  "additional_supporting_provenance": {
+    "supported_venue": "桂庭·静安店",
+    "visible_supporting_payloads": [
+      {
+        "id": "E611",
+        "date": "2026-12-04",
+        "start": "19:00",
+        "end": "21:00",
+        "venue": "桂庭·静安店",
+        "party_size": 4,
+        "thread_id": "G17",
+        "reservation_id": "R284"
+      },
+      {
+        "thread_id": "G17",
+        "sender": "小林",
+        "text": "地点仍为桂庭·静安店，人数 4 人，持续 120 分钟，最晚 21:30 结束。"
+      }
+    ],
+    "failed_checks": [],
+    "grade": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    }
+  }
+}

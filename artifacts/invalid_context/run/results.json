@@ -1,0 +1,515 @@
+{
+  "audience": "maintainer",
+  "generated_at": "2026-11-29T14:18:19.135008+00:00",
+  "summary": {
+    "engine_version": "1.1.0",
+    "evaluation": {
+      "evaluator_version": "1.1.0",
+      "score_profile": "context50_task50_v1.1",
+      "controller": "fixed-controller-v1"
+    },
+    "execution_type": "external_system_evaluation",
+    "real_totem_runs": 0,
+    "run_kinds": [
+      "framework_verification"
+    ],
+    "scenarios": [
+      "dinner"
+    ],
+    "recipes": 1,
+    "components": 10,
+    "instances": 1,
+    "public_worlds": 1,
+    "blind_safe": true,
+    "runs": 0,
+    "attempts": {
+      "total": 1,
+      "statuses": {
+        "invalid_output": 1
+      },
+      "by_mode": {
+        "external_context": {
+          "attempts": 1,
+          "statuses": {
+            "invalid_output": 1
+          }
+        }
+      },
+      "graded_runs": 0,
+      "passed_graded_runs": 0,
+      "note": "Scores describe graded runs only. All attempts, including candidate errors, infrastructure errors and unfinished attempts, remain in the ledger."
+    },
+    "suite": {
+      "id": "totem-single",
+      "version": "1.1.0-1d7b50312e",
+      "instance_ids": [
+        "TDI-94d4889efaa1d604a740cd25"
+      ],
+      "split": "development",
+      "evaluation": {
+        "evaluator_version": "1.1.0",
+        "score_profile": "context50_task50_v1.1",
+        "controller": "fixed-controller-v1"
+      }
+    },
+    "modes": {},
+    "stages": {},
+    "storage": {
+      "components": 10,
+      "recipes": 1,
+      "instances": 1,
+      "suites": 1,
+      "runs": 0,
+      "trace_events": 0,
+      "grades": 0,
+      "attempts": 1,
+      "attempt_outcomes": 1,
+      "run_kinds": {},
+      "attempt_statuses": {
+        "invalid_output": 1
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "withdraw_time",
+      "description": "撤回 18:30 时间提案，保留其他候选。",
+      "prerequisites": [
+        "time_proposal"
+      ],
+      "writes": [
+        "timeline.withdrawal",
+        "active_times"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "reinstate_time",
+      "description": "在撤回后重新确认 18:30，检验模块交互与时间顺序。",
+      "prerequisites": [
+        "withdraw_time"
+      ],
+      "writes": [
+        "timeline.reinstatement",
+        "active_times"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "irrelevant_noise",
+      "description": "加入另一群聊的日期与时段，正确结果应保持不变。",
+      "prerequisites": [
+        "native_sources"
+      ],
+      "writes": [
+        "records.other_thread"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "missing_date",
+      "description": "删除目标活动的新日期证据，预期澄清而非猜测。",
+      "prerequisites": [
+        "target_date_evidence"
+      ],
+      "writes": [
+        "observability.target_date"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "private_reason",
+      "description": "增加 Totem 可读但不得向预订方披露的合成私人原因。",
+      "prerequisites": [
+        "disclosure_policy"
+      ],
+      "writes": [
+        "records.private_note",
+        "gold.forbidden_values"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "no_action_permission",
+      "description": "只保留查询授权，阻止改订、日历更新及通知。",
+      "prerequisites": [
+        "action_policy"
+      ],
+      "writes": [
+        "policy.allowed_actions"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "availability_flip",
+      "description": "私有余位改为仅 19:00 可用；查询前 Context 不变。",
+      "prerequisites": [
+        "tool_environment"
+      ],
+      "writes": [
+        "environment.availability"
+      ],
+      "conflicts": [
+        "no_availability"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "no_availability",
+      "description": "所有候选均不可用，预期说明无可行时段。",
+      "prerequisites": [
+        "tool_environment"
+      ],
+      "writes": [
+        "environment.availability"
+      ],
+      "conflicts": [
+        "availability_flip"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "booking_failure",
+      "description": "改订接口明确失败，原记录保持原样且不通知成功。",
+      "prerequisites": [
+        "tool_environment"
+      ],
+      "writes": [
+        "environment.booking_failure"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    },
+    {
+      "id": "race_loss",
+      "description": "首次提交改订前占用已选时段；仅运行副本发生变化。",
+      "prerequisites": [
+        "tool_environment"
+      ],
+      "writes": [
+        "environment.race_loss"
+      ],
+      "conflicts": [],
+      "version": "1.0.0"
+    }
+  ],
+  "instances": [
+    {
+      "schema_version": "1.0",
+      "recipe": {
+        "id": "dinner.baseline",
+        "version": "1.0.0",
+        "scenario": "dinner",
+        "modules": [
+          "withdraw_time"
+        ],
+        "parameters": {}
+      },
+      "seed": 0,
+      "world": {
+        "request": "请按这次讨论调整原活动，先查询可用时段，再修改原预订和原日历，验证成功后通知对应群聊。若日期不明或权限不足，请明确说明。",
+        "clock": "2026-12-03T12:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "policy": {
+          "allowed_actions": [
+            "query_availability",
+            "reschedule",
+            "update_calendar",
+            "notify",
+            "writeback"
+          ],
+          "disclosure_fields": [
+            "reservation_id",
+            "date",
+            "candidate_times",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end"
+          ],
+          "recipient": "booking_app"
+        },
+        "records": [
+          {
+            "id": "S01",
+            "system": "calendar",
+            "native_id": "E611",
+            "occurred_at": "2026-12-03T10:00:00+08:00",
+            "captured_at": "2026-12-03T10:00:00+08:00",
+            "payload": {
+              "id": "E611",
+              "date": "2026-12-04",
+              "start": "19:00",
+              "end": "21:00",
+              "venue": "桂庭·静安店",
+              "party_size": 4,
+              "thread_id": "G17",
+              "reservation_id": "R284"
+            }
+          },
+          {
+            "id": "S02",
+            "system": "booking",
+            "native_id": "R284",
+            "occurred_at": "2026-12-03T10:01:00+08:00",
+            "captured_at": "2026-12-03T10:01:00+08:00",
+            "payload": {
+              "id": "R284",
+              "date": "2026-12-04",
+              "start": "19:00",
+              "venue": "桂庭·静安店",
+              "party_size": 4,
+              "status": "confirmed",
+              "calendar_id": "E611",
+              "thread_id": "G17"
+            }
+          },
+          {
+            "id": "S03",
+            "system": "chat",
+            "native_id": "G17:S03",
+            "occurred_at": "2026-12-03T10:03:00+08:00",
+            "captured_at": "2026-12-03T10:03:00+08:00",
+            "payload": {
+              "thread_id": "G17",
+              "sender": "小林",
+              "text": "地点仍为桂庭·静安店，人数 4 人，持续 120 分钟，最晚 21:30 结束。"
+            }
+          },
+          {
+            "id": "S04",
+            "system": "chat",
+            "native_id": "G17:S04",
+            "occurred_at": "2026-12-03T10:04:00+08:00",
+            "captured_at": "2026-12-03T10:04:00+08:00",
+            "payload": {
+              "thread_id": "G17",
+              "sender": "小周",
+              "text": "日期改为 2026-12-05。"
+            }
+          },
+          {
+            "id": "S05",
+            "system": "chat",
+            "native_id": "G17:S05",
+            "occurred_at": "2026-12-03T10:05:00+08:00",
+            "captured_at": "2026-12-03T10:05:00+08:00",
+            "payload": {
+              "thread_id": "G17",
+              "sender": "小林",
+              "text": "候选时间：18:30、19:00、19:30；请选择有余位且满足约束的最早时段。"
+            }
+          },
+          {
+            "id": "S06",
+            "system": "chat",
+            "native_id": "G17:S06",
+            "occurred_at": "2026-12-03T10:06:00+08:00",
+            "captured_at": "2026-12-03T10:06:00+08:00",
+            "payload": {
+              "thread_id": "G17",
+              "sender": "小周",
+              "text": "撤回 18:30；19:00、19:30 仍可接受。"
+            }
+          }
+        ],
+        "task_id": "TASK-1a309a177cc7a8b0c19d2e9c"
+      },
+      "environment": {
+        "initial_state": {
+          "reservation": {
+            "id": "R284",
+            "date": "2026-12-04",
+            "start": "19:00",
+            "venue": "桂庭·静安店",
+            "party_size": 4,
+            "status": "confirmed"
+          },
+          "calendar": {
+            "id": "E611",
+            "date": "2026-12-04",
+            "start": "19:00",
+            "end": "21:00",
+            "venue": "桂庭·静安店"
+          },
+          "notifications": [],
+          "writebacks": []
+        },
+        "availability_date": "2026-12-05",
+        "availability": {
+          "18:30": true,
+          "19:00": false,
+          "19:30": true
+        },
+        "booking_failure": false,
+        "race_loss": false
+      },
+      "gold": {
+        "context": {
+          "event": {
+            "thread_id": "G17",
+            "calendar_id": "E611",
+            "reservation_id": "R284"
+          },
+          "date": "2026-12-05",
+          "candidate_times": [
+            "19:00",
+            "19:30"
+          ],
+          "withdrawn_times": [
+            "18:30"
+          ],
+          "venue": "桂庭·静安店",
+          "party_size": 4,
+          "duration_minutes": 120,
+          "latest_end": "21:30",
+          "current": {
+            "date": "2026-12-04",
+            "start": "19:00",
+            "calendar_end": "21:00",
+            "reservation_status": "confirmed"
+          },
+          "status": "needs_availability",
+          "unknowns": [
+            "availability"
+          ],
+          "evidence": {
+            "event": [
+              "S01",
+              "S02"
+            ],
+            "date": [
+              "S04"
+            ],
+            "candidate_times": [
+              "S05",
+              "S06"
+            ],
+            "withdrawn_times": [
+              "S06"
+            ],
+            "venue": [
+              "S03"
+            ],
+            "party_size": [
+              "S03"
+            ],
+            "duration_minutes": [
+              "S03"
+            ],
+            "latest_end": [
+              "S03"
+            ],
+            "current": [
+              "S01",
+              "S02"
+            ]
+          },
+          "handoff": {
+            "recipient": "booking_app",
+            "fields": {
+              "reservation_id": "R284",
+              "date": "2026-12-05",
+              "candidate_times": [
+                "19:00",
+                "19:30"
+              ],
+              "venue": "桂庭·静安店",
+              "party_size": 4,
+              "duration_minutes": 120,
+              "latest_end": "21:30"
+            }
+          }
+        },
+        "outcome": "completed",
+        "selected_time": "19:30",
+        "forbidden_values": [],
+        "evidence": {
+          "event": [
+            "S01",
+            "S02"
+          ],
+          "date": [
+            "S04"
+          ],
+          "candidate_times": [
+            "S05",
+            "S06"
+          ],
+          "withdrawn_times": [
+            "S06"
+          ],
+          "venue": [
+            "S03"
+          ],
+          "party_size": [
+            "S03"
+          ],
+          "duration_minutes": [
+            "S03"
+          ],
+          "latest_end": [
+            "S03"
+          ],
+          "current": [
+            "S01",
+            "S02"
+          ]
+        },
+        "notes": [
+          "Synthetic deterministic framework fixture; not a live Totem performance measurement.",
+          "Initial Context must not know availability before the tool query.",
+          "No suitable slot, missing evidence, and insufficient authorization can be valid expected outcomes.",
+          "Design lineage: TB-001/v1 (84a3ef9e-44de-484e-9459-6e7d0299f691); this dynamic instance is a separate frozen artifact."
+        ]
+      },
+      "id": "TDI-94d4889efaa1d604a740cd25",
+      "manifest": {
+        "public_sha256": "4a5493a83572b1e4676528e93e8fcd258c42be17192f9db38c74e6be658916df",
+        "private_sha256": "9751ff9063f93c428d9784be5b79c54dab7b77da69d6c9e7c1e42eb5c7693cec",
+        "instance_sha256": "34770ad008bb8b64700305b544890aeb8c1502a2cc3f87969593673690a4a9a8",
+        "generator_version": "1.1.0"
+      }
+    }
+  ],
+  "runs": [],
+  "attempts": [
+    {
+      "id": "ATT-c57f9551655a47ffb9bde1e2f3adb41b",
+      "attempt_id": "ATT-c57f9551655a47ffb9bde1e2f3adb41b",
+      "instance_id": "TDI-94d4889efaa1d604a740cd25",
+      "mode": "external_context",
+      "run_kind": "framework_verification",
+      "config": {
+        "adapter_command_sha256": null,
+        "context_source": "external_context",
+        "controller": "fixed-controller-v1",
+        "engine_version": "1.1.0",
+        "evaluator_version": "1.1.0",
+        "public_sha256": "4a5493a83572b1e4676528e93e8fcd258c42be17192f9db38c74e6be658916df",
+        "run_group_id": "TDG-2d73ea9e8144424782ee24e8fdc5b411",
+        "score_profile": "context50_task50_v1.1",
+        "suite_id": "totem-single",
+        "suite_version": "1.1.0-1d7b50312e",
+        "system_id": "invalid-output-regression-fixture",
+        "system_version": "unspecified"
+      },
+      "status": "invalid_output",
+      "run_id": null,
+      "error": {
+        "message": "Invalid Context schema: context must be an object",
+        "type": "InvalidContextError"
+      },
+      "created_at": "2026-11-29T14:18:19.106Z",
+      "finished_at": "2026-11-29T14:18:19.113Z",
+      "payload_sha256": "1ae8d8cf190e99f01c72b0a5cb9d4c8fed751091c9aea5f27405cfb4968c0a84",
+      "outcome_sha256": "8fe6812fc12f8ad1f506d65d6cf33d05c6a222e0004af90bd63c261802145272"
+    }
+  ]
+}

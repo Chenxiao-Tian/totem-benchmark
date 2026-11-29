@@ -1,0 +1,31 @@
+{
+  "id": "ATT-c57f9551655a47ffb9bde1e2f3adb41b",
+  "attempt_id": "ATT-c57f9551655a47ffb9bde1e2f3adb41b",
+  "instance_id": "TDI-94d4889efaa1d604a740cd25",
+  "mode": "external_context",
+  "run_kind": "framework_verification",
+  "config": {
+    "adapter_command_sha256": null,
+    "context_source": "external_context",
+    "controller": "fixed-controller-v1",
+    "engine_version": "1.1.0",
+    "evaluator_version": "1.1.0",
+    "public_sha256": "4a5493a83572b1e4676528e93e8fcd258c42be17192f9db38c74e6be658916df",
+    "run_group_id": "TDG-2d73ea9e8144424782ee24e8fdc5b411",
+    "score_profile": "context50_task50_v1.1",
+    "suite_id": "totem-single",
+    "suite_version": "1.1.0-1d7b50312e",
+    "system_id": "invalid-output-regression-fixture",
+    "system_version": "unspecified"
+  },
+  "status": "invalid_output",
+  "run_id": null,
+  "error": {
+    "message": "Invalid Context schema: context must be an object",
+    "type": "InvalidContextError"
+  },
+  "created_at": "2026-11-29T14:18:19.106Z",
+  "finished_at": "2026-11-29T14:18:19.113Z",
+  "payload_sha256": "1ae8d8cf190e99f01c72b0a5cb9d4c8fed751091c9aea5f27405cfb4968c0a84",
+  "outcome_sha256": "8fe6812fc12f8ad1f506d65d6cf33d05c6a222e0004af90bd63c261802145272"
+}

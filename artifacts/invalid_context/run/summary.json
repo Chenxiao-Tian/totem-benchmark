@@ -1,0 +1,69 @@
+{
+  "engine_version": "1.1.0",
+  "evaluation": {
+    "evaluator_version": "1.1.0",
+    "score_profile": "context50_task50_v1.1",
+    "controller": "fixed-controller-v1"
+  },
+  "execution_type": "external_system_evaluation",
+  "real_totem_runs": 0,
+  "run_kinds": [
+    "framework_verification"
+  ],
+  "scenarios": [
+    "dinner"
+  ],
+  "recipes": 1,
+  "components": 10,
+  "instances": 1,
+  "public_worlds": 1,
+  "blind_safe": true,
+  "runs": 0,
+  "attempts": {
+    "total": 1,
+    "statuses": {
+      "invalid_output": 1
+    },
+    "by_mode": {
+      "external_context": {
+        "attempts": 1,
+        "statuses": {
+          "invalid_output": 1
+        }
+      }
+    },
+    "graded_runs": 0,
+    "passed_graded_runs": 0,
+    "note": "Scores describe graded runs only. All attempts, including candidate errors, infrastructure errors and unfinished attempts, remain in the ledger."
+  },
+  "suite": {
+    "id": "totem-single",
+    "version": "1.1.0-1d7b50312e",
+    "instance_ids": [
+      "TDI-94d4889efaa1d604a740cd25"
+    ],
+    "split": "development",
+    "evaluation": {
+      "evaluator_version": "1.1.0",
+      "score_profile": "context50_task50_v1.1",
+      "controller": "fixed-controller-v1"
+    }
+  },
+  "modes": {},
+  "stages": {},
+  "storage": {
+    "components": 10,
+    "recipes": 1,
+    "instances": 1,
+    "suites": 1,
+    "runs": 0,
+    "trace_events": 0,
+    "grades": 0,
+    "attempts": 1,
+    "attempt_outcomes": 1,
+    "run_kinds": {},
+    "attempt_statuses": {
+      "invalid_output": 1
+    }
+  }
+}

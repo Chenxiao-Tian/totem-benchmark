@@ -1,0 +1,9 @@
+{
+  "exit_code": 2,
+  "status": "invalid_output",
+  "run_id": null,
+  "attempts": 1,
+  "graded_runs": 0,
+  "real_totem_runs": 0,
+  "fake_run_file_exists": false
+}

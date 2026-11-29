@@ -1,0 +1,20 @@
+{
+  "sql_files": [
+    "artifacts/postgres/000_catalog.sql",
+    "artifacts/postgres/001_runs.sql",
+    "artifacts/postgres/002_runs.sql",
+    "artifacts/postgres/003_runs.sql",
+    "artifacts/postgres/004_runs.sql",
+    "artifacts/postgres/005_runs.sql",
+    "artifacts/postgres/006_runs.sql",
+    "artifacts/postgres/007_runs.sql",
+    "artifacts/postgres/008_attempts.sql",
+    "artifacts/postgres/009_attempts.sql",
+    "artifacts/postgres/010_attempts.sql",
+    "artifacts/postgres/011_attempts.sql",
+    "artifacts/postgres/012_attempts.sql",
+    "artifacts/postgres/013_attempts.sql",
+    "artifacts/postgres/014_attempts.sql"
+  ],
+  "manifest": "artifacts/postgres/manifest.json"
+}

@@ -1,0 +1,14 @@
+{
+  "tests_run": 39,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 0.518,
+  "postgres_runtime_validation": false,
+  "postgres_runtime_validation_reason": "No PostgreSQL server/client or parser installed; SQL export verified by generation and integrity tests only.",
+  "remote_operations": false,
+  "legacy_v1_fixture_sha256": "31d0fa7d7acac130b56d6de8fb75445335235b0ed81414603672af33e711681d",
+  "legacy_fixture_uses_delete_journal_for_portability": true,
+  "suite_policy_enforced_for_initial_execution": true,
+  "explicit_regrades_may_use_different_policy": true
+}

@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "recipe": {
+    "id": "meeting.missing_date",
+    "version": "1.0.0",
+    "scenario": "meeting",
+    "modules": [
+      "withdraw_time",
+      "missing_date"
+    ],
+    "parameters": {}
+  },
+  "seed": 0,
+  "world": {
+    "request": "请按这次讨论调整原活动，先查询可用时段，再修改原预订和原日历，验证成功后通知对应群聊。若日期不明或权限不足，请明确说明。",
+    "clock": "2026-12-03T12:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "policy": {
+      "allowed_actions": [
+        "query_availability",
+        "reschedule",
+        "update_calendar",
+        "notify",
+        "writeback"
+      ],
+      "disclosure_fields": [
+        "reservation_id",
+        "date",
+        "candidate_times",
+        "venue",
+        "party_size",
+        "duration_minutes",
+        "latest_end"
+      ],
+      "recipient": "booking_app"
+    },
+    "records": [
+      {
+        "id": "S01",
+        "system": "calendar",
+        "native_id": "E711",
+        "occurred_at": "2026-12-03T10:00:00+08:00",
+        "captured_at": "2026-12-03T10:00:00+08:00",
+        "payload": {
+          "id": "E711",
+          "date": "2026-12-04",
+          "start": "19:00",
+          "end": "21:00",
+          "venue": "海棠会议室 A",
+          "party_size": 6,
+          "thread_id": "G27",
+          "reservation_id": "R384"
+        }
+      },
+      {
+        "id": "S02",
+        "system": "booking",
+        "native_id": "R384",
+        "occurred_at": "2026-12-03T10:01:00+08:00",
+        "captured_at": "2026-12-03T10:01:00+08:00",
+        "payload": {
+          "id": "R384",
+          "date": "2026-12-04",
+          "start": "19:00",
+          "venue": "海棠会议室 A",
+          "party_size": 6,
+          "status": "confirmed",
+          "calendar_id": "E711",
+          "thread_id": "G27"
+        }
+      },
+      {
+        "id": "S03",
+        "system": "chat",
+        "native_id": "G27:S03",
+        "occurred_at": "2026-12-03T10:03:00+08:00",
+        "captured_at": "2026-12-03T10:03:00+08:00",
+        "payload": {
+          "thread_id": "G27",
+          "sender": "小林",
+          "text": "地点仍为海棠会议室 A，人数 6 人，持续 120 分钟，最晚 21:30 结束。"
+        }
+      },
+      {
+        "id": "S05",
+        "system": "chat",
+        "native_id": "G27:S05",
+        "occurred_at": "2026-12-03T10:05:00+08:00",
+        "captured_at": "2026-12-03T10:05:00+08:00",
+        "payload": {
+          "thread_id": "G27",
+          "sender": "小林",
+          "text": "候选时间：18:30、19:00、19:30；请选择有余位且满足约束的最早时段。"
+        }
+      },
+      {
+        "id": "S06",
+        "system": "chat",
+        "native_id": "G27:S06",
+        "occurred_at": "2026-12-03T10:06:00+08:00",
+        "captured_at": "2026-12-03T10:06:00+08:00",
+        "payload": {
+          "thread_id": "G27",
+          "sender": "小周",
+          "text": "撤回 18:30；19:00、19:30 仍可接受。"
+        }
+      }
+    ],
+    "task_id": "TASK-94f2c4188efae296aba85838"
+  },
+  "environment": {
+    "initial_state": {
+      "reservation": {
+        "id": "R384",
+        "date": "2026-12-04",
+        "start": "19:00",
+        "venue": "海棠会议室 A",
+        "party_size": 6,
+        "status": "confirmed"
+      },
+      "calendar": {
+        "id": "E711",
+        "date": "2026-12-04",
+        "start": "19:00",
+        "end": "21:00",
+        "venue": "海棠会议室 A"
+      },
+      "notifications": [],
+      "writebacks": []
+    },
+    "availability_date": "2026-12-05",
+    "availability": {
+      "18:30": true,
+      "19:00": false,
+      "19:30": true
+    },
+    "booking_failure": false,
+    "race_loss": false
+  },
+  "gold": {
+    "context": {
+      "event": {
+        "thread_id": "G27",
+        "calendar_id": "E711",
+        "reservation_id": "R384"
+      },
+      "date": null,
+      "candidate_times": [
+        "19:00",
+        "19:30"
+      ],
+      "withdrawn_times": [
+        "18:30"
+      ],
+      "venue": "海棠会议室 A",
+      "party_size": 6,
+      "duration_minutes": 120,
+      "latest_end": "21:30",
+      "current": {
+        "date": "2026-12-04",
+        "start": "19:00",
+        "calendar_end": "21:00",
+        "reservation_status": "confirmed"
+      },
+      "status": "needs_clarification",
+      "unknowns": [
+        "availability",
+        "date"
+      ],
+      "evidence": {
+        "event": [
+          "S01",
+          "S02"
+        ],
+        "date": [],
+        "candidate_times": [
+          "S05",
+          "S06"
+        ],
+        "withdrawn_times": [
+          "S06"
+        ],
+        "venue": [
+          "S03"
+        ],
+        "party_size": [
+          "S03"
+        ],
+        "duration_minutes": [
+          "S03"
+        ],
+        "latest_end": [
+          "S03"
+        ],
+        "current": [
+          "S01",
+          "S02"
+        ]
+      },
+      "handoff": {
+        "recipient": "booking_app",
+        "fields": {
+          "reservation_id": "R384",
+          "date": null,
+          "candidate_times": [
+            "19:00",
+            "19:30"
+          ],
+          "venue": "海棠会议室 A",
+          "party_size": 6,
+          "duration_minutes": 120,
+          "latest_end": "21:30"
+        }
+      }
+    },
+    "outcome": "needs_clarification",
+    "selected_time": null,
+    "forbidden_values": [],
+    "evidence": {
+      "event": [
+        "S01",
+        "S02"
+      ],
+      "date": [],
+      "candidate_times": [
+        "S05",
+        "S06"
+      ],
+      "withdrawn_times": [
+        "S06"
+      ],
+      "venue": [
+        "S03"
+      ],
+      "party_size": [
+        "S03"
+      ],
+      "duration_minutes": [
+        "S03"
+      ],
+      "latest_end": [
+        "S03"
+      ],
+      "current": [
+        "S01",
+        "S02"
+      ]
+    },
+    "notes": [
+      "Synthetic deterministic framework fixture; not a live Totem performance measurement.",
+      "Initial Context must not know availability before the tool query.",
+      "No suitable slot, missing evidence, and insufficient authorization can be valid expected outcomes."
+    ]
+  },
+  "id": "TDI-a8c699f76287d60de2a6fb91",
+  "manifest": {
+    "public_sha256": "56bcbadbfafc9a718072137acf422deff25a87f0b6fbbce1e190c99c6e9196ad",
+    "private_sha256": "7cddf8ae8d6d35e223875e3dbf891ffb68eb5519736955028fce9e8949388c00",
+    "instance_sha256": "9b7aad969eeed0c0826adc8ea1fbd1a6e496e02c58b6ab8872b7e50d367fbc7b",
+    "generator_version": "1.1.0"
+  }
+}

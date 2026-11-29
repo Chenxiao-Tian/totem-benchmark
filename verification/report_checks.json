@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "report": "artifacts/demo/report.html",
+      "rows": 156,
+      "attempts": 156,
+      "syntax": true,
+      "script_bootstrap": true,
+      "filters": true,
+      "browser_render": false
+    },
+    {
+      "report": "artifacts/invalid_context/run/report.html",
+      "rows": 0,
+      "attempts": 1,
+      "syntax": true,
+      "script_bootstrap": true,
+      "filters": true,
+      "browser_render": false
+    }
+  ],
+  "note": "Executed JavaScript with a minimal DOM harness; not a browser layout/screenshot test. Chromium unavailable."
+}

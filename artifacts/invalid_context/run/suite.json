@@ -1,0 +1,13 @@
+{
+  "id": "totem-single",
+  "version": "1.1.0-1d7b50312e",
+  "instance_ids": [
+    "TDI-94d4889efaa1d604a740cd25"
+  ],
+  "split": "development",
+  "evaluation": {
+    "evaluator_version": "1.1.0",
+    "score_profile": "context50_task50_v1.1",
+    "controller": "fixed-controller-v1"
+  }
+}

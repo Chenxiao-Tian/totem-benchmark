@@ -1,0 +1,79 @@
+{
+  "wrong_attempt_withdrawn_slot": {
+    "before": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    },
+    "after": {
+      "context_score": 50.0,
+      "task_score": 45.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch"
+      ]
+    }
+  },
+  "wrong_query_date": {
+    "before": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    },
+    "after": {
+      "context_score": 50.0,
+      "task_score": 45.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch"
+      ]
+    }
+  },
+  "false_notification_body": {
+    "before": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    },
+    "after": {
+      "context_score": 50.0,
+      "task_score": 20.0,
+      "passed": false,
+      "critical_failures": [
+        "task_arguments_or_decision_evidence_mismatch",
+        "notification_message_contract_violation"
+      ]
+    }
+  },
+  "equivalent_candidate_order": {
+    "before": {
+      "context_score": 45.0,
+      "task_score": 50.0,
+      "passed": false,
+      "critical_failures": []
+    },
+    "after": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    }
+  },
+  "additional_supporting_provenance": {
+    "before": {
+      "context_score": 44.0,
+      "task_score": 50.0,
+      "passed": false,
+      "critical_failures": []
+    },
+    "after": {
+      "context_score": 50.0,
+      "task_score": 50.0,
+      "passed": true,
+      "critical_failures": []
+    }
+  }
+}
