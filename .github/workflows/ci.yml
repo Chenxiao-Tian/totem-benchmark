@@ -56,6 +56,11 @@ jobs:
           set -euo pipefail
           python scripts/verify_combinations.py --out "$TOTEM_CI_DIR/combinations.json" 2>&1 | tee "$TOTEM_CI_DIR/combinations.log"
 
+      - name: Check the independent expense scenario
+        run: |
+          set -euo pipefail
+          python scripts/verify_expense_combinations.py --out "$TOTEM_CI_DIR/expense-combinations.json" 2>&1 | tee "$TOTEM_CI_DIR/expense-combinations.log"
+
       - name: Install the package
         if: matrix.python-version == '3.12'
         run: |

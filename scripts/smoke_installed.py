@@ -208,6 +208,39 @@ def verify(output, checkout, summary):
                          'reference_grade_passed': True, 'attempt_finished': True}
     summary['run_id'] = recorded_run['run_id']
 
+    # A different provider must be present in the installed wheel and travel
+    # through the same CLI, persistence and reporting path.
+    expense_dir = output / 'expense-generated'
+    expense = command('05-expense-generate', [console, 'generate', '--recipe-id', 'expense.baseline',
+                                              '--seed', '0', '--out', expense_dir])
+    expense_files = expense.get('files', {})
+    for name in ('public', 'evaluator'):
+        value = expense_files.get(name)
+        require(isinstance(value, str), f'Expense generate did not return {name}.')
+        path = Path(value).resolve()
+        require(path.is_relative_to(expense_dir) and path.is_file(),
+                f'Expense returned a missing or unexpected {name} file.')
+    expense_validation = command('06-expense-validate', [console, 'validate', expense_files['evaluator']])
+    require(expense_validation.get('valid') is True and expense_validation.get('errors') == [],
+            'Installed expense provider failed validation.')
+    expense_run_dir = output / 'expense-run'
+    expense_result = command('07-expense-run', [console, 'run', '--instance', expense_files['evaluator'],
+                                               '--mode', 'reference', '--out', expense_run_dir])
+    expense_run = read_object(expense_run_dir / 'run.json')
+    expense_attempt = read_object(expense_run_dir / 'attempt.json')
+    require(expense_run.get('grade', {}).get('passed') is True and
+            expense_result.get('grade', {}).get('passed') is True, 'Installed expense reference did not pass.')
+    require(expense_attempt.get('status') == expense_result.get('status') == 'finished' and
+            bool(expense_run.get('run_id')) and
+            expense_attempt.get('run_id') == expense_result.get('run_id') == expense_run['run_id'],
+            'Installed expense attempt and run disagree.')
+    require(expense_run['grade']['score_profile'] != recorded_run['grade']['score_profile'],
+            'Independent domains must retain distinct score profiles.')
+    for name in ('benchmark.sqlite3', 'results.json', 'report.html'):
+        require((expense_run_dir / name).is_file(), f'Expense run did not produce {name}.')
+    summary['checks']['independent_expense_provider'] = True
+    summary['expense_run_id'] = expense_run['run_id']
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

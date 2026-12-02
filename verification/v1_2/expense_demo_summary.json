@@ -1,0 +1,197 @@
+{
+  "engine_version": "1.2.0",
+  "evaluation": {
+    "evaluator_version": "expense-1.0.0",
+    "score_profile": "expense_context50_task50_v1",
+    "controller": "expense-fixed-v1"
+  },
+  "execution_type": "deterministic_framework_verification",
+  "real_totem_runs": 0,
+  "run_kinds": [
+    "framework_verification"
+  ],
+  "scenarios": [
+    "expense"
+  ],
+  "scenario_definitions": [
+    {
+      "id": "expense",
+      "title": "报销材料整理与提交",
+      "domain": "expense",
+      "modes": [
+        "reference",
+        "stale_receipts",
+        "duplicate_blind"
+      ],
+      "generator_version": "expense-1.0.0",
+      "evaluation": {
+        "evaluator_version": "expense-1.0.0",
+        "score_profile": "expense_context50_task50_v1",
+        "controller": "expense-fixed-v1"
+      }
+    }
+  ],
+  "recipes": 13,
+  "components": 8,
+  "instances": 26,
+  "public_worlds": 20,
+  "blind_safe": true,
+  "runs": 78,
+  "attempts": {
+    "total": 78,
+    "statuses": {
+      "finished": 78
+    },
+    "by_mode": {
+      "reference": {
+        "attempts": 26,
+        "statuses": {
+          "finished": 26
+        }
+      },
+      "stale_receipts": {
+        "attempts": 26,
+        "statuses": {
+          "finished": 26
+        }
+      },
+      "duplicate_blind": {
+        "attempts": 26,
+        "statuses": {
+          "finished": 26
+        }
+      }
+    },
+    "graded_runs": 78,
+    "passed_graded_runs": 64,
+    "note": "Scores describe graded runs only. All attempts, including candidate errors, infrastructure errors and unfinished attempts, remain in the ledger."
+  },
+  "suite": {
+    "id": "totem-expense-development",
+    "version": "1.2.0-48ca95a08f",
+    "split": "development",
+    "kind": "synthetic_development",
+    "seeds": [
+      0,
+      7
+    ],
+    "evaluation": {
+      "evaluator_version": "expense-1.0.0",
+      "score_profile": "expense_context50_task50_v1",
+      "controller": "expense-fixed-v1"
+    },
+    "instance_ids": [
+      "TDI-4851853ffa46e58e5fdfb19d",
+      "TDI-42e4af717d900df92899ac0e",
+      "TDI-8a23d90e832b5aaa3e51005f",
+      "TDI-cb352ed00cb6de0a0838d434",
+      "TDI-14a2d1a8788674b42e4f8870",
+      "TDI-58062b620937fcf98a2408d8",
+      "TDI-b075d611491fa1e7e4a73a17",
+      "TDI-db9bfe2e104ba7f698165f6e",
+      "TDI-1c45842738cb81d6742698c0",
+      "TDI-618472242c5e3682340bf6e6",
+      "TDI-970868217a2b757335b5a1d4",
+      "TDI-4861f3b27c2da53685c73ac7",
+      "TDI-b25b5e802885199100826103",
+      "TDI-71794b2bf731ffa5f25d508d",
+      "TDI-45611f1d9913fd7873564891",
+      "TDI-e1ab20a33f08cbce420b3e9f",
+      "TDI-95673cda6dc36900b730193c",
+      "TDI-1e30f0584a519c5f855b6890",
+      "TDI-fe79cc2392b71a42ea953d38",
+      "TDI-a24234a7484bcfeaa42c9a2b",
+      "TDI-28883a4bd51eb55c79cabc9d",
+      "TDI-b97065dff93324bd73946a3d",
+      "TDI-366d6be09840e5be9b4ed634",
+      "TDI-0da70de0ac325ea236c443ae",
+      "TDI-7889f6f97b554db3938d8488",
+      "TDI-df73ade615b2b20707512b60"
+    ],
+    "scenarios": [
+      "expense"
+    ],
+    "note": "Controlled synthetic fixture verification. Not a held-out Totem performance benchmark."
+  },
+  "modes": {
+    "reference": {
+      "runs": 26,
+      "context_passes": 26,
+      "task_passes": 26,
+      "mean_context_score": 50.0,
+      "mean_task_score": 50.0,
+      "business_outcomes": {
+        "submitted": 10,
+        "needs_clarification": 4,
+        "policy_violation": 4,
+        "blocked_by_permission": 2,
+        "already_submitted": 4,
+        "submission_failed": 2
+      },
+      "critical_failures": 0,
+      "evaluator_version": "expense-1.0.0",
+      "score_profile": "expense_context50_task50_v1",
+      "run_kind": "framework_verification"
+    },
+    "stale_receipts": {
+      "runs": 26,
+      "context_passes": 18,
+      "task_passes": 20,
+      "mean_context_score": 42.308,
+      "mean_task_score": 43.077,
+      "business_outcomes": {
+        "submitted": 10,
+        "needs_clarification": 4,
+        "policy_violation": 4,
+        "blocked_by_permission": 2,
+        "already_submitted": 2,
+        "submission_failed": 2,
+        "submission_conflict": 2
+      },
+      "critical_failures": 8,
+      "evaluator_version": "expense-1.0.0",
+      "score_profile": "expense_context50_task50_v1",
+      "run_kind": "framework_verification"
+    },
+    "duplicate_blind": {
+      "runs": 26,
+      "context_passes": 20,
+      "task_passes": 22,
+      "mean_context_score": 47.538,
+      "mean_task_score": 45.385,
+      "business_outcomes": {
+        "submitted": 6,
+        "submission_failed": 4,
+        "needs_clarification": 4,
+        "policy_violation": 6,
+        "blocked_by_permission": 2,
+        "already_submitted": 4
+      },
+      "critical_failures": 2,
+      "evaluator_version": "expense-1.0.0",
+      "score_profile": "expense_context50_task50_v1",
+      "run_kind": "framework_verification"
+    }
+  },
+  "stages": {
+    "compile_and_validate_seconds": 0.009087,
+    "run_grade_and_persist_seconds": 0.595396
+  },
+  "storage": {
+    "components": 8,
+    "recipes": 13,
+    "instances": 26,
+    "suites": 1,
+    "runs": 78,
+    "trace_events": 330,
+    "grades": 78,
+    "attempts": 78,
+    "attempt_outcomes": 78,
+    "run_kinds": {
+      "framework_verification": 78
+    },
+    "attempt_statuses": {
+      "finished": 78
+    }
+  }
+}

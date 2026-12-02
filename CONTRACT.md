@@ -1,4 +1,37 @@
-# Implementation contract v1.1.0
+# Implementation contracts — engine v1.2.0
+
+## Shared scenario interface
+
+`totem_bench.scenarios` explicitly registers trusted `ScenarioSpec` providers for
+`dinner`, `meeting`, and `expense`. Each supplies a catalog, recipes, compiler,
+frozen-instance validator, public projection, Context builder and structural
+validator, fixed executor, grader, and evaluation policy. CLI generation,
+execution, adapter invocation, failure recording, SQLite, SQL export, and HTML
+reporting share this dispatch path. Unknown scenarios are rejected; candidate
+data never selects an import path or replaces a provider.
+
+`python -m totem_bench scenarios` describes providers. `catalog --scenario NAME`
+filters recipes/components. `demo --scenario expense` runs the independent
+expense suite; the default demo retains dinner/meeting. The original modules
+remain the rescheduling provider and preserve their API and frozen bytes.
+
+An evaluation policy is `{evaluator_version,score_profile,controller}`. Each
+campaign/suite must use one exact policy. Different policies cannot be mixed or
+averaged, even when both domains have a 50/50 numeric scale. Existing SQL policy
+guards and immutable grade history remain in force. `_evaluation_policy()` with
+no instance retains the historical rescheduling policy for compatibility.
+
+Expense uses the independent versions and closed public/Context schemas in
+[EXPENSE_SCENARIO.md](docs/EXPENSE_SCENARIO.md). Its public world includes the
+non-secret `scenario: expense` protocol selector; private ledger state and future
+failure conditions remain evaluator-only. The shared stdio adapter can use this
+public selector. Old worlds without it retain their rescheduling protocol.
+
+Adding a domain requires authored scenario semantics and a provider registered
+by trusted Python code. This revision does not auto-design arbitrary business
+tasks, grading rubrics, or cross-domain component compatibility.
+
+## Preserved rescheduling contract v1.1.0
 
 Python 3.11+, standard library only. Package: `totem_bench`. This implementation uses deterministic synthetic fixtures and a fixed downstream controller. No real Totem performance claim or remote deployment is implied by this contract.
 
@@ -170,4 +203,4 @@ SQL is supplied for deployment review, not automatically applied. Fresh database
 
 ## Scope still requiring extension
 
-New scene semantics, generic component interfaces, event streams, incremental Context updates, arbitrary Agent policies, target-driven suite construction, independent held-out materials and configurable rubrics are outside this revision's completed scope. Cross-application identifiers in the current fixtures directly encode the source linkage, so entity-disambiguation performance is not established by these cases.
+The provider interface now supports a second authored business model. Automatically deriving new scene semantics, generic cross-domain component interfaces, event streams, incremental Context updates, arbitrary Agent policies, target-driven suite construction, independent held-out materials and configurable rubrics remain outside the completed scope. Cross-application identifiers in the rescheduling fixtures directly encode the source linkage, so entity-disambiguation performance is not established by these cases.
