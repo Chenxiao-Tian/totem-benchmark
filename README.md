@@ -1,10 +1,48 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.1.0
+# Totem 动态组合 Benchmark & Eval 引擎 v1.2.0
 
-本版在聚餐和会议改期这两个受控场景中，把配方、变化组件、公开材料、私有环境、模拟执行和双层评分连接起来。v1.1.0 重点修复代码审查发现的输入、判分、信息隔离、运行记录和版本问题，并提供外部适配器的逐题与套件运行入口。
+本版把出题、Context 协议、模拟执行和评分接入统一场景接口。聚餐改期、会议改期和报销材料提交共用命令行、外部适配器、失败账本、数据库、版本管理与离线报告。新增报销场景有独立的材料、任务语义、模拟工具和评分器；原来的改期生成器、评分器及冻结实例保持原版本。
 
-**当前仍是框架验证版本。** 内置 `reference` 是读取合成记录的规则解释器，没有调用真实 Totem 产品或收费模型 API。聚餐与会议共用改期业务模型；示例通过率不能当作产品成绩。修复已知反例也不等于开放场景评测有效性已经得到证明。
+**当前仍是框架验证版本。** 内置 `reference` 是读取合成记录的规则解释器，没有调用真实 Totem 产品或收费模型 API。聚餐与会议共用改期模型，报销是另一个业务模型。全部数据、政策与工具均为受控合成；不执行真实预订、支付或报销。示例通过率不能当作产品成绩，新场景的语义仍需开发者定义和审核。
 
-本修改版在独立工作目录中实现，未部署到远端。原 v1.0 源码及既有数据库未改动；每次运行使用新的输出目录，已有运行结果不会被覆盖。实际验证结果以 `verification/` 中的记录为准。
+每次运行使用新的输出目录，已有结果不会被覆盖。`verification/` 与 `artifacts/demo/` 原有文件保留 v1.1.0 的历史证据；本版验证记录位于 `verification/v1_2/`。`MANIFEST.json` 描述原交付包，新版本文件由 Git 提交记录追踪。本仓库提供本地评测工具，没有部署真实业务服务。
+
+## 本版新增：统一接口与独立业务场景
+
+| 场景 | 业务模型 | 模块 | 评分策略 |
+| --- | --- | --- | --- |
+| `dinner`、`meeting` | 改期、查余位、改订、同步日历与通知 | 原有 10 个模块 | `context50_task50_v1.1` |
+| `expense` | 整理票据、核对政策、查重、提交材料与回写 | 新增 8 个模块 | `expense_context50_task50_v1` |
+
+共 3 个场景、2 个业务模型、18 个组件、39 个内置配方。场景注册表位于 `totem_bench/scenarios.py`。
+它通过 `ScenarioSpec` 分派生成、验证、公开输入投影、Context 构建与校验、执行、评分。
+它不会从题目或候选输出加载任意 Python 模块。新的场景仍需要提供这些实现。
+
+一套评测只使用一个 evaluator / score profile / controller 策略。聚餐与会议可以在同一套件比较；
+报销和改期需要分开运行、分别查看报告。混合策略套件会被明确拒绝，不会产生含义不明的跨领域平均分。
+
+```bash
+python3 -m totem_bench scenarios
+python3 -m totem_bench catalog --scenario expense
+python3 -m totem_bench demo --scenario expense --out local-runs/expense
+```
+
+最后一条命令生成、执行并保存报销演示套件。默认 13 个配方 × 2 个日期/标识变体 × 3 个诊断模式。
+打开 `local-runs/expense/report.html` 查看结果。`stale_receipts` 故意使用旧票据修订，
+`duplicate_blind` 故意把同一票据的重复来源计入合计；它们用来验证评测能识别错误。
+不是每道题都会触发这两个错误，也不应把诊断模式当成外部产品。
+
+报销的八个模块为票据金额更正、重复票据、缺少票据、政策更新、私人备注、缺少提交权限、
+账本中已有提交、提交接口失败。默认基础材料是两张 120 元与 80 元票据，合计 200 元；
+金额更正后第一张为 150 元，合计 230 元。新政策模块把合成限额从 300 元改为 180 元，
+此时应停止并说明政策不满足。该金额与政策只用于测试，完整协议见 [报销场景契约](docs/EXPENSE_SCENARIO.md)。
+
+```bash
+python3 -m totem_bench generate --recipe examples/expense_custom.json --seed 0 --out local-runs/expense-custom
+```
+
+报销报告中的 `business_success` 表示正确匹配的材料已存在于模拟账本，可以是本次新提交或先前已有；
+它不表示发生支付。提交内容冲突时不会覆盖已有记录。缺材料、缺权限、政策不满足、接口失败均有独立结果。
+真实产品接入仍使用下文的 `run` / `run-suite` 协议，外部 Context 必须符合所选场景的结构。
 
 ## 快速运行
 
@@ -17,7 +55,7 @@ python3 -m totem_bench demo --out local-runs/demo
 
 打开 `local-runs/demo/report.html` 查看输入、Context、工具轨迹、逐项评分和最终状态。报告由实际运行结果生成，无需联网。报告中的 `framework_verification` 表示规则参考实现或工程控制条件；`real_totem` 是调用者提供的外部来源声明，不是产品身份认证。
 
-## 审查问题如何处理
+## v1.1 审查修复继续保留
 
 | 编号 | 原问题 | 本版处理 |
 |---|---|---|
@@ -37,7 +75,7 @@ python3 -m totem_bench demo --out local-runs/demo
 
 ## 场景与动态组合
 
-运行 `python3 -m totem_bench catalog` 查看组件与内置配方。组件包括：`withdraw_time`、`reinstate_time`、`irrelevant_noise`、`missing_date`、`private_reason`、`no_action_permission`、`availability_flip`、`no_availability`、`booking_failure`、`race_loss`。
+运行 `python3 -m totem_bench catalog` 查看所有已注册组件与内置配方；用 `--scenario rescheduling` 仅看改期业务。改期组件包括：`withdraw_time`、`reinstate_time`、`irrelevant_noise`、`missing_date`、`private_reason`、`no_action_permission`、`availability_flip`、`no_availability`、`booking_failure`、`race_loss`。下面保留改期模型的原有使用说明。
 
 ```bash
 python3 -m totem_bench generate --recipe examples/dinner_custom.json --seed 0 --out local-runs/custom
@@ -83,7 +121,7 @@ python3 -m totem_bench run-suite --suite local-runs/demo/suite.json --instances 
 
 ## 分数与归因
 
-Totem 的职责是提供可靠且最小披露的 Context。当前所有条件使用相同下游控制器，Context 与 Task 分别为 50 分。`business_success` 表示业务实际完成；`passed` 表示符合这道题的要求。缺日期、缺权限或没有可行余位可以是正确处理的结果。不适用检查会标为 N/A，并在本层归一化。
+Totem 的职责是提供可靠且最小披露的 Context。同一业务模型的所有条件使用相同下游控制器，Context 与 Task 分别为 50 分，各模型使用独立评分配置。`business_success` 按该模型定义业务终态；`passed` 表示符合这道题的要求。改期中的缺日期、缺权限或没有可行余位可以是正确处理的结果。不适用检查会标为 N/A，并在本层归一化。
 
 当前候选数组表示集合，顺序不代表偏好；执行选择有余位且满足约束的最早时段。证据必须属于当前实例、支持对应字段，并保留候选撤回/恢复所需的时序链。允许受控规则认可的替代或补充证据，不能用无关真实记录填充引用。
 
@@ -93,7 +131,7 @@ Totem 的职责是提供可靠且最小披露的 Context。当前所有条件使
 
 ## 版本与旧实例
 
-本版生成器为 `1.1.0`，结构版本仍为 `1.0`。未改变内容的内置组件和配方保持各自 `1.0.0` 版本。自定义配方可独立升级为 `1.0.1` 等版本；同一 ID 与同一版本的内容仍然不可修改。
+改期生成器为 `1.1.0`，结构版本仍为 `1.0`。报销生成器独立标记为 `expense-1.0.0`，实例结构版本为 `1.1`。组件和配方保持各自 `1.0.0` 版本。自定义配方可独立升级为 `1.0.1` 等版本；同一 ID 与同一版本的内容仍然不可修改。
 
 `validate_instance()` 根据冻结实例记录的生成器版本选择验证器，保留原 v1.0.0 实例的字节和标识。旧版公开 ID 与隐藏配方有关，因此 `is_blind_safe()` 对旧实例返回 false，默认公开导出与正式外部评测不会把它当作新盲测题。
 
@@ -125,7 +163,7 @@ python3 -m totem_bench export-postgres --database local-runs/demo/benchmark.sqli
 
 - 真实 Totem 连接器及产品版本、输入输出的实测记录；
 - 未公开且经人工抽检的独立测试集，以及评分有效性的校准；
-- 与改期模型不同的新场景、可复用组件接口和更多业务约束；
+- 更多独立业务场景、可跨领域复用的组件执行接口和更多业务约束；
 - 通用事件流、增量 Context 刷新、持续重规划、部分写入失败与补偿；
 - 按评测目标自动选择题目、控制覆盖分布和难度；
 - 按场景配置且冻结的通用 rubric。

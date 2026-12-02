@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "started_at": "2026-12-02T04:00:39.683274+00:00",
+  "elapsed_seconds": 0.646196,
+  "checks": {
+    "noneditable_install": true,
+    "origin_outside_checkout": true,
+    "console_entry_point": true,
+    "generated_instance_valid": true,
+    "reference_grade_passed": true,
+    "attempt_finished": true,
+    "independent_expense_provider": true
+  },
+  "package_version": "1.2.0",
+  "distribution_version": "1.2.0",
+  "editable": false,
+  "steps": [
+    {
+      "name": "00-installation",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "01-catalog",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "02-generate",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "03-validate",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "04-run",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "05-expense-generate",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "06-expense-validate",
+      "status": "finished",
+      "returncode": 0
+    },
+    {
+      "name": "07-expense-run",
+      "status": "finished",
+      "returncode": 0
+    }
+  ]
+}

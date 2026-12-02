@@ -330,7 +330,7 @@ class Store:
         for key, value in expected.items():
             if manifest.get(key) != value:
                 raise StoreError(f"instance integrity mismatch: {key}")
-        from .generator import validate_instance
+        from .scenarios import validate_instance
         errors = validate_instance(instance)
         if errors:
             raise StoreError("Invalid instance: " + "; ".join(errors))

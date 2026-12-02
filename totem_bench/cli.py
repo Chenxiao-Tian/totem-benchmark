@@ -60,7 +60,7 @@ def _read_context(path):
 
 def export_instance(instance, out, *, allow_legacy=False):
     """The public file is a narrow world-only export. The maintainer file has answers."""
-    from .generator import public_world
+    from .scenarios import public_world
     world = public_world(instance, allow_legacy=allow_legacy)
     out = Path(out)
     private = out / "evaluator"
@@ -119,25 +119,22 @@ def invoke_adapter(command, world, timeout=30):
 
 
 def evaluate_instance(instance, mode="reference", context=_MISSING, adapter_command=None, timeout=30, *, allow_legacy=False):
-    from .generator import public_world
-    from .context import build_context
-    from .context_contract import validate_context_schema
-    from .runtime import execute
-    from .grading import grade
+    from .scenarios import scenario_for_instance
     from copy import deepcopy
-    world = public_world(instance, allow_legacy=allow_legacy)
+    scenario = scenario_for_instance(instance)
+    world = scenario.public_world(instance, allow_legacy=allow_legacy)
     before = digest(instance)
     if adapter_command is not None:
         if context is not _MISSING:
             raise ValueError("Provide only one external Context source")
         context = invoke_adapter(adapter_command, deepcopy(world), timeout)
     elif context is _MISSING:
-        context = build_context(deepcopy(world), mode)
-    errors = validate_context_schema(context)
+        context = scenario.build_context(deepcopy(world), mode)
+    errors = scenario.validate_context(context)
     if errors:
         raise InvalidContextError("Invalid Context schema: " + "; ".join(errors))
-    execution = execute(deepcopy(world), deepcopy(context), deepcopy(instance["environment"]))
-    result = grade(instance, context, execution)
+    execution = scenario.execute(deepcopy(world), deepcopy(context), deepcopy(instance["environment"]))
+    result = scenario.grade(instance, context, execution)
     if digest(instance) != before:
         raise AssertionError("Evaluation mutated the frozen instance")
     return context, execution, result
@@ -174,10 +171,10 @@ def _summarize(runs, evaluator_version=None):
     return modes
 
 
-def _evaluation_policy():
-    from .grading import EVALUATOR_VERSION, SCORE_PROFILE
-    return {"evaluator_version": EVALUATOR_VERSION, "score_profile": SCORE_PROFILE,
-            "controller": CONTROLLER_VERSION}
+def _evaluation_policy(instance=None):
+    from .scenarios import get_scenario, scenario_for_instance
+    scenario = get_scenario("dinner") if instance is None else scenario_for_instance(instance)
+    return scenario.evaluation_policy()
 
 
 def _source_mode(args):
@@ -185,7 +182,7 @@ def _source_mode(args):
 
 
 def _run_config(args, instance, run_group_id, suite=None):
-    config = {"engine_version": __version__, **_evaluation_policy(),
+    config = {"engine_version": __version__, **_evaluation_policy(instance),
               "run_group_id": run_group_id, "context_source": _source_mode(args),
               "public_sha256": instance["manifest"]["public_sha256"],
               "adapter_command_sha256": digest(args.adapter_command) if args.adapter_command is not None else None,
@@ -231,23 +228,29 @@ def _attempt_summary(attempts, runs):
 
 
 def _write_campaign(out, instances, runs, attempts, suite, storage_summary, *, stages=None):
-    from .generator import catalog, is_blind_safe
+    from .scenarios import catalog, evaluation_policy, get_scenario, is_blind_safe
     from .report import render_report
-    policy = _evaluation_policy()
+    policy = evaluation_policy(instances)
     modes = _summarize(runs, evaluator_version=policy["evaluator_version"])
     kinds = sorted({a["run_kind"] for a in attempts})
+    scenario_ids = sorted({i["recipe"]["scenario"] for i in instances})
+    components = {}
+    for scenario_id in scenario_ids:
+        for component in catalog(scenario_id):
+            components[(component["id"], component["version"])] = component
     summary = {"engine_version": __version__, "evaluation": policy,
                "execution_type": "external_system_evaluation" if any(r["mode"].startswith("external_") for r in runs) or any(a["mode"].startswith("external_") for a in attempts) else "deterministic_framework_verification",
                "real_totem_runs": sum(r["run_kind"] == "real_totem" for r in runs),
-               "run_kinds": kinds, "scenarios": sorted({i["recipe"]["scenario"] for i in instances}),
+               "run_kinds": kinds, "scenarios": scenario_ids,
+               "scenario_definitions": [get_scenario(s).describe() for s in scenario_ids],
                "recipes": len({(i["recipe"]["id"], i["recipe"]["version"]) for i in instances}),
-               "components": len(catalog()), "instances": len(instances),
+               "components": len(components), "instances": len(instances),
                "public_worlds": len({i["world"]["task_id"] for i in instances}),
                "blind_safe": all(is_blind_safe(i) for i in instances),
                "runs": len(runs), "attempts": _attempt_summary(attempts, runs),
                "suite": suite, "modes": modes, "stages": stages or {}, "storage": storage_summary}
     report = {"audience": "maintainer", "generated_at": datetime.now(timezone.utc).isoformat(),
-              "summary": summary, "components": catalog(), "instances": instances, "runs": runs, "attempts": attempts}
+              "summary": summary, "components": list(components.values()), "instances": instances, "runs": runs, "attempts": attempts}
     write_json(out / "suite.json", suite)
     write_json(out / "summary.json", summary)
     write_json(out / "results.json", report)
@@ -256,7 +259,7 @@ def _write_campaign(out, instances, runs, attempts, suite, storage_summary, *, s
 
 
 def _validate_run_request(args, instances):
-    from .generator import validate_instance, is_blind_safe
+    from .scenarios import validate_instance, is_blind_safe, scenario_for_instance
     if args.run_kind == "real_totem" and not (getattr(args, "context", None) is not None or args.adapter_command is not None):
         raise ValueError("real_totem requires an actual external context or adapter; built-ins are framework verification")
     if not math.isfinite(args.adapter_timeout) or args.adapter_timeout <= 0:
@@ -269,6 +272,10 @@ def _validate_run_request(args, instances):
             raise ValueError("Invalid instance: " + "; ".join(errors))
         if not is_blind_safe(instance) and not getattr(args, "allow_legacy_replay", False):
             raise ValueError("Legacy instance is not blind-safe; use --allow-legacy-replay for historical framework verification")
+        if getattr(args, "context", None) is None and args.adapter_command is None:
+            scenario = scenario_for_instance(instance)
+            if args.mode not in scenario.modes:
+                raise ValueError(f"Mode {args.mode!r} is not supported by scenario {scenario.id!r}")
 
 
 def _prepare_output(path):
@@ -281,15 +288,15 @@ def _prepare_output(path):
 
 def run_one(args):
     from .storage import Store
-    from .generator import catalog
+    from .scenarios import catalog
     instance = read_json(args.instance)
     _validate_run_request(args, [instance])
     out = _prepare_output(args.out)
     group = "TDG-" + uuid.uuid4().hex
     suite = {"id": "totem-single", "version": __version__ + "-" + digest(instance["id"])[:10],
-             "instance_ids": [instance["id"]], "split": "development", "evaluation": _evaluation_policy()}
+             "instance_ids": [instance["id"]], "split": "development", "evaluation": _evaluation_policy(instance)}
     with Store(out / "benchmark.sqlite3") as store:
-        store.register_components(catalog())
+        store.register_components(catalog(instance["recipe"]["scenario"]))
         store.put_instance(instance)
         store.put_suite(suite)
         attempt, run = _record_attempt(store, instance, args, _run_config(args, instance, group, suite))
@@ -308,11 +315,9 @@ def run_one(args):
 
 
 def run_suite(args):
-    from .generator import catalog
+    from .scenarios import catalog, evaluation_policy
     from .storage import Store
     suite = read_json(args.suite)
-    if suite.get("evaluation") != _evaluation_policy():
-        raise ValueError("Suite must explicitly pin the current evaluator, score profile and controller")
     ids = suite.get("instance_ids")
     if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids):
         raise ValueError("Suite requires unique nonempty instance_ids")
@@ -326,11 +331,14 @@ def run_suite(args):
             raise ValueError("Instance file does not match frozen suite membership")
         instances.append(instance)
     _validate_run_request(args, instances)
+    if suite.get("evaluation") != evaluation_policy(instances):
+        raise ValueError("Suite must explicitly pin the selected scenarios' evaluator, score profile and controller")
     out = _prepare_output(args.out)
     group = "TDG-" + uuid.uuid4().hex
     runs, attempts = [], []
     with Store(out / "benchmark.sqlite3") as store:
-        store.register_components(catalog())
+        for scenario_id in {i["recipe"]["scenario"] for i in instances}:
+            store.register_components(catalog(scenario_id))
         for instance in instances:
             store.put_instance(instance)
         store.put_suite(suite)
@@ -346,31 +354,35 @@ def run_suite(args):
 
 
 def demo(args):
-    from .generator import catalog, recipes, compile_recipe
+    from .scenarios import catalog, recipes, compile_recipe, evaluation_policy, select_scenarios
     from .storage import Store
-    out = _prepare_output(args.out)
     seeds = [int(v) for v in args.seeds.split(",")]
-    modes = [v.strip() for v in args.modes.split(",") if v.strip()]
+    selector = getattr(args, "scenario", "rescheduling")
+    specs = select_scenarios(selector)
+    defaults = specs[0].modes
+    modes = [v.strip() for v in (args.modes or ",".join(defaults)).split(",") if v.strip()]
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError("Seeds must be a nonempty list of unique integers")
     if not modes or len(set(modes)) != len(modes):
         raise ValueError("Modes must be a nonempty list without duplicates")
-    if any(v not in ("reference", "native_calendar", "latest_message") for v in modes):
+    if any(v not in spec.modes for v in modes for spec in specs):
         raise ValueError("Unknown diagnostic mode")
     stages = {}
     start = time.perf_counter()
-    instances = [compile_recipe(recipe, seed) for recipe in recipes() for seed in seeds]
+    instances = [compile_recipe(recipe, seed) for recipe in recipes(selector) for seed in seeds]
+    policy = evaluation_policy(instances)
+    out = _prepare_output(args.out)
     stages["compile_and_validate_seconds"] = round(time.perf_counter() - start, 6)
-    suite = {"id": "totem-dynamic-development", "version": __version__ + "-" + digest({"ids": [i["id"] for i in instances], "evaluation": _evaluation_policy()})[:10],
+    suite = {"id": "totem-dynamic-development" if selector == "rescheduling" else f"totem-{selector}-development", "version": __version__ + "-" + digest({"ids": [i["id"] for i in instances], "evaluation": policy})[:10],
              "split": "development", "kind": "synthetic_development", "seeds": seeds,
-             "evaluation": _evaluation_policy(),
+             "evaluation": policy,
              "instance_ids": [i["id"] for i in instances], "scenarios": sorted({i["recipe"]["scenario"] for i in instances}),
              "note": "Controlled synthetic fixture verification. Not a held-out Totem performance benchmark."}
     runs, attempts = [], []
     group = "TDG-" + uuid.uuid4().hex
     start = time.perf_counter()
     with Store(out / "benchmark.sqlite3") as store:
-        store.register_components(catalog())
+        store.register_components(catalog(selector))
         for instance in instances:
             store.put_instance(instance)
             export_instance(instance, out / "instances")
@@ -395,7 +407,9 @@ def demo(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="totem-bench", description="Totem 动态组合评测框架")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("catalog", help="打印模块目录与内置配方")
+    catalogp = sub.add_parser("catalog", help="打印模块目录与内置配方")
+    catalogp.add_argument("--scenario", default="all", help="场景或业务域；默认 all")
+    sub.add_parser("scenarios", help="查看已注册场景、输入模式与独立评分策略")
     generate = sub.add_parser("generate", help="根据配方生成和冻结实例")
     choose = generate.add_mutually_exclusive_group(required=True)
     choose.add_argument("--recipe", help="JSON recipe file")
@@ -407,7 +421,7 @@ def main(argv=None):
     run = sub.add_parser("run", help="对单实例执行参考实现或接入一个Context输出")
     run.add_argument("--instance", required=True)
     source = run.add_mutually_exclusive_group()
-    source.add_argument("--mode", choices=["reference","native_calendar","latest_message"], default="reference")
+    source.add_argument("--mode", default="reference", help="所选场景支持的参考或诊断模式")
     source.add_argument("--context", help="JSON Context from the system under test")
     source.add_argument("--adapter-command", help="Trusted executable: JSON world on stdin, JSON Context on stdout; no shell")
     run.add_argument("--adapter-timeout", type=float, default=30)
@@ -420,7 +434,7 @@ def main(argv=None):
     batch.add_argument("--suite", required=True, help="Frozen suite JSON with evaluation policy")
     batch.add_argument("--instances", required=True, help="Maintainer-only evaluator instance directory")
     batch_source = batch.add_mutually_exclusive_group()
-    batch_source.add_argument("--mode", choices=["reference","native_calendar","latest_message"], default="reference")
+    batch_source.add_argument("--mode", default="reference")
     batch_source.add_argument("--adapter-command")
     batch.add_argument("--adapter-timeout", type=float, default=30)
     batch.add_argument("--run-kind", choices=["framework_verification","real_totem"], default="framework_verification")
@@ -431,7 +445,8 @@ def main(argv=None):
     demop = sub.add_parser("demo", help="完整生成、运行、评分、保存及报告")
     demop.add_argument("--out", default="local-runs/demo")
     demop.add_argument("--seeds", default="0,7")
-    demop.add_argument("--modes", default="reference,native_calendar,latest_message")
+    demop.add_argument("--modes", help="逗号分隔；默认采用所选场景的全部诊断模式")
+    demop.add_argument("--scenario", default="rescheduling", help="rescheduling、dinner、meeting 或 expense")
     reportp = sub.add_parser("report", help="从实际results.json重新生成离线报告")
     reportp.add_argument("results")
     reportp.add_argument("--out", required=True)
@@ -442,10 +457,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "catalog":
-            from .generator import catalog, recipes
-            print(json.dumps({"components":catalog(),"recipes":recipes()},ensure_ascii=False,indent=2))
+            from .scenarios import catalog, recipes
+            print(json.dumps({"components":catalog(args.scenario),"recipes":recipes(args.scenario)},ensure_ascii=False,indent=2))
+        elif args.command == "scenarios":
+            from .scenarios import list_scenarios
+            print(json.dumps({"scenarios": list_scenarios()}, ensure_ascii=False, indent=2))
         elif args.command == "generate":
-            from .generator import compile_recipe, recipes
+            from .scenarios import compile_recipe, recipes
             if args.recipe:
                 recipe = read_json(args.recipe)
             else:
@@ -456,7 +474,7 @@ def main(argv=None):
             paths = export_instance(instance,args.out)
             print(json.dumps({"id":instance["id"],"manifest":instance["manifest"],"files":paths},ensure_ascii=False,indent=2))
         elif args.command == "validate":
-            from .generator import validate_instance
+            from .scenarios import validate_instance
             errors = validate_instance(read_json(args.instance))
             print(json.dumps({"valid":not errors,"errors":errors},ensure_ascii=False,indent=2))
             return 1 if errors else 0
