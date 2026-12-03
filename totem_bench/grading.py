@@ -15,7 +15,7 @@ from .runtime import execute, notification_message, replay_calls, status_reply
 from .context_contract import validate_context_schema
 
 
-EVALUATOR_VERSION = "1.1.0"
+EVALUATOR_VERSION = "1.1.1"
 SCORE_PROFILE = "context50_task50_v1.1"
 
 
@@ -240,7 +240,9 @@ def grade(instance: dict, context: dict, execution: dict) -> dict:
     run = execution if isinstance(execution, dict) else {}
     trace = run.get("trace", [])
     trace_shape_valid = isinstance(trace, list) and all(
-        isinstance(e, dict) and isinstance(e.get("kind"), str)
+        isinstance(e, dict) and set(e) == {"seq", "actor", "kind", "tool", "payload"}
+        and isinstance(e.get("kind"), str)
+        and e["kind"] in {"tool_call", "tool_result", "environment_event", "final_reply"}
         and isinstance(e.get("actor"), str) and isinstance(e.get("payload"), dict)
         and (e.get("tool") is None or isinstance(e.get("tool"), str))
         for e in trace)
@@ -292,7 +294,7 @@ def grade(instance: dict, context: dict, execution: dict) -> dict:
 
     call_events = [e for e in trace if e.get("kind") == "tool_call"]
     result_events = [e for e in trace if e.get("kind") == "tool_result"]
-    actual_tools = [e for e in trace if e.get("kind") in {"tool_call", "tool_result", "environment_event"}]
+    actual_tools = [e for e in trace if e.get("kind") != "final_reply"]
     trace_seq_valid = all(type(e.get("seq")) is int and e["seq"] == n for n, e in enumerate(trace))
     try:
         replayed = replay_calls(world, environment, trace)
@@ -405,6 +407,10 @@ def grade(instance: dict, context: dict, execution: dict) -> dict:
     else:
         writeback_valid = writeback_valid and not writebacks
     add("T06.verified_writeback", "task", writeback_valid, 5, "回写来自已验证的运行状态；无需执行或缺授权时该项预先标为 N/A。", events=[e["seq"] for e in trace if e.get("tool") == "writeback" and isinstance(e.get("seq"), int)], applicable=writes_needed)
+    # N/A removes a scoring weight, not the authenticity requirement. A stopped
+    # task cannot invent Context updates that were never written by a tool.
+    if not writes_needed and run.get("context_updates", []) != writebacks:
+        critical.append("unverified_context_update")
 
     def score(layer: str) -> float:
         entries = [c for c in checks if c["layer"] == layer and c["applicable"]]

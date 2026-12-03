@@ -1,4 +1,28 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.2.0
+# Totem 动态组合 Benchmark & Eval 引擎 v1.3.0
+
+
+## v1.3.0：第一阶段可审查的工程交付
+
+本版按《动态 Benchmark 交付主线任务书 v0.1》补齐正式契约、冻结题集构建、判分对抗校准、配对实验运行器和复现工具。原 v1.2.0 场景及模拟器继续复用。**本次交付仍是工程验证；人工审阅和真实 Totem 对照需要外部证据，不能由规则参考器代替。**
+
+- `docs/TASK_SPEC.md` / `COMPONENT_SPEC.md`：八段任务契约、18 个组件逐项依赖/冲突/公开私有变化及三个完整样例。
+- `python -m totem_bench.phase1 build --out NEW_DIR`：生成 48 个不同模块/约束配置；36 个开发配置执行参考检查，12 个候选留给后续独立复核。不同 seed 不计为新增语义；这些公开合成配置不等于独立人工盲测材料。
+- `python -m totem_bench.calibration --out NEW_DIR --baseline-revision 69a6c023`：运行 75 个预先声明的正负控制，保留完整证据与旧裁判前后对照。改期裁判升级 `1.1.1`，修复 N/A 分支伪造回写、未知轨迹事件与额外轨迹字段漏检；生成器和旧冻结实例不变。
+- `python -m totem_bench.campaign --config CONFIG --out NEW_DIR`：逐题、逐组、逐次保存全部 attempt；错误/超时无回退；记录配对结果、完整性、用量未知值和归因。A/B/C 诊断槽位不冒充 Without/With/Oracle。
+- `python -m totem_bench.http_adapter`：可配置的 Context HTTP 传输模板，已用本地 mock 验证；需要实际 Totem 接口和身份/版本证据后才构成真实接入。
+
+### 一条命令重现本轮工程证据
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/run_phase1.py --out local-runs/phase1-new
+```
+
+输出包含冻结公开输入与私有评估件、审阅表、版本与摘要、75 项校准、两域分别运行的三组诊断（2 次重复）、6 次故意失败的账本演练、全组件子集检查、配对 CSV/JSON/HTML 和 SQLite。仅 `frozen/instances/public` 与复核候选的 `instances/public` 可交给被测系统；整包是维护者资料。使用新目录，避免改写旧证据。
+
+验收状态与交接见 [交付主线](docs/DELIVERY_MAINLINE.md)、[独立审阅流程](docs/INDEPENDENT_REVIEW_PROTOCOL.md)、[配对协议](docs/CAMPAIGN_PROTOCOL.md)、[真实接入交接](docs/PRODUCT_HANDOFF.md)。实际运行结论以 `reports/phase1` 和重现目录中的记录为准。G0 的工程资产可供团队验收；G1 仍需要独立人工校准与独立材料；G2 仍需要真实 Totem 和公平 A/B/C 证据。程序不会自动宣布 G2 通过。
+
+## v1.2.0 既有基础
 
 本版把出题、Context 协议、模拟执行和评分接入统一场景接口。聚餐改期、会议改期和报销材料提交共用命令行、外部适配器、失败账本、数据库、版本管理与离线报告。新增报销场景有独立的材料、任务语义、模拟工具和评分器；原来的改期生成器、评分器及冻结实例保持原版本。
 

@@ -1,4 +1,34 @@
-# Implementation contracts — engine v1.2.0
+# Implementation contracts — engine v1.3.0
+
+## Phase-one delivery contracts
+
+Engine v1.3.0 adds versioned task/component and review specifications, an explicit
+48-configuration matrix, calibration controls, a paired campaign runner, a
+configurable HTTP transport template, and a single reproduction script. See
+[TASK_SPEC](docs/TASK_SPEC.md), [COMPONENT_SPEC](docs/COMPONENT_SPEC.md),
+[RUBRIC_AND_REVIEW](docs/RUBRIC_AND_REVIEW.md), and
+[CAMPAIGN_PROTOCOL](docs/CAMPAIGN_PROTOCOL.md).
+
+The rescheduling evaluator is now `1.1.1`, retaining
+`context50_task50_v1.1`. Frozen generator versions and controller versions do not
+change. Unknown/extra trace events are rejected; forged Context writeback remains
+a critical failure even when its weighted writeback check is N/A. The final
+`passed` flag can therefore be false even when both numerical layers pass.
+
+The phase-one builder executes 36 public synthetic development configurations
+and reserves 12 other configurations for independent review. Reservation is not
+human review or proof of held-out independence. No genuine product identity,
+human review, or production performance is asserted by an engineering run.
+
+Campaigns freeze one exact evaluation policy and preserve all attempts,
+including invalid output, timeout, nonzero adapter exit and runner failure.
+Per-attempt measured time and reported usage are separate; missing usage is null.
+The configured token budget is an after-call check, not an enforced remote token
+limit. Product and reviewer provenance remain declarations to verify externally.
+Only public world is transmitted to an adapter. The transport template has been
+verified against local mocks; no actual Totem endpoint is bundled.
+
+Historical contracts below continue to describe the v1.2.0 provider baseline.
 
 ## Shared scenario interface
 
