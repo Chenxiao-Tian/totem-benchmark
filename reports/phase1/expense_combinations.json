@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "compiled": 256,
+    "evaluated": 256,
+    "passed": 256,
+    "reverse_order_equal": 256,
+    "subsets": 256
+  },
+  "elapsed_seconds": 0.581667,
+  "engine_version": "1.3.0",
+  "evaluation": {
+    "controller": "expense-fixed-v1",
+    "evaluator_version": "expense-1.0.0",
+    "score_profile": "expense_context50_task50_v1"
+  },
+  "failures": [],
+  "generated_at": "2026-12-03T13:15:53.186510+00:00",
+  "negative_controls": [
+    {
+      "detected": true,
+      "mode": "stale_receipts",
+      "module": "expense.receipt_correction"
+    },
+    {
+      "detected": true,
+      "mode": "duplicate_blind",
+      "module": "expense.duplicate_receipt"
+    }
+  ],
+  "outcomes": {
+    "already_submitted": 16,
+    "blocked_by_permission": 64,
+    "needs_clarification": 128,
+    "policy_violation": 32,
+    "submission_failed": 8,
+    "submitted": 8
+  },
+  "passed": true,
+  "public_boundary_checks": [
+    {
+      "distinct_private_when_changed": true,
+      "modules": [],
+      "same_public_world": true
+    },
+    {
+      "distinct_private_when_changed": true,
+      "modules": [
+        "expense.submission_failure"
+      ],
+      "same_public_world": true
+    },
+    {
+      "distinct_private_when_changed": true,
+      "modules": [
+        "expense.already_submitted"
+      ],
+      "same_public_world": true
+    },
+    {
+      "distinct_private_when_changed": true,
+      "modules": [
+        "expense.already_submitted",
+        "expense.submission_failure"
+      ],
+      "same_public_world": true
+    }
+  ],
+  "scope": {
+    "enumeration": "all catalog-order subsets and each reversed ordering",
+    "excluded": [
+      "other permutations",
+      "other parameters/seeds",
+      "open invoices",
+      "live products",
+      "real reimbursement policies"
+    ],
+    "interpretation": "Controlled engineering consistency, not product performance.",
+    "module_order": [
+      "expense.receipt_correction",
+      "expense.duplicate_receipt",
+      "expense.missing_receipt",
+      "expense.policy_change",
+      "expense.private_note",
+      "expense.no_submit_permission",
+      "expense.already_submitted",
+      "expense.submission_failure"
+    ],
+    "parameters": {},
+    "scenario": "expense",
+    "seed": 0
+  }
+}

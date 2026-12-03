@@ -1,0 +1,8 @@
+{"stage": "frozen", "development_cases": 36, "review_candidate_cases": 12, "reference_passed": 36}
+{"stage": "calibration", "matched": 75, "total": 75}
+{"stage": "rescheduling", "attempts": 156, "graded": 156}
+{"stage": "expense", "attempts": 60, "graded": 60}
+{"stage": "failure_accounting", "attempts": 6, "graded": 0, "statuses": {"invalid_output": 2, "adapter_timeout": 2, "adapter_error": 2}}
+{"stage": "combinations_rescheduling", "counts": {"attempts": 2048, "declared_valid": 1152, "declared_invalid": 896, "rejected": 896, "compiled": 1152, "evaluated": 1152, "passed": 1152}, "passed": true}
+{"stage": "combinations_expense", "counts": {"subsets": 256, "compiled": 256, "evaluated": 256, "passed": 256, "reverse_order_equal": 256}, "passed": true}
+{"stage": "complete", "all_attempts": 222, "real_totem_calls": 0, "human_reviewed_cases": 0, "out": "/workspace/scratch/04755606fa5a/totem-benchmark/local-runs/phase1-release"}
