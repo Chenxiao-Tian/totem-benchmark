@@ -6,6 +6,22 @@
 
 先读[会议要求与来源矩阵](MEETING_REQUIREMENTS.md)，再核对[共享契约草案](SHARED_CONTRACT.md)。矩阵分别标出原会议方向、后续Simulation决定、任务书v0.1建议和实际工程结果，不能相互代替。
 
+## v0.4.1 交接复核增量（不改变冻结 benchmark 版本）
+
+新增 [交接生成器](../../scripts/prepare_alignment_review.py) 及 [回归测试](../../tests/test_alignment_handoff.py)。在新目录完整复演后，执行：
+
+```bash
+python3 scripts/run_meeting_delivery.py --out NEW_EVIDENCE
+python3 scripts/prepare_alignment_review.py --source NEW_EVIDENCE --out NEW_HANDOFF
+```
+
+- 生成器先校验四类证据、同源与摘要；拒绝已存在的输出目录、源目录内写入、损坏的证据。
+- 维护者专用 `composition_contrast.maintainer.json`：固定撤回，比较恢复 × 隐藏抢位的四个既有配置 D02/D03/D12/D13。检查两个隐藏反事实的公开输入与初始 Context 完全相同，恢复改变候选和撤回状态，实际 trace 是否触发抢位，最终时段与停止是否符合预声明业务义务。读取既有四次 reference check，不增加独立题或 campaign attempts。
+- **只发 `NEW_HANDOFF/reviewer_world_only/` 给阶段 A 审阅者**：三份去重的原字节 world、每题空白答卷、通用说明及 SHA-256 manifest。不发配方、gold、隐藏环境、实际轨迹、对照报告。答卷填写后另封存，记录人员独立性、真实时间及首次揭示时间；公开开发题不能冒充秘密盲测。当前只支持静态 world 的导出；时间层独立材料需另行按 checkpoint 分发审阅者自己的 memory，不得从 reference 输出复制。
+- 使用更新后的 [会议决议模板](DECISION_TEMPLATE.md)，分别决定旧快照、时间协议、组合对照、独立校准和真实接入，所有真人结论仍 pending。
+
+以上为工程交接强化；不改变 1.4.1 冻结结果、旧评分权重或历史分母。新增测试运行状态以对应新提交的 CI 为准。
+
 ## 入口与使用条件
 
 - [10分钟逐字讲稿](TALK_TRACK_10MIN.md)：用于展示和收集决定；不以10分钟展示代替完整人工审核。
