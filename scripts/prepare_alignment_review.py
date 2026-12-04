@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.run_meeting_delivery import verify_sections
+from scripts.run_meeting_delivery import verify_manifest, verify_sections
 
 
 def read(path):
@@ -113,6 +113,8 @@ def prepare(source, out):
             "Use a separate new output directory; never overwrite or write inside source evidence")
     check = verify_sections(*(source / name for name in ("baseline", "shared", "composition", "upgrade")))
     require(check["passed"] is True, "Source four-section verification failed: " + str(check["errors"]))
+    verify_manifest(source, {"summary.json", "verification.json", "source_manifest.json", "index.html",
+                             *(name + "/HASH_MANIFEST.json" for name in ("baseline", "shared", "composition", "upgrade"))})
     contrast = composition_contrast(source / "composition")
     dataset = read(source / "shared/dataset-manifest.json")
     entries = {}
