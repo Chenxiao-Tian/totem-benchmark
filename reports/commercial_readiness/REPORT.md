@@ -17,7 +17,7 @@
 | 本地关闭快照恢复 | 两域通过 | 整目录复制后按相同锚点重审；非生产灾备证明 |
 | 独立人工评审 | **0** | 程序及多代理审查不计入 G1 |
 | 真实 Totem 调用 | **0** | 全部网络验证为本地 mock；没有产品效果/费用结论 |
-| 新提交远端 CI | 提交后另核对 | 不引用旧 311 项 CI 来证明当前代码 |
+| 当前代码远端 CI | Python 3.11 / 3.12 均成功 | run 47373429012；完整回归、组合验证、复演及新门禁；3.12 另含安装 smoke |
 
 所有数据来自本次实际输出。详细原始日志、摘要和逐项 checks 见同目录 `unittest.log`、`validation.json`、`source_manifest.json`；完整维护者证据另交付。
 
@@ -63,3 +63,7 @@ Python 官方文档说明 communicate 会把读取数据缓冲在内存中，因
 
 - https://docs.python.org/3.12/library/subprocess.html
 - https://airc.nist.gov/airmf-resources/playbook/measure/
+
+## 当前代码的远端 CI
+
+代码提交 `2d03e08d171328cfb56957a7711120dbfbee4830` 的 [Continuous validation](https://github.com/Chenxiao-Tian/totem-benchmark/actions/runs/47373429012) 已成功。两种 Python 均运行完整测试、两域组合验证、Phase 1、会议完整复演和商业接入工程复演；3.12 另通过普通安装及仓库外 CLI smoke。`ci.json` 保留实际各 job/step 状态。该记录只证明所列代码与工程检查，不证明 G1/G2 或生产部署。

@@ -106,10 +106,17 @@
     }
   },
   "ci": {
-    "status": "pending_for_new_commit",
-    "old_ci_not_counted": true
+    "status": "success",
+    "tested_commit": "2d03e08d171328cfb56957a7711120dbfbee4830",
+    "run_id": 47373429012,
+    "url": "https://github.com/Chenxiao-Tian/totem-benchmark/actions/runs/47373429012",
+    "python_versions": [
+      "3.11",
+      "3.12"
+    ]
   },
   "commercial_release_approved": false,
   "human_reviews": 0,
-  "real_totem_calls": 0
+  "real_totem_calls": 0,
+  "validated_code_revision": "2d03e08d171328cfb56957a7711120dbfbee4830"
 }
