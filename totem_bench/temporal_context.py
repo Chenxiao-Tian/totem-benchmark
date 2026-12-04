@@ -9,7 +9,8 @@ from __future__ import annotations
 from copy import deepcopy
 
 from .temporal_protocol import (EXPENSE_FIELDS, MODES, PROTOCOL_VERSION, RESCHED_FIELDS,
-                                timestamp, validate_event, validate_request, visible)
+                                timestamp, validate_event, validate_permission_consistency,
+                                validate_request, visible)
 
 
 def _order(event, mode):
@@ -148,6 +149,8 @@ def respond(request, mode="reference"):
             raise ValueError("An immutable event ID was rewritten")
         by_id[event["id"]] = deepcopy(event)
     events = list(by_id.values())
+    # A conflict can span two deliveries; checking this delta alone is insufficient.
+    validate_permission_consistency(events)
     context = deepcopy(memory["first_context"]) if mode == "stale_only" and "first_context" in memory else _reduce(events, request["brief"], request["as_of"], mode)
     next_memory = {"protocol": PROTOCOL_VERSION, "episode_id": request["episode_id"],
                    "last_checkpoint": request["checkpoint_index"], "as_of": request["as_of"],

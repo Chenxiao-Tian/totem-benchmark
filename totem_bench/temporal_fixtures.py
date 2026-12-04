@@ -13,7 +13,7 @@ import re
 
 from .temporal_protocol import (CHECK_IDS, CORE_CHECKS, FIXTURE_VERSION, PROTOCOL_VERSION,
                                 SCORE_PROFILE, timestamp, validate_brief, validate_context,
-                                validate_event, visible)
+                                validate_event, validate_permission_consistency, visible)
 
 DEFAULT_FIXTURES = Path(__file__).with_name("data") / "temporal_context_v0.1.json"
 
@@ -52,6 +52,7 @@ def validate_fixtures(data):
                 if key in revisions and revisions[key] != event["payload"]:
                     raise ValueError("Conflicting same-revision receipts are outside this profile")
                 revisions[key] = deepcopy(event["payload"])
+        validate_permission_consistency(episode["events"])
         checkpoints = episode["checkpoints"]
         if not isinstance(checkpoints, list) or not 2 <= len(checkpoints) <= 4:
             raise ValueError("Temporal episodes require 2 to 4 checkpoints")

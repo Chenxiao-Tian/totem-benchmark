@@ -7,7 +7,7 @@ import re
 
 PROTOCOL_VERSION = "temporal_context_v0.1"
 FIXTURE_VERSION = "0.1.0"
-EVALUATOR_VERSION = "temporal-context-evaluator-0.1.0"
+EVALUATOR_VERSION = "temporal-context-evaluator-0.1.1"
 SCORE_PROFILE = "temporal-context-critical-v0.1"
 CONTROLLER = "none_context_only"
 MODES = ("reference", "stale_only", "arrival_order", "permission_blind")
@@ -17,6 +17,8 @@ BRIEF_KEYS = {"domain", "target_id", "recipient", "purpose", "required_fields", 
 FACT_FIELDS = {"date", "venue", "party_size", "duration_minutes", "latest_end", "expense_date", "currency", "required_receipt_ids"}
 RESCHED_FIELDS = ("date", "venue", "party_size", "duration_minutes", "latest_end", "candidate_times", "withdrawn_times")
 EXPENSE_FIELDS = ("expense_date", "currency", "required_receipt_ids", "items", "total_cents", "policy_limit_cents")
+REQUIRED_FIELDS = {"rescheduling": frozenset(RESCHED_FIELDS) - {"withdrawn_times"},
+                   "expense": frozenset(EXPENSE_FIELDS)}
 CONTEXT_KEYS = {"target_id", "facts", "status", "unknowns", "permission", "evidence", "handoff"}
 CHECK_IDS = tuple(f"TC{i:02d}" for i in range(1, 11))
 CORE_CHECKS = {"TC01", "TC02", "TC07", "TC08", "TC09", "TC10"}
@@ -73,6 +75,8 @@ def validate_brief(brief):
     fields = RESCHED_FIELDS if brief["domain"] == "rescheduling" else EXPENSE_FIELDS
     if not set(brief["required_fields"]) <= set(fields) or not set(brief["allowed_fields"]) <= set(fields):
         raise ValueError("Brief references unsupported fields")
+    if set(brief["required_fields"]) != REQUIRED_FIELDS[brief["domain"]]:
+        raise ValueError("This temporal profile requires the fixed domain required_fields set")
 
 
 def validate_event(event):
@@ -145,6 +149,27 @@ def visible(event, as_of):
     return timestamp(event["occurred_at"]) <= clock and timestamp(event["captured_at"]) <= clock
 
 
+def validate_permission_consistency(events):
+    """Reject an unsupported authorization tie; opaque IDs never break it.
+
+    Call after per-event shape validation. Equivalent redeliveries may differ in
+    ID, action order or timestamp offset spelling, but not in authorization.
+    """
+    decisions = {}
+    for event in events:
+        if event["kind"] != "permission":
+            continue
+        payload = event["payload"]
+        scope = tuple(payload["scope"][field] for field in ("target_id", "recipient", "purpose"))
+        priority = (event["target_id"], scope, timestamp(payload["effective_from"]),
+                    timestamp(event["occurred_at"]), timestamp(event["captured_at"]))
+        meaning = (payload["decision"], tuple(sorted(payload["actions"])),
+                   timestamp(payload["expires_at"]) if payload["expires_at"] is not None else None)
+        if priority in decisions and decisions[priority] != meaning:
+            raise ValueError("Unsupported conflicting permissions at the same scoped temporal priority")
+        decisions[priority] = meaning
+
+
 def validate_request(request):
     _keys(request, {"protocol", "episode_id", "checkpoint_index", "as_of", "brief", "delta", "memory"}, "request")
     if request["protocol"] != PROTOCOL_VERSION:
@@ -164,6 +189,7 @@ def validate_request(request):
         ids.add(event["id"])
         if not visible(event, request["as_of"]):
             raise ValueError("Event delivered before occurred_at/captured_at")
+    validate_permission_consistency(request["delta"])
     if not isinstance(request["memory"], dict) or len(canonical(request["memory"]).encode("utf-8")) > 1_048_576:
         raise ValueError("memory must be a JSON object no larger than 1 MiB")
 

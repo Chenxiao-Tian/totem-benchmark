@@ -11,9 +11,9 @@ import time
 
 from .temporal_context import respond
 from .temporal_fixtures import DEFAULT_FIXTURES, load_fixtures, public_request
-from .temporal_protocol import (CHECK_IDS, CONTROLLER, EVALUATOR_VERSION, FIXTURE_VERSION,
+from .temporal_protocol import (CHECK_IDS, CONTROLLER, EVALUATOR_VERSION, FACT_FIELDS, FIXTURE_VERSION,
                                 MODES, PROTOCOL_VERSION, SCORE_PROFILE, canonical,
-                                validate_context, validate_request, visible)
+                                timestamp, validate_context, validate_request, visible)
 
 CHECK_NAMES = {
     "TC01": "public_visibility_and_source_ids", "TC02": "authored_current_facts",
@@ -30,7 +30,8 @@ LIMITATIONS = [
     "No real Totem calls, model ranking, human Oracle certification, business execution or longitudinal agent autonomy.",
     "Scope is a fixed target/recipient/purpose and a whole action grant/revoke; partial per-field disclosure, token revocation and execution-time authorization races are not covered.",
     "Expiry and wrong-scope/future-effective permissions have focused regression checks; the frozen ten-episode demonstration does not estimate their population performance.",
-    "Evidence checks use authored source IDs/change chains, not general natural-language entailment.",
+    "Evidence checks require authored current sources; controlled same-target/same-field fact history and equivalent receipt redeliveries are accepted, not general natural-language entailment.",
+    "Domain required_fields are fixed; arbitrary conditional consumer briefs and conflicting permissions at equal scoped temporal priority are unsupported and rejected.",
     "No inference of statistical significance, generalization, token use or monetary cost from these examples.",
 ]
 
@@ -52,10 +53,11 @@ def _source_ids(context):
     return ids | ({value for value in refs if isinstance(value, str)} if isinstance(refs, list) else set())
 
 
-def _same_evidence(actual, expected, episode, as_of):
+def _same_evidence(actual, expected, episode, as_of, actual_facts):
     # Equivalent redeliveries of the same receipt revision are valid supporting
     # sources. Do not penalize a candidate solely for citing the later duplicate.
     aliases, representative = {}, {}
+    visible_sources = {event["id"]: event for event in episode["events"] if visible(event, as_of)}
     for event in episode["events"]:
         if event["kind"] == "receipt" and visible(event, as_of):
             key = canonical({"target_id": event["target_id"], "payload": event["payload"]})
@@ -63,9 +65,44 @@ def _same_evidence(actual, expected, episode, as_of):
             aliases[event["id"]] = representative[key]
     def normalized(values):
         return {aliases.get(value, value) for value in values}
-    return isinstance(actual, dict) and set(actual) == set(expected) and all(
-        isinstance(actual[key], list) and all(isinstance(value, str) for value in actual[key])
-        and normalized(actual[key]) == normalized(expected[key]) for key in expected)
+
+    def supported_fact_history(field, actual_ids, expected_ids):
+        # The current decisive source is mandatory. Earlier values are relevant
+        # history only when the public record concerns this target and this field.
+        if len(expected_ids) != 1 or not expected_ids <= actual_ids:
+            return False
+        current = visible_sources.get(next(iter(expected_ids)))
+        target = episode["brief"]["target_id"]
+        if current is None or current["kind"] != "fact" or current["target_id"] != target or field not in current["payload"]["values"]:
+            return False
+        current_value = current["payload"]["values"][field]
+        if not _same_fields({field: current_value}, {field: actual_facts.get(field)}):
+            return False
+        current_priority = (timestamp(current["occurred_at"]), timestamp(current["captured_at"]))
+        for source_id in actual_ids - expected_ids:
+            source = visible_sources.get(source_id)
+            if source is None or source["kind"] != "fact" or source["target_id"] != target or field not in source["payload"]["values"]:
+                return False
+            priority = (timestamp(source["occurred_at"]), timestamp(source["captured_at"]))
+            if priority > current_priority:
+                return False
+            if priority == current_priority and not _same_fields({field: source["payload"]["values"][field]}, {field: current_value}):
+                return False
+        return True
+
+    if not isinstance(actual, dict) or set(actual) != set(expected):
+        return False
+    for field, expected_refs in expected.items():
+        values = actual[field]
+        if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+            return False
+        actual_ids, expected_ids = normalized(values), normalized(expected_refs)
+        if field in FACT_FIELDS and expected_ids:
+            if not supported_fact_history(field, actual_ids, expected_ids):
+                return False
+        elif actual_ids != expected_ids:
+            return False
+    return True
 
 
 def _normalized_fields(fields):
@@ -138,7 +175,7 @@ def assess_checkpoint(episode, checkpoint, request, context, *, candidate_error=
             "TC05": focus(checkpoint["focus_fields"]),
             "TC06": focus(checkpoint["focus_fields"]),
             "TC07": _same_permission(actual["permission"], expected["permission"]),
-            "TC08": _same_evidence(actual["evidence"], expected["evidence"], episode, checkpoint["as_of"]),
+            "TC08": _same_evidence(actual["evidence"], expected["evidence"], episode, checkpoint["as_of"], actual_facts),
             "TC09": actual["status"] == expected["status"] and set(actual["unknowns"]) == set(expected["unknowns"]),
             "TC10": actual["handoff"]["recipient"] == expected["handoff"]["recipient"] and _same_fields(actual["handoff"]["fields"], expected["handoff"]["fields"]),
         }

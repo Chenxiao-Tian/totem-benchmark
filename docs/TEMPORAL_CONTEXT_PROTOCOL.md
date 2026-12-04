@@ -18,7 +18,7 @@ python -m unittest discover -s tests -p test_temporal_context.py -v
 |---|---|
 | 协议 | `temporal_context_v0.1` |
 | Fixture 版本 | `0.1.0` |
-| Evaluator | `temporal-context-evaluator-0.1.0` |
+| Evaluator | `temporal-context-evaluator-0.1.1` |
 | Score profile | `temporal-context-critical-v0.1` |
 | Controller | `none_context_only` |
 | 默认题单 | `totem_bench/data/temporal_context_v0.1.json` |
@@ -54,6 +54,8 @@ python -m unittest discover -s tests -p test_temporal_context.py -v
 
 Context 的字段为 `target_id / facts / status / unknowns / permission / evidence / handoff`。rescheduling facts 包含日期、地点、人数、时长、最晚结束、有效候选和撤回候选；expense facts 包含费用日期、币种、要求收据、有效明细、总额和适用额度。
 
+本 profile 的 `required_fields` 是固定集合，顺序无关：rescheduling 为 `date / venue / party_size / duration_minutes / latest_end / candidate_times`；expense 为 `expense_date / currency / required_receipt_ids / items / total_cents / policy_limit_cents`。不支持删减成任意子集或条件 Brief。这样，缺少政策的报销情境会明确保留 `policy_limit_cents` 未知并返回 needs_clarification；不能通过删掉需求字段绕过领域前置条件。`allowed_fields` 仍只能选择这个领域已声明的字段。
+
 memory 上限为 1 MiB，响应上限为 2 MiB；JSON 不允许 NaN/Infinity。输入/输出非法、异常或 memory 丢失均留下证据。若某次调用产生非法响应，该情境后续检查点标记 `BlockedByPriorCheckpointFailure`，不会借参考状态、旧的正确 memory 或其他候选输出恢复。预定检查点数与实际 candidate invocation 数分别记录。
 
 参考候选把自己已见事件保存在 memory，再按公共规则重建 Context。这检验源信息保留与时间语义；不等于学得了通用长期记忆。每个 mode 和每个 episode 都独立清空初始 memory。
@@ -77,6 +79,8 @@ permission 是独立事件，包含：
 - occurred_at 与 captured_at：与其他事件相同的可见性双门。
 
 先在当前可见、scope 匹配且已经生效的记录中按 effective_from 选择最新决定，再检查到期。最新决定到期时返回 unknown，不回退复活旧 grant。缺失、尚未生效、scope 不匹配或已到期的权限不会被猜为授权；事实完整时状态为 blocked_by_permission，并保留 permission unknown。事实也缺失时保持 needs_clarification，同时仍保留未知权限。revoke 明确给出 revoked 和空 allowed_actions。
+
+同 target/scope 且 effective_from、occurred_at、captured_at 都处于相同时间优先级的权限事件，若 decision、actions 集合或 expires_at 不等价，属于本 profile 不支持的冲突，必须拒绝，不能按不透明的 event ID 决定授权或撤权。检查同时覆盖单次 delta、候选 memory 与新 delta 的合并、以及完整作者 fixture。语义等价的重送允许改变 ID、actions 顺序或表示同一时刻的时区偏移写法。这个跨事件规则由 validator 执行，JSON Schema 的单记录结构检查不能单独保证它。
 
 这里只模拟固定 scope 下整体动作的授权生命周期。不覆盖字段级披露撤销、密钥/令牌 revocation、部分 action grant 合并或执行过程中突然撤权。handoff 是本地准备的数据视图，allowed_fields 由固定 brief 约束；动作撤权不会被误称为已向外发送数据，也不会触发业务写入。
 
@@ -124,6 +128,10 @@ permission 是独立事件，包含：
 
 TC02 与 TC03–TC06 有意重叠，后者用于定位哪种时间语义失败，不代表多个独立能力证据。TC08 对有限来源链作检查，并接受同修订相同收据的等价来源；没有通用文本蕴涵评审。TC10 只检查这个 profile 的输出范围与内容，不能推导整体隐私安全。
 
+对于直接由 `fact` 记录支持的字段，TC08 要求当前决定性来源必须存在、且该来源的字段值支持实际声称的当前值；同时允许相关历史补证。补证必须属于同一 target、包含同一字段，发生/捕获时间优先级不得晚于当前来源；若时间优先级完全相同，字段值也须等价。例如，T03 的 `facts-0` 先说明 60 分钟，`duration-1` 随后改为 90 分钟；只引用 `duration-1` 或同时引用这两条都可支持当前 90 分钟。只引用旧 60 分钟、沿用旧事实值、引用其他目标/其他字段/未来来源，均不能通过。允许历史来源表达当时的旧值，不把整个历史链错误当成同时成立的当前值。
+
+这一补证规则只扩展直接 fact 字段；候选撤回/恢复的必要链、政策、权限及收据衍生字段仍按各自的有限支持规则检查。不会因为接受相关事实历史，就允许把他单收据、未来生效政策或私人 note 添加为当前字段的证据。
+
 candidate_times、withdrawn_times、required_receipt_ids 具有集合语义；items 按 receipt_id 比较。字段、数值、revision、数量仍严格核查；排列顺序不同不会导致错误失败。证据 ID 也按集合比较，重复 ID 不合法。
 
 评估入口绑定 protocol、episode_id、checkpoint_index、as_of、brief 及新增事件的完整内容，防止把未来输入或另一任务挂到当前 checkpoint。非法输入/输出单独标为 invalid_input/invalid_output，异常标 candidate_error，不会成为通过样本。每个失败保留具体 checkpoint、检查 ID、期望/实际值和来源证据。
@@ -149,3 +157,7 @@ candidate_times、withdrawn_times、required_receipt_ids 具有集合语义；it
 - `evaluator_private/fixtures.json`：运行时冻结的完整作者题单，候选不接收此文件。
 
 不填充未采集的 model_calls、tokens 或 cost；这些值保留 null。同一输入与源版本下的语义结果应可重现；墙钟耗时会波动，不能声称整个输出目录字节级恒等。
+
+## 9. Evaluator 0.1.1 修订边界
+
+本次以三个实际反例修订原 evaluator：拒绝相同时间优先级的非等价权限冲突；收紧原本接受但未实现的 required_fields 子集；允许直接事实的受控相关历史补证并保留当前证据要求。默认十题 JSON、检查项及关键条件聚合方法保持原样，因此 fixture_version 与 score_profile 不变；evaluator_version 升级为 0.1.1，旧运行仍保留自己的版本。修复记录和回归证明工程边界更明确，独立人工审阅数量不会因此增加。

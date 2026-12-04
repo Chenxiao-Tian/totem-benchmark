@@ -171,6 +171,68 @@ class TemporalContextTests(unittest.TestCase):
         self.assertEqual([context["permission"]["evidence"] for context in contexts], [["grant-0"], ["revoke-1"], ["grant-2"]])
         self.assertEqual(contexts[1]["status"], "blocked_by_permission")
 
+    def test_equal_priority_permission_conflicts_rejected_independent_of_ids(self):
+        for source_id in ("a-revoke", "z-revoke"):
+            with self.subTest(source_id=source_id):
+                request = self.first_request()
+                revoke = deepcopy(next(event for event in request["delta"] if event["kind"] == "permission"))
+                revoke["id"], revoke["payload"]["decision"] = source_id, "revoke"
+                request["delta"].append(revoke)
+                for operation in (validate_request, respond):
+                    with self.assertRaisesRegex(ValueError, "conflicting permissions"):
+                        operation(request)
+                data = deepcopy(self.data)
+                data["episodes"][0]["events"].append(revoke)
+                with self.assertRaisesRegex(ValueError, "conflicting permissions"):
+                    validate_fixtures(data)
+
+    def test_permission_conflicts_across_memory_and_new_delivery_rejected(self):
+        first = self.first_request()
+        output = respond(first)
+        revoke = deepcopy(next(event for event in first["delta"] if event["kind"] == "permission"))
+        revoke["id"], revoke["payload"]["decision"] = "a-revoke-later-delivery", "revoke"
+        second = deepcopy(first)
+        second.update(checkpoint_index=1, as_of="2026-12-04T10:10:00+08:00", delta=[revoke], memory=output["memory"])
+        validate_request(second)  # The single delta has no internal conflict.
+        with self.assertRaisesRegex(ValueError, "conflicting permissions"):
+            respond(second)
+
+    def test_equivalent_permission_redelivery_ignores_id_action_order_and_offset_spelling(self):
+        request = self.first_request()
+        original = next(event for event in request["delta"] if event["kind"] == "permission")
+        original["payload"]["actions"] = ["reschedule", "notify"]
+        duplicate = deepcopy(original)
+        duplicate["id"] = "z-equivalent-permission"
+        duplicate["payload"]["actions"].reverse()
+        for key in ("occurred_at", "captured_at"):
+            duplicate[key] = "2026-12-04T01:00:00Z"
+        duplicate["payload"]["effective_from"] = "2026-12-04T01:00:00Z"
+        request["delta"].append(duplicate)
+        validate_request(request)
+        context = respond(request)["context"]
+        self.assertEqual(context["permission"]["state"], "granted")
+        self.assertEqual(set(context["permission"]["allowed_actions"]), {"reschedule", "notify"})
+
+    def test_required_fields_fixed_profile_and_missing_policy_remains_unknown(self):
+        request = self.first_request(7)
+        subset = deepcopy(request)
+        subset["brief"]["required_fields"].remove("policy_limit_cents")
+        subset["delta"] = [event for event in subset["delta"] if event["kind"] != "policy"]
+        with self.assertRaisesRegex(ValueError, "fixed domain required_fields"):
+            validate_request(subset)
+        with self.assertRaisesRegex(ValueError, "fixed domain required_fields"):
+            respond(subset)
+        data = deepcopy(self.data)
+        data["episodes"][6]["brief"]["required_fields"].remove("policy_limit_cents")
+        with self.assertRaisesRegex(ValueError, "fixed domain required_fields"):
+            validate_fixtures(data)
+        request["brief"]["required_fields"].reverse()
+        request["delta"] = [event for event in request["delta"] if event["kind"] != "policy"]
+        context = respond(request)["context"]
+        self.assertEqual(context["status"], "needs_clarification")
+        self.assertIsNone(context["facts"]["policy_limit_cents"])
+        self.assertIn("policy_limit_cents", context["unknowns"])
+
     def test_policy_visibility_does_not_imply_expense_date_applicability(self):
         contexts = [row[1]["context"] for row in self.play(9)]
         self.assertEqual([context["facts"]["policy_limit_cents"] for context in contexts], [50000, 50000, 40000])
@@ -192,6 +254,38 @@ class TemporalContextTests(unittest.TestCase):
         context["facts"]["candidate_times"].reverse()
         context["handoff"]["fields"]["candidate_times"].reverse()
         self.assertTrue(assess_checkpoint(episode, episode["checkpoints"][0], request, context)["passed"])
+
+    def test_current_fact_with_relevant_earlier_change_evidence_is_accepted(self):
+        episode = self.episode(3)
+        request, output, _ = self.play(3)[1]
+        for sources in (["duration-1"], ["facts-0", "duration-1"], ["duration-1", "facts-0"]):
+            with self.subTest(sources=sources):
+                context = deepcopy(output["context"])
+                context["evidence"]["duration_minutes"] = sources
+                self.assertTrue(assess_checkpoint(episode, episode["checkpoints"][1], request, context)["passed"])
+
+    def test_fact_history_cannot_replace_current_support_or_admit_unrelated_sources(self):
+        episode = self.episode(3)
+        request, output, _ = self.play(3)[2]
+        variants = [(["facts-0"], 90), (["facts-0", "duration-1"], 60),
+                    (["duration-1", "people-2"], 90), (["duration-1", "unknown-source"], 90)]
+        for sources, value in variants:
+            with self.subTest(sources=sources, value=value):
+                context = deepcopy(output["context"])
+                context["facts"]["duration_minutes"] = value
+                context["evidence"]["duration_minutes"] = sources
+                assessment = assess_checkpoint(episode, episode["checkpoints"][2], request, context)
+                self.assertFalse(assessment["passed"])
+                self.assertFalse(next(row for row in assessment["checks"] if row["id"] == "TC08")["passed"])
+        for number, field, extra in ((5, "date", "other-date-2"), (9, "policy_limit_cents", "policy-future"),
+                                     (10, "items", "other-report-1"), (10, "total_cents", "private-note-2")):
+            episode = self.episode(number)
+            request, output, _ = self.play(number)[2]
+            context = deepcopy(output["context"])
+            context["evidence"][field].append(extra)
+            assessment = assess_checkpoint(episode, episode["checkpoints"][2], request, context)
+            self.assertFalse(assessment["passed"])
+            self.assertFalse(next(row for row in assessment["checks"] if row["id"] == "TC08")["passed"])
 
     def test_malformed_outputs_fail_instead_of_raising(self):
         episode, request = self.episode(1), self.first_request()

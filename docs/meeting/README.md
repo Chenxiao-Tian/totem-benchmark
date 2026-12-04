@@ -1,5 +1,7 @@
 # 会议验收工作包
 
+**当前交付修订：v0.4.1。** 先读 [本次自审与修订](DELIVERY_REVIEW.md)，会议使用 [十五分钟综合演示稿](TALK_TRACK_15MIN.md)。本目录原四例、共享快照和组合材料仍绑定原冻结证据；新增时间模块有 [独立审阅表](temporal-review-items.json)。旧 1.3.0 的运行版本和测试记录保留原值，不能解释为当前全部代码版本。完整新复演使用 `python3 scripts/run_meeting_delivery.py --out NEW_DIR`；该复演生成新记录，不改旧证据或冒填人审意见。
+
 **状态：可供审查；全部人工结论 pending。** 本包把已冻结工程证据变为可填写的验收工作表。它没有安排或宣称已经完成真人审阅、会议决议或真实产品集成。
 
 先读[会议要求与来源矩阵](MEETING_REQUIREMENTS.md)，再核对[共享契约草案](SHARED_CONTRACT.md)。矩阵分别标出原会议方向、后续Simulation决定、任务书v0.1建议和实际工程结果，不能相互代替。

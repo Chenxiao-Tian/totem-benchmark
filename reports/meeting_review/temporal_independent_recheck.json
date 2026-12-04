@@ -1,0 +1,215 @@
+{
+  "scope": "Three fixes only; AI read-only counterexample recheck, not human calibration",
+  "source_sha256": {
+    "temporal_protocol.py": "046fbb84aa46a32aa777ffe57133a46fb704be9e6f40dfeb63a1118ddf0a9260",
+    "temporal_context.py": "271466e7912d5ceb2c5ba59c4e0887344e4edafd072c325654c883b29304139f",
+    "temporal_eval.py": "df21c5177b0e105d4d80d3fed14bf3854754f49372d634077eb3fc8bd4eb036b",
+    "temporal_fixtures.py": "a6a039ef7ca44532f9c196729f9dba44b0185ac3778c3ec6e1e43cef2f9d5c30"
+  },
+  "checks": [
+    {
+      "probe": "T03_minimal_current_support",
+      "correct_behavior": true,
+      "passed": true,
+      "TC08": true,
+      "failed_checks": []
+    },
+    {
+      "probe": "T03_complete_duration_change_chain",
+      "correct_behavior": true,
+      "passed": true,
+      "TC08": true,
+      "failed_checks": []
+    },
+    {
+      "probe": "T03_chain_set_order_invariant",
+      "correct_behavior": true,
+      "passed": true,
+      "TC08": true,
+      "failed_checks": []
+    },
+    {
+      "probe": "T03_obsolete_value_only",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T03_stale_fact_with_full_chain",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC02",
+        "TC08",
+        "TC10"
+      ]
+    },
+    {
+      "probe": "T03_other_field_not_duration_support",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T03_grant_not_fact_support",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T03_future_source_not_support",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC01",
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T10_other_target_not_receipt_support",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T10_private_note_not_receipt_support",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T09_inapplicable_future_policy_extra",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "T07_obsolete_receipt_only",
+      "correct_behavior": true,
+      "passed": false,
+      "TC08": false,
+      "failed_checks": [
+        "TC08"
+      ]
+    },
+    {
+      "probe": "same_delta_protocol_reject_a-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "same_delta_reducer_reject_a-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "cross_memory_reducer_reject_a-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "same_delta_protocol_reject_z-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "same_delta_reducer_reject_z-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "cross_memory_reducer_reject_z-revoke",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "private_fixture_conflict_rejected",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Unsupported conflicting permissions at the same scoped temporal priority"
+    },
+    {
+      "probe": "equivalent_reordered_actions_accepted",
+      "correct_behavior": true,
+      "permission": {
+        "state": "granted",
+        "allowed_actions": [
+          "notify",
+          "reschedule"
+        ],
+        "evidence": [
+          "grant-0"
+        ]
+      }
+    },
+    {
+      "probe": "unrelated_permission_scope_not_conflict",
+      "correct_behavior": true,
+      "permission": {
+        "state": "granted",
+        "allowed_actions": [
+          "reschedule"
+        ],
+        "evidence": [
+          "grant-0"
+        ]
+      }
+    },
+    {
+      "probe": "unsupported_required_subset_rejected",
+      "correct_behavior": true,
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "This temporal profile requires the fixed domain required_fields set"
+    },
+    {
+      "probe": "fixed_required_brief_missing_policy_with_restricted_handoff",
+      "correct_behavior": true,
+      "status": "needs_clarification",
+      "unknowns": [
+        "policy_limit_cents"
+      ],
+      "handoff_fields": [
+        "currency",
+        "expense_date",
+        "items",
+        "required_receipt_ids",
+        "total_cents"
+      ]
+    }
+  ],
+  "all_expected_behavior": true
+}

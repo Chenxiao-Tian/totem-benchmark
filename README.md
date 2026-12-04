@@ -1,4 +1,14 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.4.0
+# Totem 动态组合 Benchmark & Eval 引擎 v1.4.1
+
+## v1.4.1：会议交付自审与完整复演
+
+[本次自审](docs/meeting/DELIVERY_REVIEW.md)发现 v0.4 增强包漏带了原会议的共同数据、组合展示和验收实物；本版把这条主线与时间/诊断增强统一。使用 [十五分钟综合讲稿](docs/meeting/TALK_TRACK_15MIN.md) 展示来源、转换、组合、执行、时间变化和逐项验收。原四张任务卡和原 17 项验收表继续保留，新增 [时间审阅清单](docs/meeting/temporal-review-items.json)；所有人工结论仍 pending。
+
+```bash
+python3 scripts/run_meeting_delivery.py --out local-runs/meeting-delivery-new
+```
+
+这条命令在全新目录生成业务基线、共享投影、组合检查和时间/诊断证据，并校验各部分的成功状态、文件摘要与同源绑定；缺少必要部分不能就绪。CI 使用完整会议复演。它只产生工程材料，不能自动形成团队验收、真人语义认可或真实产品结论。时间协议的额外自审修补见 [Temporal 协议](docs/TEMPORAL_CONTEXT_PROTOCOL.md)，原冻结输入与历史评分保留。
 
 ## v1.4.0：参考 MatrAIx，补强连续 Context 与可复核 Eval
 

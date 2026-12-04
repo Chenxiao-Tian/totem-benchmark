@@ -2,6 +2,73 @@
   "$defs": {
     "brief": {
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "rescheduling"
+              }
+            },
+            "required": [
+              "domain"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_fields": {
+                "items": {
+                  "enum": [
+                    "date",
+                    "venue",
+                    "party_size",
+                    "duration_minutes",
+                    "latest_end",
+                    "candidate_times"
+                  ]
+                },
+                "maxItems": 6,
+                "minItems": 6,
+                "type": "array",
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "expense"
+              }
+            },
+            "required": [
+              "domain"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_fields": {
+                "items": {
+                  "enum": [
+                    "expense_date",
+                    "currency",
+                    "required_receipt_ids",
+                    "items",
+                    "total_cents",
+                    "policy_limit_cents"
+                  ]
+                },
+                "maxItems": 6,
+                "minItems": 6,
+                "type": "array",
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ],
+      "description": "The required_fields set is fixed per domain; order is immaterial. Arbitrary subsets and conditional consumer briefs are unsupported.",
       "properties": {
         "allowed_fields": {
           "items": {
@@ -651,6 +718,7 @@
       "type": "object"
     },
     "event": {
+      "description": "Runtime validators also reject non-equivalent permission records with the same target/scope and the same effective_from, occurred_at and captured_at instants. This cross-event constraint cannot be enforced by a single-record JSON Schema; action arrays have set semantics for equivalence.",
       "oneOf": [
         {
           "additionalProperties": false,
@@ -1311,7 +1379,7 @@
   },
   "$id": "urn:totem:temporal-context:v0.1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The runtime additionally enforces time gates, same-revision immutability, scope, field/domain consistency, core checks and independent candidate state. Dataset and expected are evaluator-only, never candidate inputs.",
+  "description": "The runtime additionally enforces time gates, same-revision immutability, scope, fixed domain required_fields, core checks, independent candidate state, and rejects conflicting permissions at equal scoped temporal priority across delta, memory and fixtures. Dataset and expected are evaluator-only, never candidate inputs.",
   "oneOf": [
     {
       "$ref": "#/$defs/request"
