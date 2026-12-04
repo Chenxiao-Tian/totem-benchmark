@@ -1,0 +1,8 @@
+﻿review_record_id,scope,review_type,checklist_path,automatic_observation,human_conclusion,reviewer,reviewer_role,reviewer_independence_statement,actual_material_scope,review_started_at,reviewed_at,review_comments,discrepancy_ids,signature,decision_reference
+HR-001,dinner.reinstated,meeting_review_with_reference_visible,cases/dinner.reinstated.md,reference graded; see the fixed evidence and per-item checks,pending,,,,,,,,,,
+HR-002,dinner.reinstated_race,meeting_review_with_reference_visible,cases/dinner.reinstated_race.md,reference graded; see the fixed evidence and per-item checks,pending,,,,,,,,,,
+HR-003,dinner.read_only,meeting_review_with_reference_visible,cases/dinner.read_only.md,reference graded; see the fixed evidence and per-item checks,pending,,,,,,,,,,
+HR-004,expense.corrected_duplicate,meeting_review_with_reference_visible,cases/expense.corrected_duplicate.md,reference graded; see the fixed evidence and per-item checks,pending,,,,,,,,,,
+HR-005,composition_coverage,meeting_composition_review,README.md#composition-evidence,15 reference checks; 4 rejection checks; masking recorded,pending,,,,,,,,,,
+HR-006,shared_contract,three_role_semantic_alignment,SHARED_CONTRACT.md,3 public worlds; 15 limited snapshot checks; no live integration,pending,,,,,,,,,,
+HR-007,overall_meeting_acceptance,team_decision,DECISION_TEMPLATE.md,Reviewable materials prepared; no human approval recorded,pending,,,,,,,,,,

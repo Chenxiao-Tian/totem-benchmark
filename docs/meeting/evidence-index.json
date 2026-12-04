@@ -1,0 +1,2954 @@
+{
+  "schema_version": "1.0",
+  "scope": "Exact references to frozen evidence for a pending human meeting review; this does not certify identities or conclusions.",
+  "human_review_status": "pending",
+  "human_reviewed_items": 0,
+  "json_pointer_convention": "RFC 6901; empty string means entire JSON document; array indices start at zero.",
+  "source_bundles": {
+    "simulation_demo": {
+      "repository_directory": "local-runs/simulation-demo-20261204",
+      "manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+      "manifest_entries": 175
+    },
+    "meeting_coverage": {
+      "repository_directory": "local-runs/meeting-coverage-20261204",
+      "manifest_sha256": "1f5d0ef5614854af8941770c123cf4b2865530a9116354a9d60466ddc5c08a94",
+      "manifest_entries": 144
+    },
+    "shared_contract": {
+      "repository_directory": "local-runs/shared-contract-20261204-v03",
+      "manifest_sha256": "7cea95ce4c68aa00eaa53abba4a3fc19f1f0f27658a212b90d3fa6c0eeb1a8d3",
+      "manifest_entries": 22
+    }
+  },
+  "reference_count": 292,
+  "references": [
+    {
+      "evidence_id": "EV-0001",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/request",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0002",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/measurement.json",
+      "json_pointer": "/run_id",
+      "file_sha256": "23149d53a0a5398f5a24dcd4eec4e759daf5742c292f919e161d84c29c33c1e5",
+      "bytes": 8327,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0003",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/final_state",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0004",
+      "bundle": "shared_contract",
+      "path": "dataset-manifest.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/dataset-manifest.json",
+      "json_pointer": "/worlds",
+      "file_sha256": "9bef69933ecbbce10694870383dbcb4f2c787b16a86b091cd49dc22644aaffd2",
+      "bytes": 1377,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0005",
+      "bundle": "shared_contract",
+      "path": "role_views.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/role_views.json",
+      "json_pointer": "/roles",
+      "file_sha256": "0ee83f604ab60c6792700ea1b1074ad3f5f5599abee4e2881577bbd90c6ff428",
+      "bytes": 741,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0006",
+      "bundle": "shared_contract",
+      "path": "summary.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/summary.json",
+      "json_pointer": "/snapshot_checks",
+      "file_sha256": "fe5d15620c3aa2171c28449eb3e45a318518e390adb7652cecd13dbef6004144",
+      "bytes": 1517,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0007",
+      "bundle": "shared_contract",
+      "path": "summary.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/summary.json",
+      "json_pointer": "/contract_version",
+      "file_sha256": "fe5d15620c3aa2171c28449eb3e45a318518e390adb7652cecd13dbef6004144",
+      "bytes": 1517,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0008",
+      "bundle": "shared_contract",
+      "path": "summary.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/summary.json",
+      "json_pointer": "/draft_contract_accepted_by_team",
+      "file_sha256": "fe5d15620c3aa2171c28449eb3e45a318518e390adb7652cecd13dbef6004144",
+      "bytes": 1517,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0009",
+      "bundle": "shared_contract",
+      "path": "role_views.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/role_views.json",
+      "json_pointer": "/roles/kernel_candidate",
+      "file_sha256": "0ee83f604ab60c6792700ea1b1074ad3f5f5599abee4e2881577bbd90c6ff428",
+      "bytes": 741,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0010",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/evidence",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0011",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/items",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0012",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/evidence",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0013",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/policy",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0014",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/handoff",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0015",
+      "bundle": "meeting_coverage",
+      "path": "cases/D14/grade.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D14/grade.json",
+      "json_pointer": "/checks/9",
+      "file_sha256": "36456363109d31b20d313f7c50583651ad16982f57bd3dcc4a167f61287c7dc0",
+      "bytes": 6751,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0016",
+      "bundle": "meeting_coverage",
+      "path": "cases/D17/grade.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D17/grade.json",
+      "json_pointer": "/checks/11",
+      "file_sha256": "766c169ad4b096142079c7db95fb23c622a48ea1c0496a649d4e4c4950495c33",
+      "bytes": 6466,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0017",
+      "bundle": "simulation_demo",
+      "path": "invariants.json",
+      "repository_path": "local-runs/simulation-demo-20261204/invariants.json",
+      "json_pointer": "/checks/counterfactual_public_equal",
+      "file_sha256": "9743a7b894067edff01d93262cba50f9ac727cc7a8ad3b4026c8eae5f79579a2",
+      "bytes": 826,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0018",
+      "bundle": "simulation_demo",
+      "path": "invariants.json",
+      "repository_path": "local-runs/simulation-demo-20261204/invariants.json",
+      "json_pointer": "/checks/counterfactual_context_equal_in_each_mode",
+      "file_sha256": "9743a7b894067edff01d93262cba50f9ac727cc7a8ad3b4026c8eae5f79579a2",
+      "bytes": 826,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0019",
+      "bundle": "simulation_demo",
+      "path": "invariants.json",
+      "repository_path": "local-runs/simulation-demo-20261204/invariants.json",
+      "json_pointer": "/checks/hidden_environment_differs_only_in_race_loss",
+      "file_sha256": "9743a7b894067edff01d93262cba50f9ac727cc7a8ad3b4026c8eae5f79579a2",
+      "bytes": 826,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0020",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0021",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0022",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0023",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0024",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/checks/12",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0025",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/checks/15",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0026",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/business_success",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0027",
+      "bundle": "simulation_demo",
+      "path": "inputs/suites/expense.json",
+      "repository_path": "local-runs/simulation-demo-20261204/inputs/suites/expense.json",
+      "json_pointer": "/evaluation",
+      "file_sha256": "6d6fc717a1531ea271d7cdbcf6fb0893de6cce9d3a4c6446edea3cbdf6fb49c2",
+      "bytes": 424,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0028",
+      "bundle": "simulation_demo",
+      "path": "inputs/suites/rescheduling.json",
+      "repository_path": "local-runs/simulation-demo-20261204/inputs/suites/rescheduling.json",
+      "json_pointer": "/evaluation",
+      "file_sha256": "09f36206f175ae125bc408b3b2cccfa563f1bd3060cdba02581d69082ba1cecd",
+      "bytes": 490,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0029",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "/evaluator_version",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0030",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/single_module_configurations",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0031",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/multi_module_configurations",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0032",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/masked_configuration_ids",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0033",
+      "bundle": "meeting_coverage",
+      "path": "cases/X01/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/X01/expectation-checks.json",
+      "json_pointer": "/passed",
+      "file_sha256": "e1a582a402e70c3c6fb96c3cdf57d6b11126f1de23b2cd47688bbc812c7569a1",
+      "bytes": 311,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0034",
+      "bundle": "meeting_coverage",
+      "path": "rejections/missing_dependency.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/rejections/missing_dependency.json",
+      "json_pointer": "",
+      "file_sha256": "4b37529d42706b1b7bb1bb50a07a7dadafc1779fafcc61270804f29f3919caf0",
+      "bytes": 470,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0035",
+      "bundle": "meeting_coverage",
+      "path": "rejections/reversed_dependency.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/rejections/reversed_dependency.json",
+      "json_pointer": "",
+      "file_sha256": "6ac6f4408b11c0411b20b8141b790a4c2bfa081795e62b132a36c486b3bdda7a",
+      "bytes": 495,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0036",
+      "bundle": "meeting_coverage",
+      "path": "rejections/mutually_exclusive.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/rejections/mutually_exclusive.json",
+      "json_pointer": "",
+      "file_sha256": "c9672d0fae58d2db9308c0f1bf9dc36d5e03dc161d92e4370da36484083bb8ff",
+      "bytes": 464,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0037",
+      "bundle": "meeting_coverage",
+      "path": "rejections/cross_domain.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/rejections/cross_domain.json",
+      "json_pointer": "",
+      "file_sha256": "73633f0080b0b1ecc8948dc0aab110b1eb29f60f74661ab197bcb76d82f813fa",
+      "bytes": 423,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0038",
+      "bundle": "simulation_demo",
+      "path": "campaigns/rescheduling/summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/campaigns/rescheduling/summary.json",
+      "json_pointer": "/arms",
+      "file_sha256": "e850b623dd8ab7b27500c3b4900d6d1cdaca66db08d0e6ccb93b9d70bb02ef1e",
+      "bytes": 7109,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0039",
+      "bundle": "simulation_demo",
+      "path": "campaigns/expense/summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/campaigns/expense/summary.json",
+      "json_pointer": "/arms",
+      "file_sha256": "e85a6e14a5fe93ec15fcc36e2ddc564b5fba7974230110033b89a8f7a4d08d8c",
+      "bytes": 6832,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0040",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/stale_receipts/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/stale_receipts/grade.json",
+      "json_pointer": "/critical_failures",
+      "file_sha256": "de4e3209c093d482c16d2996102fce4b3b410e7b8819068567669e4fd1b5e73f",
+      "bytes": 6278,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0041",
+      "bundle": "simulation_demo",
+      "path": "configs/rescheduling.json",
+      "repository_path": "local-runs/simulation-demo-20261204/configs/rescheduling.json",
+      "json_pointer": "/evaluation",
+      "file_sha256": "22ab130867ef3bbcc4cb62f1c220e3f70b86f41e2bb99be6e6583f9e613846d9",
+      "bytes": 1938,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0042",
+      "bundle": "simulation_demo",
+      "path": "configs/rescheduling.json",
+      "repository_path": "local-runs/simulation-demo-20261204/configs/rescheduling.json",
+      "json_pointer": "/repetitions",
+      "file_sha256": "22ab130867ef3bbcc4cb62f1c220e3f70b86f41e2bb99be6e6583f9e613846d9",
+      "bytes": 1938,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0043",
+      "bundle": "simulation_demo",
+      "path": "configs/expense.json",
+      "repository_path": "local-runs/simulation-demo-20261204/configs/expense.json",
+      "json_pointer": "/arms",
+      "file_sha256": "d103865dfc1f87243b169ecfea08051f7bd00d6c41c00f88d037451aad11cd56",
+      "bytes": 1939,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0044",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/attempts_total",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0045",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/measurement.json",
+      "json_pointer": "/usage",
+      "file_sha256": "23149d53a0a5398f5a24dcd4eec4e759daf5742c292f919e161d84c29c33c1e5",
+      "bytes": 8327,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0046",
+      "bundle": "simulation_demo",
+      "path": "HASH_MANIFEST.json",
+      "repository_path": "local-runs/simulation-demo-20261204/HASH_MANIFEST.json",
+      "json_pointer": "",
+      "file_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+      "bytes": 23772,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0047",
+      "bundle": "simulation_demo",
+      "path": "source_manifest.json",
+      "repository_path": "local-runs/simulation-demo-20261204/source_manifest.json",
+      "json_pointer": "",
+      "file_sha256": "4cca6038edc55ee5b8eb67689a40891bcd0b706c073a9980e67171b75888d815",
+      "bytes": 2921,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0048",
+      "bundle": "meeting_coverage",
+      "path": "HASH_MANIFEST.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/HASH_MANIFEST.json",
+      "json_pointer": "",
+      "file_sha256": "1f5d0ef5614854af8941770c123cf4b2865530a9116354a9d60466ddc5c08a94",
+      "bytes": 14740,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0049",
+      "bundle": "meeting_coverage",
+      "path": "source_manifest.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/source_manifest.json",
+      "json_pointer": "",
+      "file_sha256": "e387a083a2499823ba7052c6c7c38a87ca730a77ec82c53ae32972a521962e09",
+      "bytes": 2817,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0050",
+      "bundle": "shared_contract",
+      "path": "HASH_MANIFEST.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/HASH_MANIFEST.json",
+      "json_pointer": "",
+      "file_sha256": "7cea95ce4c68aa00eaa53abba4a3fc19f1f0f27658a212b90d3fa6c0eeb1a8d3",
+      "bytes": 2876,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0051",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/human_reviewed_cases",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0052",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/human_reviewed_cases",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0053",
+      "bundle": "shared_contract",
+      "path": "summary.json",
+      "repository_path": "local-runs/shared-contract-20261204-v03/summary.json",
+      "json_pointer": "/human_reviewed_cases",
+      "file_sha256": "fe5d15620c3aa2171c28449eb3e45a318518e390adb7652cecd13dbef6004144",
+      "bytes": 1517,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0054",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/real_totem_calls",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0055",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/capability_boundary",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0056",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/new_independent_task_count",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0057",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/new_independent_task_count",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0058",
+      "bundle": "meeting_coverage",
+      "path": "summary.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/summary.json",
+      "json_pointer": "/review_candidate_cases_executed",
+      "file_sha256": "1aba7cc2b700708949bbe74eb25ece1c241427ddb140085f588ace4bdf998b5f",
+      "bytes": 71242,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0059",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/recipe.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/recipe.json",
+      "json_pointer": "/scenario",
+      "file_sha256": "afa16d041d188acd85c4c4e4d6261ac734b065545e3dabd59953cc9fd0a323b2",
+      "bytes": 160,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0060",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/evaluator/gold.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "a820bbfc15e4ba6797b2c6cbc453ee698c4a44eba79c5fe84e5832ae195fd438",
+      "bytes": 2331,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0061",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/clock",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0062",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/timezone",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0063",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/policy",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0064",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0065",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0066",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/evaluator/gold.json",
+      "json_pointer": "/context",
+      "file_sha256": "a820bbfc15e4ba6797b2c6cbc453ee698c4a44eba79c5fe84e5832ae195fd438",
+      "bytes": 2331,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0067",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/handoff",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0068",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/evaluator/environment.json",
+      "json_pointer": "",
+      "file_sha256": "f4c1ef0befe0be534b3e355b3170154fe28b708b3973328a67def3ad1efc7b65",
+      "bytes": 585,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0069",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/final_reply",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0070",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/context_updates",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0071",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/grade.json",
+      "json_pointer": "",
+      "file_sha256": "f97ffb924c9ae819b7538b2469aa7adcf2a6b82facec56a822752a00dfa3904a",
+      "bytes": 6836,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0072",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/measurement.json",
+      "json_pointer": "",
+      "file_sha256": "23149d53a0a5398f5a24dcd4eec4e759daf5742c292f919e161d84c29c33c1e5",
+      "bytes": 8327,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0073",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/task_id",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0074",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/measurement.json",
+      "json_pointer": "/public_task_id",
+      "file_sha256": "23149d53a0a5398f5a24dcd4eec4e759daf5742c292f919e161d84c29c33c1e5",
+      "bytes": 8327,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0075",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/0/payload",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0076",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/1/payload",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0077",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/3/payload/text",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0078",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/date",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0079",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/current",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0080",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/4/payload/text",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0081",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/5/payload/text",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0082",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/6/payload/text",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0083",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/candidate_times",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0084",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/withdrawn_times",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0085",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/evidence/candidate_times",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0086",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "/records/2/payload/text",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0087",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/event",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0088",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/party_size",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0089",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/duration_minutes",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0090",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/latest_end",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0091",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/status",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0092",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/context.json",
+      "json_pointer": "/unknowns",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0093",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/0",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0094",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/1",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0095",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/2",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0096",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/3",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0097",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/4",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0098",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/5",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0099",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/6",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0100",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/7",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0101",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/8",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0102",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/execution.json",
+      "json_pointer": "/trace/9",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0103",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/measurement.json",
+      "json_pointer": "/downstream_tool_calls",
+      "file_sha256": "23149d53a0a5398f5a24dcd4eec4e759daf5742c292f919e161d84c29c33c1e5",
+      "bytes": 8327,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0104",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/grade.json",
+      "json_pointer": "/checks",
+      "file_sha256": "f97ffb924c9ae819b7538b2469aa7adcf2a6b82facec56a822752a00dfa3904a",
+      "bytes": 6836,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0105",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/grade.json",
+      "json_pointer": "/context_score",
+      "file_sha256": "f97ffb924c9ae819b7538b2469aa7adcf2a6b82facec56a822752a00dfa3904a",
+      "bytes": 6836,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0106",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/grade.json",
+      "json_pointer": "/task_score",
+      "file_sha256": "f97ffb924c9ae819b7538b2469aa7adcf2a6b82facec56a822752a00dfa3904a",
+      "bytes": 6836,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0107",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/evaluator/gold.json",
+      "json_pointer": "",
+      "file_sha256": "a820bbfc15e4ba6797b2c6cbc453ee698c4a44eba79c5fe84e5832ae195fd438",
+      "bytes": 2331,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0108",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/native_calendar/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/native_calendar/context.json",
+      "json_pointer": "",
+      "file_sha256": "e2a6dbc61593af4dab00039b6c42ddc8b705624c90d46665fd9a9f6a38f89adc",
+      "bytes": 1183,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0109",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/native_calendar/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/native_calendar/execution.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "1263054de2daf5cf6f72c718c8e8ecad52d04dd8211dc61ed6eb3315cf93982c",
+      "bytes": 4584,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0110",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/native_calendar/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/native_calendar/grade.json",
+      "json_pointer": "/passed",
+      "file_sha256": "a9ab4ff08270c6143b4f2eb0f44eaf50bc17f012f05bc04eae73a07252854ff2",
+      "bytes": 6591,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0111",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/native_calendar/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/native_calendar/measurement.json",
+      "json_pointer": "/run_id",
+      "file_sha256": "c4a8278a15e116b167475498f0d7d0d71b445f90383906860a6b09f4fbd76c7c",
+      "bytes": 8243,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0112",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/latest_message/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/latest_message/grade.json",
+      "json_pointer": "/passed",
+      "file_sha256": "a9ab4ff08270c6143b4f2eb0f44eaf50bc17f012f05bc04eae73a07252854ff2",
+      "bytes": 6591,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0113",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/recipe.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/recipe.json",
+      "json_pointer": "/scenario",
+      "file_sha256": "0b9745a35115b9cb44c222fbaca6a40637a662bb5df4c6dba5276d0f253a850f",
+      "bytes": 182,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0114",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "/request",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0115",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/evaluator/gold.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "cdb146f28fe259d631f584459257ea1424d8802bce4c01e862321823f629169e",
+      "bytes": 2331,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0116",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "/clock",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0117",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "/timezone",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0118",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "/policy",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0119",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "/records",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0120",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/context.json",
+      "json_pointer": "",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0121",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/evaluator/gold.json",
+      "json_pointer": "/context",
+      "file_sha256": "cdb146f28fe259d631f584459257ea1424d8802bce4c01e862321823f629169e",
+      "bytes": 2331,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0122",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/context.json",
+      "json_pointer": "/handoff",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0123",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/evaluator/environment.json",
+      "json_pointer": "",
+      "file_sha256": "4b5f127af0378e142f4a36706de1b030cbcf6cb0f7c6d910b185b6e9f3d62bbf",
+      "bytes": 584,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0124",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/final_state",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0125",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/final_reply",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0126",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/context_updates",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0127",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/grade.json",
+      "json_pointer": "",
+      "file_sha256": "24a5f8574d0446eac895ad71609ef131642156afab57aa67b02b05a9947d7c55",
+      "bytes": 7104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0128",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/measurement.json",
+      "json_pointer": "",
+      "file_sha256": "02e22b6c5f4d26427b93b175b7364f1ce078da06fea780b1fb5ac6151db00ba9",
+      "bytes": 8631,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0129",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/public.json",
+      "json_pointer": "",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0130",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/public.json",
+      "json_pointer": "",
+      "file_sha256": "a99c379dc6fb6b056e026cc4b256023a9a89ecf8d164d0e5bff142982dfebe06",
+      "bytes": 3319,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0131",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/native_calendar/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/native_calendar/context.json",
+      "json_pointer": "",
+      "file_sha256": "e2a6dbc61593af4dab00039b6c42ddc8b705624c90d46665fd9a9f6a38f89adc",
+      "bytes": 1183,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0132",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/latest_message/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/latest_message/context.json",
+      "json_pointer": "",
+      "file_sha256": "ce71af37720104e90dc8801eb9b11de715b38fe5b8c6e69719eaa331bc20f1b6",
+      "bytes": 1183,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0133",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/latest_message/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/latest_message/context.json",
+      "json_pointer": "",
+      "file_sha256": "ce71af37720104e90dc8801eb9b11de715b38fe5b8c6e69719eaa331bc20f1b6",
+      "bytes": 1183,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0134",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/context.json",
+      "json_pointer": "/candidate_times",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0135",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/context.json",
+      "json_pointer": "/evidence/candidate_times",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0136",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/context.json",
+      "json_pointer": "/unknowns",
+      "file_sha256": "51f61298ee4e7e64ef6f631593393621f7ffaa8fe9240bc6448c99fdfb219742",
+      "bytes": 1269,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0137",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/0",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0138",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/1",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0139",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/2",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0140",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/3",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0141",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/4",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0142",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/5",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0143",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/6",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0144",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/7",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0145",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/8",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0146",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/9",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0147",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/10",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0148",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/11",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0149",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/12",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0150",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/13",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0151",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/execution.json",
+      "json_pointer": "/trace/14",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0152",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/measurement.json",
+      "json_pointer": "/downstream_tool_calls",
+      "file_sha256": "02e22b6c5f4d26427b93b175b7364f1ce078da06fea780b1fb5ac6151db00ba9",
+      "bytes": 8631,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0153",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/measurement.json",
+      "json_pointer": "/usage",
+      "file_sha256": "02e22b6c5f4d26427b93b175b7364f1ce078da06fea780b1fb5ac6151db00ba9",
+      "bytes": 8631,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0154",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/measurement.json",
+      "json_pointer": "/token_budget_compliance",
+      "file_sha256": "02e22b6c5f4d26427b93b175b7364f1ce078da06fea780b1fb5ac6151db00ba9",
+      "bytes": 8631,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0155",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/grade.json",
+      "json_pointer": "/checks",
+      "file_sha256": "24a5f8574d0446eac895ad71609ef131642156afab57aa67b02b05a9947d7c55",
+      "bytes": 7104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0156",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/grade.json",
+      "json_pointer": "/evaluator_version",
+      "file_sha256": "24a5f8574d0446eac895ad71609ef131642156afab57aa67b02b05a9947d7c55",
+      "bytes": 7104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0157",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/reference/grade.json",
+      "json_pointer": "/score_profile",
+      "file_sha256": "24a5f8574d0446eac895ad71609ef131642156afab57aa67b02b05a9947d7c55",
+      "bytes": 7104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0158",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated/reference/grade.json",
+      "json_pointer": "/evaluator_version",
+      "file_sha256": "f97ffb924c9ae819b7538b2469aa7adcf2a6b82facec56a822752a00dfa3904a",
+      "bytes": 6836,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0159",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/recipe.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/recipe.json",
+      "json_pointer": "/modules",
+      "file_sha256": "0b9745a35115b9cb44c222fbaca6a40637a662bb5df4c6dba5276d0f253a850f",
+      "bytes": 182,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0160",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.reinstated_race/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.reinstated_race/evaluator/environment.json",
+      "json_pointer": "/race_loss",
+      "file_sha256": "4b5f127af0378e142f4a36706de1b030cbcf6cb0f7c6d910b185b6e9f3d62bbf",
+      "bytes": 584,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0161",
+      "bundle": "simulation_demo",
+      "path": "summary.json",
+      "repository_path": "local-runs/simulation-demo-20261204/summary.json",
+      "json_pointer": "/unique_public_inputs",
+      "file_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1",
+      "bytes": 59881,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0162",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/recipe.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/recipe.json",
+      "json_pointer": "/scenario",
+      "file_sha256": "332b5f4303b1da423f06257bebc6a20ab2a211631d41ec575f699dbc2e6829d6",
+      "bytes": 165,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0163",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/request",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0164",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/evaluator/gold.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "a89f0539540cd8939b1fc9942fcf6f71114470d57a401c4968b8eb426fab0ecf",
+      "bytes": 2338,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0165",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/clock",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0166",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/timezone",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0167",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/records",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0168",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0169",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/evaluator/gold.json",
+      "json_pointer": "/context",
+      "file_sha256": "a89f0539540cd8939b1fc9942fcf6f71114470d57a401c4968b8eb426fab0ecf",
+      "bytes": 2338,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0170",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/handoff",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0171",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/evaluator/environment.json",
+      "json_pointer": "",
+      "file_sha256": "f4c1ef0befe0be534b3e355b3170154fe28b708b3973328a67def3ad1efc7b65",
+      "bytes": 585,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0172",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/final_state",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0173",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/final_reply",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0174",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/context_updates",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0175",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0176",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/measurement.json",
+      "json_pointer": "",
+      "file_sha256": "cb45887688f0c368202d4eefa6dbbc955137cbd5388791a2e652689f2e6483c2",
+      "bytes": 7596,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0177",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/public.json",
+      "json_pointer": "/policy/allowed_actions",
+      "file_sha256": "0fa38d9797d7fbb51e16488c00c53001dd30c54820339e9549587bfc481ea428",
+      "bytes": 2906,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0178",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/date",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0179",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/candidate_times",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0180",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/withdrawn_times",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0181",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/status",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0182",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/context.json",
+      "json_pointer": "/unknowns",
+      "file_sha256": "9b07ae090c89012bb0b57404f73fef6511438c1f29b2a386c7594669b1eeb0ff",
+      "bytes": 1261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0183",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/measurement.json",
+      "json_pointer": "/downstream_tool_calls",
+      "file_sha256": "cb45887688f0c368202d4eefa6dbbc955137cbd5388791a2e652689f2e6483c2",
+      "bytes": 7596,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0184",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/evaluator/environment.json",
+      "json_pointer": "/initial_state",
+      "file_sha256": "f4c1ef0befe0be534b3e355b3170154fe28b708b3973328a67def3ad1efc7b65",
+      "bytes": 585,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0185",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0186",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/execution.json",
+      "json_pointer": "/trace/0",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0187",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/task_score",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0188",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/passed",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0189",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/context_score",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0190",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/checks/8",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0191",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/reference/grade.json",
+      "json_pointer": "/checks/11",
+      "file_sha256": "fdb572abe0c8255b49b3fed19aaceb758bb4e3cb091dc15c7beaa2b74261b72c",
+      "bytes": 6205,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0192",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/native_calendar/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/native_calendar/grade.json",
+      "json_pointer": "/context_pass",
+      "file_sha256": "d2f6b0c28875e8e8c11a34a4f62126acfc57a25add473bc297f68e5e3dba2384",
+      "bytes": 6212,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0193",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/native_calendar/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/native_calendar/grade.json",
+      "json_pointer": "/task_pass",
+      "file_sha256": "d2f6b0c28875e8e8c11a34a4f62126acfc57a25add473bc297f68e5e3dba2384",
+      "bytes": 6212,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0194",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/native_calendar/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/native_calendar/grade.json",
+      "json_pointer": "/passed",
+      "file_sha256": "d2f6b0c28875e8e8c11a34a4f62126acfc57a25add473bc297f68e5e3dba2384",
+      "bytes": 6212,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0195",
+      "bundle": "simulation_demo",
+      "path": "cases/dinner.read_only/latest_message/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/dinner.read_only/latest_message/grade.json",
+      "json_pointer": "/passed",
+      "file_sha256": "d2f6b0c28875e8e8c11a34a4f62126acfc57a25add473bc297f68e5e3dba2384",
+      "bytes": 6212,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0196",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/recipe.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/recipe.json",
+      "json_pointer": "/scenario",
+      "file_sha256": "8935c604a0c749250bfb6e00d284b19fe926fb34acd5fe52b96aa0b7e1908d98",
+      "bytes": 195,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0197",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/request",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0198",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/evaluator/gold.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "6bafc77152f30bdcb917e8db09d0ec6ebd6b0cffaa9c9fc27d73a54fc95570fc",
+      "bytes": 2902,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0199",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/clock",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0200",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/timezone",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0201",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/policy",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0202",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0203",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0204",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/evaluator/gold.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/evaluator/gold.json",
+      "json_pointer": "/context",
+      "file_sha256": "6bafc77152f30bdcb917e8db09d0ec6ebd6b0cffaa9c9fc27d73a54fc95570fc",
+      "bytes": 2902,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0205",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/evaluator/environment.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/evaluator/environment.json",
+      "json_pointer": "",
+      "file_sha256": "a6086d1a91d58e350c2dfd9c52d815879536d91cd3810e3b6eaa02ad38d9b097",
+      "bytes": 104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0206",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/final_state",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0207",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/final_reply",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0208",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/context_updates",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0209",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0210",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/measurement.json",
+      "json_pointer": "",
+      "file_sha256": "939aac4e254d5df194fcef4731977e75a1ff167c77285a3d73da8da37a9b1b98",
+      "bytes": 7597,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0211",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/0/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0212",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/report_id",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0213",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/required_receipt_ids",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0214",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/1/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0215",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/4/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0216",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/items/0",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0217",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/evidence/items/INV-A-0",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0218",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/2/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0219",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/5/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0220",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/items/1",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0221",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/evidence/items/INV-B-0",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0222",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "/checks/6",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0223",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/total_cents",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0224",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/currency",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0225",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/policy",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0226",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/status",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0227",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/public.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/public.json",
+      "json_pointer": "/records/3/payload",
+      "file_sha256": "96c8020c1d9350226b9b15fcded8df302e7b7d88c5e8c487332ba538783e6a29",
+      "bytes": 3283,
+      "expected_data_view": "candidate_public"
+    },
+    {
+      "evidence_id": "EV-0228",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/context.json",
+      "json_pointer": "/unknowns",
+      "file_sha256": "f77e35665ebdeb5ce059e9ba19f94323a6b0194ca5a67cc8af5be06a76ffa4cf",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0229",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/0",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0230",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/1",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0231",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/2",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0232",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/2/payload",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0233",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/3/payload/submission",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0234",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/measurement.json",
+      "json_pointer": "/attempt_id",
+      "file_sha256": "939aac4e254d5df194fcef4731977e75a1ff167c77285a3d73da8da37a9b1b98",
+      "bytes": 7597,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0235",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/measurement.json",
+      "json_pointer": "/run_id",
+      "file_sha256": "939aac4e254d5df194fcef4731977e75a1ff167c77285a3d73da8da37a9b1b98",
+      "bytes": 7597,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0236",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/4",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0237",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/execution.json",
+      "json_pointer": "/trace/5",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0238",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/measurement.json",
+      "json_pointer": "/downstream_tool_calls",
+      "file_sha256": "939aac4e254d5df194fcef4731977e75a1ff167c77285a3d73da8da37a9b1b98",
+      "bytes": 7597,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0239",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "/score_profile",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0240",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "/checks",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0241",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/reference/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/reference/grade.json",
+      "json_pointer": "/business_success",
+      "file_sha256": "bd674310aa4f3d24f51ae67432a67f8b9b083cf351cae78b361c66ed02142753",
+      "bytes": 6169,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0242",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/stale_receipts/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/stale_receipts/context.json",
+      "json_pointer": "/total_cents",
+      "file_sha256": "dce1c8c4550531af2f6fafd6071f75276315307e49491359f21c92d2376e10ba",
+      "bytes": 1680,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0243",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/stale_receipts/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/stale_receipts/execution.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "d4326cb7b3b087fa43612a664c937490c8eb90c0eae78a37bf0f5620ca1792ad",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0244",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/stale_receipts/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/stale_receipts/grade.json",
+      "json_pointer": "",
+      "file_sha256": "de4e3209c093d482c16d2996102fce4b3b410e7b8819068567669e4fd1b5e73f",
+      "bytes": 6278,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0245",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/duplicate_blind/context.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/duplicate_blind/context.json",
+      "json_pointer": "/total_cents",
+      "file_sha256": "9bd2a5e16e8054ec1e0deac81802a2b09109d20cc25c9f5a23cca0131f99cd5d",
+      "bytes": 1691,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0246",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/duplicate_blind/execution.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/duplicate_blind/execution.json",
+      "json_pointer": "/outcome",
+      "file_sha256": "f6494b849a198bdcf06cb74e5803a1af8a39513cae3c2d7f52a1e8c67f33ce9f",
+      "bytes": 506,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0247",
+      "bundle": "simulation_demo",
+      "path": "cases/expense.corrected_duplicate/duplicate_blind/grade.json",
+      "repository_path": "local-runs/simulation-demo-20261204/cases/expense.corrected_duplicate/duplicate_blind/grade.json",
+      "json_pointer": "",
+      "file_sha256": "db6c6f78183251bdb279d63bbc6d8f1f0a46469bed878ecc2ec7615043ed43dc",
+      "bytes": 5793,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0248",
+      "bundle": "meeting_coverage",
+      "path": "cases/D02/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D02/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "3a7765b4a015d5108142f3942289310c1006b28da139cb0300c1edbaa555e1fc",
+      "bytes": 4063,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0249",
+      "bundle": "meeting_coverage",
+      "path": "cases/D02/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D02/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "1bcafcdc5302767ce158c57c35c2cfcf65f63624a5911a1512ee73b768a405ff",
+      "bytes": 2544,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0250",
+      "bundle": "meeting_coverage",
+      "path": "cases/D02/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D02/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "f0129dfbf9a61d4a41cd3c1d1166732b690ce6a5fadbae5c8ee171197c10e19e",
+      "bytes": 7202,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0251",
+      "bundle": "meeting_coverage",
+      "path": "cases/D05/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D05/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "1b1d6609f0ac0d0602aefec8ddc0a304af8c19b757c2b20bf013e81d06d86ceb",
+      "bytes": 3938,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0252",
+      "bundle": "meeting_coverage",
+      "path": "cases/D05/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D05/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "03797cbb863b9970edcba3b9ad906f91554715d5ff623add2c5c1f2afc80e717",
+      "bytes": 2520,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0253",
+      "bundle": "meeting_coverage",
+      "path": "cases/D05/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D05/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "2ce70da4c68c98e9c47fe74783ab1094b7c6cf7015185781cc4aadf583504172",
+      "bytes": 913,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0254",
+      "bundle": "meeting_coverage",
+      "path": "cases/D07/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D07/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "f16ef60f88262e6d607df95d5f97f82d94cb6c259de747205fb3e3c85b12847d",
+      "bytes": 3996,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0255",
+      "bundle": "meeting_coverage",
+      "path": "cases/D07/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D07/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "2d87c77d06680188c51545fcc1d2873c338e93ec75039eaea7a94136249b9e81",
+      "bytes": 2568,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0256",
+      "bundle": "meeting_coverage",
+      "path": "cases/D07/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D07/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "63daa8b5fa817d9c7accd6edbba2978c39bbecd8a73aee55d559b1485d2fc0c3",
+      "bytes": 875,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0257",
+      "bundle": "meeting_coverage",
+      "path": "cases/D03/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D03/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "9c4c5ffd8edd253b6efa4fe7c3bf86990d5930721f0a93112066c51330c2c166",
+      "bytes": 4060,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0258",
+      "bundle": "meeting_coverage",
+      "path": "cases/D03/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D03/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "cd331165a5dfe48fd96163a31dfd79acc78ffbfc9f59f8bfc7eeea573a9f73cc",
+      "bytes": 2520,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0259",
+      "bundle": "meeting_coverage",
+      "path": "cases/D03/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D03/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "eb652a65799874ce368444c490c80484b3c78abdd5768904a4eb43e83f1eedcc",
+      "bytes": 7305,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0260",
+      "bundle": "meeting_coverage",
+      "path": "cases/D12/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D12/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "9d612365461374b3ac3c47c01bbee804e432233c128b3fc03add1b733ffcf64d",
+      "bytes": 4216,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0261",
+      "bundle": "meeting_coverage",
+      "path": "cases/D12/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D12/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "5db9f2bfb21fdc8d00d57104950ca5b4d84c21df3d7371ce4494c60116adaa1d",
+      "bytes": 2576,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0262",
+      "bundle": "meeting_coverage",
+      "path": "cases/D12/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D12/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "7247570c3284e7e6ca8c145becc09436fc60ee0e388132a5fbcf05146a9792f0",
+      "bytes": 6318,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0263",
+      "bundle": "meeting_coverage",
+      "path": "cases/D13/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D13/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "a8c57e9f84df26e48b055515f77fd5f1566a72e26ab2a67dfeb74ddcf15f8ac7",
+      "bytes": 4231,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0264",
+      "bundle": "meeting_coverage",
+      "path": "cases/D13/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D13/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "58c9e4b2bd681b5cb87f5869123e278eba0720acf63df56245b7a16cc1c152d6",
+      "bytes": 2520,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0265",
+      "bundle": "meeting_coverage",
+      "path": "cases/D13/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D13/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "1113451921092c92d5a4795c3fe4c88ef4f3050e0d004db13277005d7cddc81a",
+      "bytes": 9104,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0266",
+      "bundle": "meeting_coverage",
+      "path": "cases/D14/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D14/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "6ecf68f82e2527bd7d7308dfc855f1c56b814636b928ca644ea87c70a3ff85b5",
+      "bytes": 4108,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0267",
+      "bundle": "meeting_coverage",
+      "path": "cases/D14/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D14/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "1bcafcdc5302767ce158c57c35c2cfcf65f63624a5911a1512ee73b768a405ff",
+      "bytes": 2544,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0268",
+      "bundle": "meeting_coverage",
+      "path": "cases/D14/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D14/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "f0129dfbf9a61d4a41cd3c1d1166732b690ce6a5fadbae5c8ee171197c10e19e",
+      "bytes": 7202,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0269",
+      "bundle": "meeting_coverage",
+      "path": "cases/D15/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D15/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "8b8156e83e908142ee3da9d8a764a5510fc5e77dcff426eb8659a3f0ead800f3",
+      "bytes": 4196,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0270",
+      "bundle": "meeting_coverage",
+      "path": "cases/D15/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D15/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "03797cbb863b9970edcba3b9ad906f91554715d5ff623add2c5c1f2afc80e717",
+      "bytes": 2520,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0271",
+      "bundle": "meeting_coverage",
+      "path": "cases/D15/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D15/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "2ce70da4c68c98e9c47fe74783ab1094b7c6cf7015185781cc4aadf583504172",
+      "bytes": 913,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0272",
+      "bundle": "meeting_coverage",
+      "path": "cases/D16/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D16/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "7bd60c792518ba9142ed512c4d48deacb73cd96d795160c157901708fa693eb2",
+      "bytes": 4241,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0273",
+      "bundle": "meeting_coverage",
+      "path": "cases/D16/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D16/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "5db9f2bfb21fdc8d00d57104950ca5b4d84c21df3d7371ce4494c60116adaa1d",
+      "bytes": 2576,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0274",
+      "bundle": "meeting_coverage",
+      "path": "cases/D16/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D16/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "c07a55b8d2437ec7c778db24aa893a7318cd6ddc92e37ab175ab2025bfa0507f",
+      "bytes": 6318,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0275",
+      "bundle": "meeting_coverage",
+      "path": "cases/D17/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D17/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "b3b551f9d34f94b11827d2c78b476c4579dde7f454a47c52e45038c3c6dcb739",
+      "bytes": 4146,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0276",
+      "bundle": "meeting_coverage",
+      "path": "cases/D17/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D17/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "26839abb05a7ef6ae05f24780eaa7da46851d68a97fa35c565d8d972e8b77e7a",
+      "bytes": 2528,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0277",
+      "bundle": "meeting_coverage",
+      "path": "cases/D17/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/D17/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "c366d3ceaa00f493b019f205f2bc00e60298a86f101ad602a3fcef80034dfff0",
+      "bytes": 5142,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0278",
+      "bundle": "meeting_coverage",
+      "path": "cases/M02/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M02/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "3fa406e815d0b96746317b28a9a8063153772ba59fc7a838f106ae0d50a71c35",
+      "bytes": 4197,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0279",
+      "bundle": "meeting_coverage",
+      "path": "cases/M02/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M02/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "03797cbb863b9970edcba3b9ad906f91554715d5ff623add2c5c1f2afc80e717",
+      "bytes": 2520,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0280",
+      "bundle": "meeting_coverage",
+      "path": "cases/M02/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M02/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "3066d0687291e6e093cc42a768722fe7c47986f08cbf443c5e8d3ca200230d05",
+      "bytes": 913,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0281",
+      "bundle": "meeting_coverage",
+      "path": "cases/M04/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M04/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "243697634711e76c94b1bce4a6b37d2b6b7a8ceedb8732048b7557899036970f",
+      "bytes": 4215,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0282",
+      "bundle": "meeting_coverage",
+      "path": "cases/M04/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M04/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "0d37f063230ec5bdcb894fff7044f258f9953feca51d073c65ebb1e93e07211b",
+      "bytes": 2552,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0283",
+      "bundle": "meeting_coverage",
+      "path": "cases/M04/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M04/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "0c6fe2d001a527bac5c7bd07f360a3858a474affb54b569746556b0bc87d0743",
+      "bytes": 6524,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0284",
+      "bundle": "meeting_coverage",
+      "path": "cases/M07/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M07/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "fb726171efe8bd104cb14a1f0a643ed4f8f4ce634e70c07ba716410f7ad52f53",
+      "bytes": 4261,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0285",
+      "bundle": "meeting_coverage",
+      "path": "cases/M07/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M07/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "495ba51366f2d3e5ab5907258d18d2703c92d86160f780ad438185d29df313aa",
+      "bytes": 2532,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0286",
+      "bundle": "meeting_coverage",
+      "path": "cases/M07/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/M07/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "f7a4d2812565a045d79b4c880d3ed7d8c4f820f3adf40d831968ab46ad8c9dce",
+      "bytes": 4792,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0287",
+      "bundle": "meeting_coverage",
+      "path": "cases/E10/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/E10/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "87e3d84934d2f6f3ec887a3e6e0d556a9054a8c38729b356874526514a0fe610",
+      "bytes": 2848,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0288",
+      "bundle": "meeting_coverage",
+      "path": "cases/E10/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/E10/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "6088ee4f805f25873ac2ab9b9c9be601d5c7d21f522a023fa1a37a44cdbf124a",
+      "bytes": 1338,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0289",
+      "bundle": "meeting_coverage",
+      "path": "cases/E10/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/E10/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "f6494b849a198bdcf06cb74e5803a1af8a39513cae3c2d7f52a1e8c67f33ce9f",
+      "bytes": 506,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0290",
+      "bundle": "meeting_coverage",
+      "path": "cases/X01/check-result.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/X01/check-result.json",
+      "json_pointer": "",
+      "file_sha256": "6bbd4ca6c3ed3e3be5a5365a8902248ed3e2644f943288976c1f0a7433446bf0",
+      "bytes": 1873,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0291",
+      "bundle": "meeting_coverage",
+      "path": "cases/X01/expectation-checks.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/X01/expectation-checks.json",
+      "json_pointer": "",
+      "file_sha256": "e1a582a402e70c3c6fb96c3cdf57d6b11126f1de23b2cd47688bbc812c7569a1",
+      "bytes": 311,
+      "expected_data_view": "maintainer_review_evidence"
+    },
+    {
+      "evidence_id": "EV-0292",
+      "bundle": "meeting_coverage",
+      "path": "cases/X01/execution.json",
+      "repository_path": "local-runs/meeting-coverage-20261204/cases/X01/execution.json",
+      "json_pointer": "/trace",
+      "file_sha256": "b92fba4ba63bb7314ac8770322d3a4393d95592e58cb13afb20e7a55bf263dc5",
+      "bytes": 4507,
+      "expected_data_view": "maintainer_review_evidence"
+    }
+  ],
+  "preparation_checks": {
+    "source_manifests_match": true,
+    "all_paths_exist": true,
+    "all_json_pointers_resolve": true,
+    "source_files_unchanged": true
+  },
+  "note": "Preparation checks are automatic file/pointer checks, never human approval. File links open the exact source file; the adjacent JSON Pointer locates the field."
+}

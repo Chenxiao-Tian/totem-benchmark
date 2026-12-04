@@ -1,14 +1,27 @@
 # Totem 动态组合 Benchmark & Eval 引擎 v1.3.0
 
-## 当前优先交付：Simulation会议演示
+## 当前优先交付：Simulation会议验收
 
-2026-12-04团队确认先做Simulation，真实Totem接口后续接入。首场景采用聚餐改期，第二场景采用票据修订与去重后的报销提交。运行下面的入口，可在新目录生成四个现有配方的逐步证据与离线索引；它包含相同公开输入、不同隐藏余位的反事实对照，以及正确的权限停止。
+本阶段已明确先做Simulation，真实Totem接口后续接入。首场景采用聚餐改期，第二场景采用票据修订与去重后的报销提交。运行下面的入口，可在新目录生成四个现有配方的逐步证据与离线索引；它包含相同公开输入、不同隐藏余位的反事实对照，以及缺写权限时的正确停止。
 
 ```bash
 python3 scripts/run_simulation_demo.py --out local-runs/simulation-demo-new
 ```
 
 详见[本期范围与验收](docs/SIMULATION_MAINLINE.md)及[PersonalAgentEval方法核对](docs/PAE_REFERENCE_NOTES.md)。演示使用内置规则和诊断控制，不报告真实Totem成绩；原人工校准与产品对照关口继续保留。
+
+### 本轮补齐的会议工作包
+
+[会议入口](docs/meeting/README.md)包含17项验收登记、四张八段任务卡（共40个检查点）、七个待审范围、分歧记录、决议模板和10分钟逐字讲稿。[会议需求矩阵](docs/meeting/MEETING_REQUIREMENTS.md)区分原记录、后续决定、v0.1建议与实际实现；[共享契约](docs/meeting/SHARED_CONTRACT.md)定义六类对象和各侧转换，保持同源数据与不同可见范围。全部人工结论仍为pending。
+
+```bash
+python3 scripts/build_meeting_coverage.py --out local-runs/meeting-coverage-new
+python3 scripts/build_shared_contract_sample.py --source local-runs/simulation-demo-new --out local-runs/shared-contract-new
+```
+
+组合补充是15个既有配置的reference checks（3单模块、12多模块），另有4个非法组合拒绝。共享导出从原演示读取3份公开world，完成15个有限快照检查，不新建Context或模拟执行。这些计数与原12个campaign attempts分开；不增加独立题、人审或真实Totem调用。新envelope用于契约审阅，当前候选协议仍接收原world；商家视图仅准备而未发送，授权用途/期限/撤销和条件Brief分支尚未建模。
+
+测得结果及完整性摘要见[会议准备报告](reports/meeting_readiness/REPORT.md)。公开仓库不含被忽略的原运行目录，逐项原证据应配合维护者交付包读取；完整包含答案与隐藏环境，不能作为候选输入或首次world-only独立审阅材料。
 
 
 ## v1.3.0：第一阶段可审查的工程交付
