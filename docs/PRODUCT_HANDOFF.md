@@ -1,6 +1,6 @@
 # 真实产品接入与A/B/C交接
 
-适用引擎1.3.0。此文供产品接入同事按照现有代码完成真实测量。当前已提供外部适配器运行器、HTTP传输模板、冻结配置与记录机制；HTTP模板只在本地mock服务上测试。真实Totem接入口、有效凭据和服务调用记录尚未提供，当前没有真实Totem成绩。
+适用引擎1.5.0rc1，原 campaign 契约保持 1.0。此文供产品接入同事按照现有代码完成真实测量。外部适配器运行器已加 POSIX 进程总期限、双流大小限制与捕获回执，HTTP 模板只在本地 mock 服务上测试。用户已确认当前没有真实 Totem 接口，当前没有真实 Totem 成绩。新增 [证据门禁](COMMERCIAL_READINESS.md) 和 [运营手册](OPERATIONS.md)；机器审计不能代替本文件要求的真实外部证据。
 
 完整机器协议见[CAMPAIGN_PROTOCOL](CAMPAIGN_PROTOCOL.md)；任务语义见[TASK_SPEC](TASK_SPEC.md)；人工Oracle流程见[INDEPENDENT_REVIEW_PROTOCOL](INDEPENDENT_REVIEW_PROTOCOL.md)。
 

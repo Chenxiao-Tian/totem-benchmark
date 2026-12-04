@@ -1,4 +1,14 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.4.1
+# Totem 动态组合 Benchmark & Eval 引擎 v1.5.0rc1
+
+## v1.5.0rc1：商业接入工程加固与严格验收
+
+[商业接入工程验收](docs/COMMERCIAL_READINESS.md)将外部进程资源边界、静态和动态盲审交接、原始证据审计与快照恢复加入可复演交付。当前用户已确认没有真实 Totem 接口；本版真实调用和独立人工评审均为 0，商业上线仍未批准。它是经工程检查的候选版，不能把 Simulation 结果表述为产品效果。
+
+```bash
+python3 scripts/run_commercial_readiness.py --out local-runs/commercial-new
+```
+
+命令生成完整会议复演、1 个静态审阅包中的 3 份公开世界、10 个动态首步包、运行前冻结的工程策略、两域证据审计、诊断不能冒充产品的负控和本地恢复记录。安装包增加 `totem-review` 和 `totem-evidence-audit`；[运行手册](docs/OPERATIONS.md)说明 POSIX 适配器、原始日志、恢复、隔离与版本回退。新的工程报告见 [验证报告](reports/commercial_readiness/REPORT.md)。旧评分、题单和历史证据保留，下面的旧版本数字仍只描述对应历史运行。
 
 ## v1.4.1：会议交付自审与完整复演
 

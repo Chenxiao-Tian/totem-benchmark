@@ -19,8 +19,6 @@ import os
 from pathlib import Path
 import re
 import shlex
-import signal
-import subprocess
 import sys
 import tempfile
 import time
@@ -31,6 +29,7 @@ from .cli import AdapterError, AdapterTimeout, InvalidContextError, _read_contex
 from .core import canonical_json, digest, write_json
 from .scenarios import catalog, evaluation_policy, scenario_for_instance, validate_instance
 from .storage import Store
+from .process_io import run_bounded
 
 SCHEMA_VERSION = "1.0"
 SLOTS = ("A", "B", "C")
@@ -281,8 +280,8 @@ def _telemetry(value):
         if entry is None:
             continue
         if key == "request_id":
-            if not isinstance(entry, str) or not entry.strip():
-                raise InvalidContextError("telemetry.request_id must be nonempty or null")
+            if not isinstance(entry, str) or not entry.strip() or len(entry) > 512 or any(ord(ch) < 32 or ord(ch) == 127 for ch in entry):
+                raise InvalidContextError("telemetry.request_id must be a nonempty bounded printable string or null")
         elif key == "cost_usd":
             if isinstance(entry, bool) or not isinstance(entry, (int, float)) or not math.isfinite(entry) or entry < 0:
                 raise InvalidContextError("telemetry.cost_usd must be a finite nonnegative number or null")
@@ -300,45 +299,39 @@ def _unknown_telemetry():
 
 
 def _invoke(source, world, timeout, capture_dir):
-    """Give trusted adapters only world on stdin; preserve success and error I/O."""
+    """Give trusted adapters only world; bound and retain observed success/error I/O."""
     argv = shlex.split(source["command"])
     safe_env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "LANG", "LC_ALL") if k in os.environ}
     safe_env.update({k: os.environ[k] for k in source.get("environment_keys", []) if k in os.environ})
     safe_env["PYTHONIOENCODING"] = "utf-8"
-    stdout = stderr = b""
+    capture = None
     try:
         with tempfile.TemporaryDirectory(prefix="totem-paired-adapter-") as cwd:
-            proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                    cwd=cwd, env=safe_env, start_new_session=(os.name == "posix"))
-            try:
-                stdout, stderr = proc.communicate(canonical_json(world).encode("utf-8"), timeout=timeout)
-            except subprocess.TimeoutExpired:
-                try:
-                    if os.name == "posix":
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    else:
-                        proc.kill()
-                except ProcessLookupError:
-                    pass
-                stdout, stderr = proc.communicate()
+            capture = run_bounded(argv, canonical_json(world).encode("utf-8"), cwd=cwd,
+                                  env=safe_env, timeout=timeout, limit=_LIMIT)
+            if capture.reason == "timeout":
                 raise AdapterTimeout(f"Adapter timed out after {timeout} seconds")
-            if proc.returncode:
-                raise AdapterError(f"Adapter exited with status {proc.returncode}; see retained stderr")
-    except OSError as exc:
-        raise AdapterError(f"Adapter invocation failed: {exc}") from exc
+            if capture.reason == "stdout_limit":
+                raise InvalidContextError("Adapter output exceeds 2 MB")
+            if capture.reason == "stderr_limit":
+                raise AdapterError("Adapter stderr exceeds 2 MB")
+            if capture.returncode:
+                raise AdapterError(f"Adapter exited with status {capture.returncode}; see retained stderr")
+    except OSError:
+        # The OS error may contain argv paths or operator-injected data.
+        raise AdapterError("Adapter invocation failed; verify command and POSIX execution host") from None
     finally:
         capture_dir.mkdir(parents=True, exist_ok=True)
-        # Bounded retained logs: keep checksums and original lengths in a receipt.
-        (capture_dir / "stdout.bin").write_bytes(stdout[:_LIMIT])
-        (capture_dir / "stderr.bin").write_bytes(stderr[:_LIMIT])
-        write_json(capture_dir / "stdio.json", {
-            "stdout_sha256": hashlib.sha256(stdout).hexdigest(), "stdout_bytes": len(stdout),
-            "stderr_sha256": hashlib.sha256(stderr).hexdigest(), "stderr_bytes": len(stderr),
-            "retained_limit_bytes_each": _LIMIT, "truncated": len(stdout) > _LIMIT or len(stderr) > _LIMIT})
-    if len(stdout) > _LIMIT:
-        raise InvalidContextError("Adapter output exceeds 2 MB")
+        (capture_dir / "stdout.bin").write_bytes(capture.stdout if capture else b"")
+        (capture_dir / "stderr.bin").write_bytes(capture.stderr if capture else b"")
+        write_json(capture_dir / "stdio.json", capture.receipt if capture else {
+            "capture_schema_version": "2", "capture_complete": False,
+            "termination_reason": "invocation_failed", "returncode": None, "retained_limit_bytes_each": _LIMIT,
+            "stdout_bytes": 0, "stderr_bytes": 0,
+            "stdout_sha256": hashlib.sha256(b"").hexdigest(),
+            "stderr_sha256": hashlib.sha256(b"").hexdigest(), "truncated": False})
     try:
-        output = _strict_json(stdout.decode("utf-8"))
+        output = _strict_json(capture.stdout.decode("utf-8"))
     except (ValueError, UnicodeError) as exc:
         raise InvalidContextError("Adapter stdout must be a single valid UTF-8 JSON object") from exc
     if not isinstance(output, dict):
@@ -472,6 +465,14 @@ def run_campaign(config: dict, out_dir, *, base_dir=".", config_source_path=None
     canonical_json(config)  # Reject non-JSON / NaN configuration before creating output.
     base = Path(base_dir).resolve()
     suite, instances, input_hashes, review = _load_inputs(config, base)
+    # Preserve the precise source bytes bound by suite_sha256, including benign
+    # formatting. Re-serialization would make a valid frozen suite unauditable.
+    suite_path = _resolve(base, config["suite_file"])
+    suite_raw = suite_path.read_bytes()
+    if (hashlib.sha256(suite_raw).hexdigest() != config["suite_sha256"]
+            or input_hashes.get(str(suite_path)) != config["suite_sha256"]
+            or _strict_json(suite_raw.decode("utf-8")) != suite):
+        raise InputChangedError("Frozen suite changed during input validation")
     if config_source_path is not None:
         source_path = _resolve(base, str(config_source_path))
         source_config = _strict_json(source_path.read_text(encoding="utf-8"))
@@ -489,7 +490,7 @@ def run_campaign(config: dict, out_dir, *, base_dir=".", config_source_path=None
     config_sha = digest(config)
     group_id = "TDG-" + uuid.uuid4().hex
     write_json(out / "config.json", config)
-    write_json(out / "suite.json", suite)
+    (out / "suite.json").write_bytes(suite_raw)
     write_json(out / "input_manifest.json", {"config_sha256": config_sha, "files": input_hashes,
                                               "note": "Byte hashes, except config_sha256 uses canonical JSON."})
     rows, runs, attempts, integrity_errors = [], [], [], []

@@ -1,11 +1,12 @@
 import json
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from totem_bench.http_adapter import TransportError, _validate_endpoint, call_endpoint
+from totem_bench.http_adapter import TransportError, _strict_json, _validate_endpoint, call_endpoint
 from totem_bench.scenarios import compile_recipe, recipes, scenario_for_instance
 
 
@@ -14,17 +15,29 @@ class ContextTransportTests(unittest.TestCase):
         self.instance = compile_recipe(recipes("dinner")[0])
         self.world = scenario_for_instance(self.instance).public_world(self.instance)
 
-    def endpoint(self, body, *, status=200, redirect=None):
+    def endpoint(self, body, *, status=200, redirect=None, headers=None, delay=0):
         captured = []
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 captured.append({"headers": dict(self.headers), "body": self.rfile.read(int(self.headers["Content-Length"]))})
                 self.send_response(status)
+                self.send_header("Content-Type", "application/json")
                 if redirect:
                     self.send_header("Location", redirect)
+                for key, value in (headers or {}).items():
+                    self.send_header(key, value)
                 self.end_headers()
-                self.wfile.write(body)
+                try:
+                    if delay:
+                        for chunk in body:
+                            self.wfile.write(bytes([chunk]))
+                            self.wfile.flush()
+                            time.sleep(delay)
+                    else:
+                        self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
 
             def log_message(self, *args):
                 pass
@@ -96,6 +109,39 @@ class ContextTransportTests(unittest.TestCase):
                 endpoint, _ = self.endpoint(body)
                 with self.assertRaises(TransportError):
                     call_endpoint(self.world, endpoint, allow_local_http=True)
+
+    def test_numeric_overflow_and_excessive_nesting_are_rejected(self):
+        for payload in ('{"a": 1e999}', '{"a": -1e999}', '[' * 2000 + '0' + ']' * 2000):
+            with self.subTest(payload=payload[:30]), self.assertRaises(ValueError):
+                _strict_json(payload)
+
+    def test_ambient_proxy_is_not_used(self):
+        import urllib.request
+        original = urllib.request.build_opener
+        endpoint, _ = self.endpoint(b'{"context":{},"telemetry":{}}')
+        with patch.dict("os.environ", {"HTTP_PROXY": "http://127.0.0.1:1", "HTTPS_PROXY": "http://127.0.0.1:1", "NO_PROXY": ""}), patch("urllib.request.build_opener", wraps=original) as build:
+            self.assertEqual(call_endpoint(self.world, endpoint, allow_local_http=True)["telemetry"], {})
+            self.assertEqual(build.call_args.args[0].proxies, {})
+
+    def test_input_and_response_controls_fail_without_leaking_values(self):
+        for endpoint in ("https://@example.com/context", "https://example.com:0/context", " https://example.com", "https://example.com/\nsecret"):
+            with self.subTest(endpoint=endpoint), self.assertRaises(TransportError):
+                _validate_endpoint(endpoint)
+        for token in ("", "has space", "secret\nvalue", "secreté", False):
+            with self.subTest(token=token), self.assertRaisesRegex(TransportError, "Invalid authorization token"):
+                call_endpoint(self.world, "https://example.com", token=token)
+        for headers in ({"Content-Length": "2000001"}, {"Content-Encoding": "gzip"}):
+            endpoint, _ = self.endpoint(b"sensitive-body", headers=headers)
+            with self.assertRaises(TransportError) as caught:
+                call_endpoint(self.world, endpoint, allow_local_http=True)
+            self.assertNotIn("sensitive", str(caught.exception))
+
+    def test_slow_drip_body_cannot_extend_the_body_deadline(self):
+        endpoint, _ = self.endpoint(b'{"context":{},"telemetry":{}}', delay=0.02)
+        started = time.monotonic()
+        with self.assertRaisesRegex(TransportError, "timed out"):
+            call_endpoint(self.world, endpoint, timeout=0.12, allow_local_http=True)
+        self.assertLess(time.monotonic() - started, 0.45)
 
 
 if __name__ == "__main__":

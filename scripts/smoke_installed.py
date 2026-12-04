@@ -255,20 +255,69 @@ def verify(output, checkout, summary):
             'Installed temporal reference did not pass every checkpoint.')
     probe = command('09-additive-entry-points', [sys.executable, '-I', '-B', '-c',
         "from importlib import metadata; import json; from pathlib import Path; "
-        "from totem_bench import eval_diagnostics, temporal_eval; "
+        "from totem_bench import eval_diagnostics, temporal_eval, temporal_review, release_gate; "
+        "from totem_bench.temporal_fixtures import load_fixtures; "
         "d=metadata.distribution('totem-benchmark-engine'); "
-        "wanted={'totem-diagnostics':eval_diagnostics.main,'totem-temporal':temporal_eval.main}; "
+        "wanted={'totem-diagnostics':eval_diagnostics.main,'totem-temporal':temporal_eval.main,"
+        "'totem-review':temporal_review.main,'totem-evidence-audit':release_gate.main}; "
         "eps={ep.name:ep for ep in d.entry_points if ep.group=='console_scripts' and ep.name in wanted}; "
         "print(json.dumps({'entries_valid':set(eps)==set(wanted) and all(eps[n].load() is f for n,f in wanted.items()), "
         "'diagnostics_origin':str(Path(eval_diagnostics.__file__).resolve()), "
-        "'temporal_origin':str(Path(temporal_eval.__file__).resolve())}))"])
+        "'temporal_origin':str(Path(temporal_eval.__file__).resolve()), "
+        "'review_origin':str(Path(temporal_review.__file__).resolve()), "
+        "'audit_origin':str(Path(release_gate.__file__).resolve()), "
+        "'first_episode_id':load_fixtures()['episodes'][0]['public_id']}))"])
     require(probe.get('entries_valid') is True, 'Installed additive console entry points are missing or incorrect.')
     require(all(not Path(probe[name]).is_relative_to(checkout)
-                for name in ('diagnostics_origin', 'temporal_origin')),
+                for name in ('diagnostics_origin', 'temporal_origin', 'review_origin', 'audit_origin')),
             'An additive module resolves inside the checkout.')
     summary['checks']['temporal_package_data_and_reference'] = True
     summary['checks']['additive_entry_points'] = True
     summary['temporal'] = temporal
+    session = output / 'review-session-private'
+    created = command('10-review-create', [sys.executable, '-I', '-B', '-m', 'totem_bench.temporal_review',
+        'create', '--session', session, '--episode-id', probe['first_episode_id']])
+    packet = command('11-review-first-packet', [sys.executable, '-I', '-B', '-m', 'totem_bench.temporal_review',
+        'export', '--session', session, '--session-sha256', created['session_sha256'],
+        '--checkpoint-index', '0', '--out', output / 'review-first-packet'])
+    require(packet['checkpoint_index'] == 0 and created['independent_human_reviews'] == 0,
+            'Installed reviewer handoff failed or claimed human evidence.')
+    summary['checks']['installed_temporal_review_handoff'] = True
+    # Generate a real diagnostic campaign using only the installed package.
+    # Freeze its quality policy before calling candidates, then audit its saved
+    # evidence through the installed module. No mock is called a product.
+    audit_setup = r'''
+from datetime import datetime, timezone
+import json, sys
+from pathlib import Path
+from totem_bench.scenarios import compile_recipe, recipes, evaluation_policy
+from totem_bench.cli import export_instance
+from totem_bench.campaign import make_framework_config, run_campaign
+from totem_bench.core import digest, write_json
+from totem_bench.release_gate import sha
+p=Path(sys.argv[1]); p.mkdir()
+i=compile_recipe(next(r for r in recipes('dinner') if r['id']=='dinner.baseline'))
+export_instance(i,p/'instances')
+write_json(p/'suite.json',{'id':'installed-audit','version':'1.0.0','split':'development',
+ 'instance_ids':[i['id']],'evaluation':evaluation_policy([i])})
+c=make_framework_config(p/'suite.json',p/'instances/evaluator',['native_calendar','reference','latest_message'])
+policy={'schema_version':'1.0','scope':'engineering','policy_id':'installed-smoke-only',
+ 'frozen_at':datetime.now(timezone.utc).isoformat(),'campaign_config_sha256':digest(c),'suite_sha256':c['suite_sha256'],
+ 'target_arm':'B','min_public_worlds':1,'min_repetitions':1,'min_all_required_pass_rate':1.0,
+ 'max_ungraded_rate':0.0,'max_critical_failures':0,'max_p95_seconds':None,'max_total_cost_usd':None,
+ 'require_complete_usage':False}
+write_json(p/'policy.json',policy)
+run_campaign(c,p/'campaign')
+print(json.dumps({'manifest_sha256':sha(p/'campaign/manifest.json')}))
+'''
+    evidence_root = output / 'audit-evidence'
+    evidence = command('12-audit-source', [sys.executable, '-I', '-B', '-c', audit_setup, evidence_root])
+    audited = command('13-evidence-audit', [sys.executable, '-I', '-B', '-m', 'totem_bench.release_gate',
+        '--source', evidence_root / 'campaign', '--manifest-sha256', evidence['manifest_sha256'],
+        '--policy', evidence_root / 'policy.json', '--out', output / 'audit-report.json'])
+    require(audited['machine_checks_passed'] is True and audited['commercial_release_approved'] is False,
+            'Installed evidence audit did not preserve its engineering boundary.')
+    summary['checks']['installed_evidence_audit'] = True
 
 
 def main():

@@ -11,12 +11,14 @@ context_with_telemetry_v1 envelope. Logs/errors omit response bodies and tokens.
 from __future__ import annotations
 
 import argparse
+import http.client
 import ipaddress
 import json
 import math
 import os
 from pathlib import Path
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -43,21 +45,42 @@ def _strict_json(text):
         return result
     def constant(value):
         raise ValueError("Non-finite JSON value")
-    return json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+    def finite_float(value):
+        result = float(value)
+        if not math.isfinite(result):
+            raise ValueError("Non-finite JSON value")
+        return result
+    try:
+        result = json.loads(text, object_pairs_hook=pairs, parse_constant=constant, parse_float=finite_float)
+    except RecursionError:
+        raise ValueError("JSON nesting exceeds the supported depth") from None
+    pending = [(result, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > 128:
+            raise ValueError("JSON nesting exceeds the supported depth")
+        if isinstance(value, dict):
+            pending.extend((item, depth + 1) for item in value.values())
+        elif isinstance(value, list):
+            pending.extend((item, depth + 1) for item in value)
+    return result
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        fp.close()
         raise TransportError("Redirects are not allowed for Context transport")
 
 
 def _validate_endpoint(endpoint, allow_local_http=False):
+    if not isinstance(endpoint, str) or not endpoint or any(ord(ch) <= 32 or ord(ch) == 127 for ch in endpoint):
+        raise TransportError("Invalid endpoint")
     try:
         parsed = urllib.parse.urlsplit(endpoint)
         port = parsed.port
     except ValueError as exc:
         raise TransportError("Invalid endpoint") from exc
-    if not parsed.hostname or parsed.username or parsed.password or parsed.fragment or parsed.query:
+    if not parsed.hostname or parsed.username is not None or parsed.password is not None or parsed.fragment or parsed.query or port == 0:
         raise TransportError("Endpoint must have a host and must not contain credentials, query, or fragment")
     if parsed.scheme == "https":
         return
@@ -71,6 +94,12 @@ def _validate_endpoint(endpoint, allow_local_http=False):
 
 
 def call_endpoint(world, endpoint, *, token=None, timeout=30, allow_local_http=False):
+    """Call a configured endpoint with bounded payload and body streaming.
+
+    urllib's timeout is a socket timeout, not a DNS/header wall-clock deadline.
+    Commercial invocations must use the campaign/CLI process watchdog for the
+    complete-call deadline; body streaming also checks a monotonic deadline.
+    """
     _validate_endpoint(endpoint, allow_local_http)
     if not isinstance(world, dict) or {"recipe", "gold", "environment", "manifest"} & set(world):
         raise TransportError("Only a public world may be transmitted")
@@ -87,21 +116,55 @@ def call_endpoint(world, endpoint, *, token=None, timeout=30, allow_local_http=F
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
         raise TransportError("Timeout must be positive and finite")
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
-    if token:
-        if not isinstance(token, str) or any(ch in token for ch in "\r\n"):
+    if token is not None:
+        if not isinstance(token, str) or not token or any(ord(ch) < 33 or ord(ch) > 126 for ch in token):
             raise TransportError("Invalid authorization token")
         headers["Authorization"] = "Bearer " + token
     payload = json.dumps(world, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
     if len(payload) > MAX_BYTES:
         raise TransportError("Input exceeds the transport size limit")
     request = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
-    opener = urllib.request.build_opener(_NoRedirect())
+    # No implicit HTTP(S)_PROXY routing of candidate input or Bearer credentials.
+    # A reviewed gateway should be the explicit endpoint, not ambient process env.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
+    deadline = time.monotonic() + timeout
     try:
         with opener.open(request, timeout=timeout) as response:
-            body = response.read(MAX_BYTES + 1)
+            if response.headers.get_content_type() != "application/json":
+                raise TransportError("Endpoint must return application/json")
+            if response.headers.get_content_charset("utf-8").lower() not in {"utf-8", "utf8"}:
+                raise TransportError("Endpoint must return UTF-8 JSON")
+            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                raise TransportError("Compressed response encoding is not supported")
+            declared = response.headers.get("Content-Length")
+            if declared is not None:
+                try:
+                    declared = int(declared)
+                except ValueError:
+                    raise TransportError("Invalid response Content-Length") from None
+                if declared < 0 or declared > MAX_BYTES:
+                    raise TransportError("Response exceeds the transport size limit")
+            chunks, size = [], 0
+            while True:
+                if time.monotonic() >= deadline:
+                    raise TransportError("Endpoint call failed or timed out")
+                chunk = response.read1(min(65536, MAX_BYTES + 1 - size))
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    raise TransportError("Response exceeds the transport size limit")
+                chunks.append(chunk)
+            if time.monotonic() >= deadline:
+                raise TransportError("Endpoint call failed or timed out")
+            body = b"".join(chunks)
+            if declared is not None and len(body) != declared:
+                raise TransportError("Incomplete response body")
     except urllib.error.HTTPError as exc:
-        raise TransportError(f"Endpoint returned HTTP {exc.code}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        code = exc.code
+        exc.close()
+        raise TransportError(f"Endpoint returned HTTP {code}") from None
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, UnicodeError):
         raise TransportError("Endpoint call failed or timed out") from None
     if len(body) > MAX_BYTES:
         raise TransportError("Response exceeds the transport size limit")
@@ -120,7 +183,7 @@ def call_endpoint(world, endpoint, *, token=None, timeout=30, allow_local_http=F
         if value is None:
             continue
         if key == "request_id":
-            if not isinstance(value, str) or not value.strip() or len(value) > 512:
+            if not isinstance(value, str) or not value.strip() or len(value) > 512 or any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
                 raise TransportError("Invalid request ID")
         elif key == "cost_usd":
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:

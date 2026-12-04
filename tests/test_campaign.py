@@ -134,6 +134,30 @@ class CampaignTests(unittest.TestCase):
             self.run_case()
         self.assertFalse((self.root / "out").exists())
 
+    def test_frozen_suite_output_preserves_exact_minified_source_bytes(self):
+        raw = json.dumps(self.suite, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        (self.root / "suite.json").write_bytes(raw)
+        self.config["suite_sha256"] = hashlib.sha256(raw).hexdigest()
+        report = self.run_case()
+        self.assertTrue(report["summary"]["input_integrity_pass"])
+        self.assertEqual((self.root / "out/suite.json").read_bytes(), raw)
+        manifest = json.loads((self.root / "out/manifest.json").read_text())
+        self.assertEqual(manifest["artifacts"]["suite.json"], self.config["suite_sha256"])
+
+    def test_suite_change_between_validation_and_copy_is_rejected(self):
+        from totem_bench import campaign
+        original = campaign._load_inputs
+
+        def changed(config, base):
+            result = original(config, base)
+            path = self.root / "suite.json"
+            path.write_bytes(path.read_bytes() + b"\n")
+            return result
+
+        with patch.object(campaign, "_load_inputs", side_effect=changed), self.assertRaisesRegex(InputChangedError, "during input validation"):
+            self.run_case()
+        self.assertFalse((self.root / "out").exists())
+
     def test_instance_change_during_adapter_marks_integrity_failure(self):
         self.config["arms"][0]["source"] = {"kind": "adapter", "command": "dummy", "protocol": "context_v1"}
 

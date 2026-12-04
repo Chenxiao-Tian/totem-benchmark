@@ -1,6 +1,6 @@
 # 会议验收工作包
 
-**当前交付修订：v0.4.1。** 先读 [本次自审与修订](DELIVERY_REVIEW.md)，会议使用 [十五分钟综合演示稿](TALK_TRACK_15MIN.md)。本目录原四例、共享快照和组合材料仍绑定原冻结证据；新增时间模块有 [独立审阅表](temporal-review-items.json)。旧 1.3.0 的运行版本和测试记录保留原值，不能解释为当前全部代码版本。完整新复演使用 `python3 scripts/run_meeting_delivery.py --out NEW_DIR`；该复演生成新记录，不改旧证据或冒填人审意见。
+**当前工程候选版：1.5.0rc1；原会议主线修订仍为 v0.4.1。** 新增 [商业接入工程验收](../COMMERCIAL_READINESS.md)、[时间序列盲审交接](../TEMPORAL_REVIEW_HANDOFF.md)及 [运行手册](../OPERATIONS.md)。用户确认尚无真实 Totem 接口，产品验收仍未完成。原会议使用 [本次自审与修订](DELIVERY_REVIEW.md)及 [十五分钟综合演示稿](TALK_TRACK_15MIN.md)。本目录原四例、共享快照和组合材料仍绑定原冻结证据；时间模块有 [独立审阅表](temporal-review-items.json)。旧版本运行和测试记录保留原值。完整新复演使用 `python3 scripts/run_commercial_readiness.py --out NEW_DIR`；生成新记录，不改旧证据或冒填人审意见。
 
 **状态：可供审查；全部人工结论 pending。** 本包把已冻结工程证据变为可填写的验收工作表。它没有安排或宣称已经完成真人审阅、会议决议或真实产品集成。
 
@@ -17,7 +17,7 @@ python3 scripts/prepare_alignment_review.py --source NEW_EVIDENCE --out NEW_HAND
 
 - 生成器先校验四类证据、同源与摘要；拒绝已存在的输出目录、源目录内写入、损坏的证据。
 - 维护者专用 `composition_contrast.maintainer.json`：固定撤回，比较恢复 × 隐藏抢位的四个既有配置 D02/D03/D12/D13。检查两个隐藏反事实的公开输入与初始 Context 完全相同，恢复改变候选和撤回状态，实际 trace 是否触发抢位，最终时段与停止是否符合预声明业务义务。读取既有四次 reference check，不增加独立题或 campaign attempts。
-- **只发 `NEW_HANDOFF/reviewer_world_only/` 给阶段 A 审阅者**：三份去重的原字节 world、每题空白答卷、通用说明及 SHA-256 manifest。不发配方、gold、隐藏环境、实际轨迹、对照报告。答卷填写后另封存，记录人员独立性、真实时间及首次揭示时间；公开开发题不能冒充秘密盲测。当前只支持静态 world 的导出；时间层独立材料需另行按 checkpoint 分发审阅者自己的 memory，不得从 reference 输出复制。
+- **只发 `NEW_HANDOFF/reviewer_world_only/` 给阶段 A 审阅者**：三份去重的原字节 world、每题空白答卷、完整通用协议及 SHA-256 manifest。答卷填写后另封存，记录人员独立性、真实时间及首次揭示时间；公开开发题不能冒充秘密盲测。此命令只导出静态包；时间层已由单独的 [`totem-review`](../TEMPORAL_REVIEW_HANDOFF.md) 实现逐步交接，保留审阅者自己提交的 memory。完整工程复演只准备每题第一个观察点，后续须先封存实际答卷。
 - 使用更新后的 [会议决议模板](DECISION_TEMPLATE.md)，分别决定旧快照、时间协议、组合对照、独立校准和真实接入，所有真人结论仍 pending。
 
 以上为工程交接强化；不改变 1.4.1 冻结结果、旧评分权重或历史分母。新增测试运行状态以对应新提交的 CI 为准。
