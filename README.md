@@ -1,5 +1,15 @@
 # Totem 动态组合 Benchmark & Eval 引擎 v1.3.0
 
+## 当前优先交付：Simulation会议演示
+
+2026-12-04团队确认先做Simulation，真实Totem接口后续接入。首场景采用聚餐改期，第二场景采用票据修订与去重后的报销提交。运行下面的入口，可在新目录生成四个现有配方的逐步证据与离线索引；它包含相同公开输入、不同隐藏余位的反事实对照，以及正确的权限停止。
+
+```bash
+python3 scripts/run_simulation_demo.py --out local-runs/simulation-demo-new
+```
+
+详见[本期范围与验收](docs/SIMULATION_MAINLINE.md)及[PersonalAgentEval方法核对](docs/PAE_REFERENCE_NOTES.md)。演示使用内置规则和诊断控制，不报告真实Totem成绩；原人工校准与产品对照关口继续保留。
+
 
 ## v1.3.0：第一阶段可审查的工程交付
 
