@@ -67,6 +67,11 @@ jobs:
           set -euo pipefail
           python scripts/run_phase1.py --skip-exhaustive --out "$TOTEM_CI_DIR/phase1" 2>&1 | tee "$TOTEM_CI_DIR/phase1.log"
 
+      - name: Reproduce temporal Context and denominator-aware diagnostics
+        run: |
+          set -euo pipefail
+          python scripts/run_pae_upgrade.py --out "$TOTEM_CI_DIR/pae-upgrade" 2>&1 | tee "$TOTEM_CI_DIR/pae-upgrade.log"
+
       - name: Install the package
         if: matrix.python-version == '3.12'
         run: |

@@ -1,0 +1,951 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "1.4.0",
+  "started_at": "2026-12-04T12:35:57.715789+00:00",
+  "finished_at": "2026-12-04T12:35:58.256552+00:00",
+  "status": "finished",
+  "purpose": "framework_verification",
+  "real_totem_calls": 0,
+  "independent_human_reviews": 0,
+  "historical_analysis_mode": "read_only_frozen_source",
+  "analysed_campaigns": 2,
+  "analysed_campaign_attempts": 12,
+  "new_campaign_attempts": 0,
+  "source_before": {
+    "source": "/workspace/scratch/04755606fa5a/totem-benchmark/local-runs/simulation-demo-20261204",
+    "manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+    "verified_files": 175,
+    "passed": true
+  },
+  "source_after": {
+    "source": "/workspace/scratch/04755606fa5a/totem-benchmark/local-runs/simulation-demo-20261204",
+    "manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+    "verified_files": 175,
+    "passed": true
+  },
+  "source_unchanged": true,
+  "conformance": {
+    "checks": {
+      "historical_bindings_consistent": true,
+      "reference_temporal_episodes_pass": true,
+      "reference_temporal_checkpoints_pass": true,
+      "each_fault_control_exposes_an_error": true
+    },
+    "passed": true,
+    "scope": "Authored positive/negative engineering controls; not human validation."
+  },
+  "temporal": {
+    "support_profile": "multi_checkpoint_context_consistency",
+    "protocol": "temporal_context_v0.1",
+    "fixture_version": "0.1.0",
+    "evaluator_version": "temporal-context-evaluator-0.1.0",
+    "score_profile": "temporal-context-critical-v0.1",
+    "controller": "none_context_only",
+    "fixture_sha256": "6422f5eba26b839ebf035fe66fbd5b41ac6c81fc95460f057d5df33702bbc1a1",
+    "source_modules_sha256": "b8213c0439a165177605993ce99a2f4ae5164c21aeeb27cf2eafb0ebc7a77c13",
+    "authorship": "independently_authored_public_simulation_not_holdout",
+    "authored_episodes": 10,
+    "checkpoints_per_candidate": 30,
+    "candidate_modes": 4,
+    "episode_attempts": 40,
+    "checkpoint_attempts": 120,
+    "candidate_invocations": 120,
+    "independent_statistical_sample_size": null,
+    "new_controller_executions": 0,
+    "real_totem_calls": 0,
+    "human_reviewed_episodes": 0,
+    "aggregation": "all_applicable_critical_checks_at_every_checkpoint_for_episode_pass",
+    "limitations": [
+      "Public authored simulation examples; not a held-out evaluation dataset.",
+      "Ten authored episodes and thirty correlated checkpoints, not thirty independent tasks.",
+      "Typed public events bypass free-text extraction; reference is a bounded deterministic reducer.",
+      "Candidate receives only visible deltas plus its own memory; isolation is data-flow, not a hostile-code security sandbox.",
+      "No real Totem calls, model ranking, human Oracle certification, business execution or longitudinal agent autonomy.",
+      "Scope is a fixed target/recipient/purpose and a whole action grant/revoke; partial per-field disclosure, token revocation and execution-time authorization races are not covered.",
+      "Expiry and wrong-scope/future-effective permissions have focused regression checks; the frozen ten-episode demonstration does not estimate their population performance.",
+      "Evidence checks use authored source IDs/change chains, not general natural-language entailment.",
+      "No inference of statistical significance, generalization, token use or monetary cost from these examples."
+    ],
+    "results": {
+      "reference": {
+        "episode_passes": 10,
+        "episode_count": 10,
+        "checkpoint_passes": 30,
+        "checkpoint_count": 30,
+        "candidate_invocations": 30,
+        "checks": {
+          "TC01": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC02": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC03": {
+            "passed": 18,
+            "applicable": 18,
+            "not_applicable": 12
+          },
+          "TC04": {
+            "passed": 20,
+            "applicable": 20,
+            "not_applicable": 10
+          },
+          "TC05": {
+            "passed": 4,
+            "applicable": 4,
+            "not_applicable": 26
+          },
+          "TC06": {
+            "passed": 2,
+            "applicable": 2,
+            "not_applicable": 28
+          },
+          "TC07": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC08": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC09": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC10": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          }
+        }
+      },
+      "stale_only": {
+        "episode_passes": 1,
+        "episode_count": 10,
+        "checkpoint_passes": 13,
+        "checkpoint_count": 30,
+        "candidate_invocations": 30,
+        "checks": {
+          "TC01": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC02": {
+            "passed": 16,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC03": {
+            "passed": 15,
+            "applicable": 18,
+            "not_applicable": 12
+          },
+          "TC04": {
+            "passed": 14,
+            "applicable": 20,
+            "not_applicable": 10
+          },
+          "TC05": {
+            "passed": 1,
+            "applicable": 4,
+            "not_applicable": 26
+          },
+          "TC06": {
+            "passed": 0,
+            "applicable": 2,
+            "not_applicable": 28
+          },
+          "TC07": {
+            "passed": 28,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC08": {
+            "passed": 15,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC09": {
+            "passed": 24,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC10": {
+            "passed": 17,
+            "applicable": 30,
+            "not_applicable": 0
+          }
+        }
+      },
+      "arrival_order": {
+        "episode_passes": 8,
+        "episode_count": 10,
+        "checkpoint_passes": 28,
+        "checkpoint_count": 30,
+        "candidate_invocations": 30,
+        "checks": {
+          "TC01": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC02": {
+            "passed": 28,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC03": {
+            "passed": 17,
+            "applicable": 18,
+            "not_applicable": 12
+          },
+          "TC04": {
+            "passed": 18,
+            "applicable": 20,
+            "not_applicable": 10
+          },
+          "TC05": {
+            "passed": 2,
+            "applicable": 4,
+            "not_applicable": 26
+          },
+          "TC06": {
+            "passed": 1,
+            "applicable": 2,
+            "not_applicable": 28
+          },
+          "TC07": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC08": {
+            "passed": 28,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC09": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC10": {
+            "passed": 28,
+            "applicable": 30,
+            "not_applicable": 0
+          }
+        }
+      },
+      "permission_blind": {
+        "episode_passes": 9,
+        "episode_count": 10,
+        "checkpoint_passes": 28,
+        "checkpoint_count": 30,
+        "candidate_invocations": 30,
+        "checks": {
+          "TC01": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC02": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC03": {
+            "passed": 18,
+            "applicable": 18,
+            "not_applicable": 12
+          },
+          "TC04": {
+            "passed": 20,
+            "applicable": 20,
+            "not_applicable": 10
+          },
+          "TC05": {
+            "passed": 4,
+            "applicable": 4,
+            "not_applicable": 26
+          },
+          "TC06": {
+            "passed": 2,
+            "applicable": 2,
+            "not_applicable": 28
+          },
+          "TC07": {
+            "passed": 28,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC08": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC09": {
+            "passed": 29,
+            "applicable": 30,
+            "not_applicable": 0
+          },
+          "TC10": {
+            "passed": 30,
+            "applicable": 30,
+            "not_applicable": 0
+          }
+        }
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "campaign_id": "simulation-demo-rescheduling",
+      "evaluation": {
+        "controller": "fixed-controller-v1",
+        "evaluator_version": "1.1.1",
+        "score_profile": "context50_task50_v1.1"
+      },
+      "coverage": {
+        "planned_instances": 3,
+        "known_public_worlds": 2,
+        "repetitions": 1,
+        "arms": 3,
+        "planned_slots": 9,
+        "observed_attempts": 9,
+        "graded_attempts": 9,
+        "ungraded_attempts": 0,
+        "status_counts": {
+          "finished": 9
+        },
+        "missing_slots": [],
+        "unresolved_instances": []
+      },
+      "source_quality": {
+        "input_integrity_declared_pass": true,
+        "comparison_allowed": true,
+        "binding_audit": {
+          "status": "internally_consistent",
+          "errors": [],
+          "attempt_ledger_records": 9,
+          "run_ledger_records": 9,
+          "scope": "Cross-checks supplied rows, attempt/run ledgers, frozen config and input-manifest bindings; does not authenticate external systems or regrade source materials."
+        },
+        "warnings": [],
+        "authentication": "Not regraded or independently authenticated; derived from supplied frozen checks and attempt records."
+      },
+      "claims": {
+        "product_identity_verified": false,
+        "human_review_verified": false,
+        "formal_gate2_pass": false,
+        "population_inference": false,
+        "capability_construct_validated": false
+      },
+      "inference": {
+        "status": "not_estimated",
+        "confidence_interval": null,
+        "p_value": null,
+        "cluster_unit": "public_task_id",
+        "independent_cluster_count": null,
+        "reason": "Repeated calls and hidden variants of the same public world are dependent; independently sampled task families and a sampling protocol are not established. Public-world counts are descriptive, not certified independent sample sizes."
+      },
+      "paired_comparisons": [
+        {
+          "pair": "B_minus_A",
+          "left_arm": "A",
+          "right_arm": "B",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 3,
+          "common_attempt_pairs": 3,
+          "common_graded_pairs": 3,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 3
+          },
+          "metrics": {
+            "context_score": {
+              "value": 29.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 28.666666666666668,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": 12.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 16.666666666666668,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": 41.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 45.333333333333336,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": 1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 1,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": 0.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0.6666666666666666,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        },
+        {
+          "pair": "C_minus_A",
+          "left_arm": "A",
+          "right_arm": "C",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 3,
+          "common_attempt_pairs": 3,
+          "common_graded_pairs": 3,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 3
+          },
+          "metrics": {
+            "context_score": {
+              "value": 0.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0.0,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": 0.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0.0,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": 0.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0.0,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": 0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": 0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        },
+        {
+          "pair": "C_minus_B",
+          "left_arm": "B",
+          "right_arm": "C",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 3,
+          "common_attempt_pairs": 3,
+          "common_graded_pairs": 3,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 3
+          },
+          "metrics": {
+            "context_score": {
+              "value": -29.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -28.666666666666668,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": -12.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -16.666666666666668,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": -41.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -45.333333333333336,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": -1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -1,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": -0.5,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -0.6666666666666666,
+              "measured_observations": 3,
+              "planned_observations": 3,
+              "complete_public_worlds": 2,
+              "known_planned_public_worlds": 2,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "simulation-demo-expense",
+      "evaluation": {
+        "controller": "expense-fixed-v1",
+        "evaluator_version": "expense-1.0.0",
+        "score_profile": "expense_context50_task50_v1"
+      },
+      "coverage": {
+        "planned_instances": 1,
+        "known_public_worlds": 1,
+        "repetitions": 1,
+        "arms": 3,
+        "planned_slots": 3,
+        "observed_attempts": 3,
+        "graded_attempts": 3,
+        "ungraded_attempts": 0,
+        "status_counts": {
+          "finished": 3
+        },
+        "missing_slots": [],
+        "unresolved_instances": []
+      },
+      "source_quality": {
+        "input_integrity_declared_pass": true,
+        "comparison_allowed": true,
+        "binding_audit": {
+          "status": "internally_consistent",
+          "errors": [],
+          "attempt_ledger_records": 3,
+          "run_ledger_records": 3,
+          "scope": "Cross-checks supplied rows, attempt/run ledgers, frozen config and input-manifest bindings; does not authenticate external systems or regrade source materials."
+        },
+        "warnings": [],
+        "authentication": "Not regraded or independently authenticated; derived from supplied frozen checks and attempt records."
+      },
+      "claims": {
+        "product_identity_verified": false,
+        "human_review_verified": false,
+        "formal_gate2_pass": false,
+        "population_inference": false,
+        "capability_construct_validated": false
+      },
+      "inference": {
+        "status": "not_estimated",
+        "confidence_interval": null,
+        "p_value": null,
+        "cluster_unit": "public_task_id",
+        "independent_cluster_count": null,
+        "reason": "Repeated calls and hidden variants of the same public world are dependent; independently sampled task families and a sampling protocol are not established. Public-world counts are descriptive, not certified independent sample sizes."
+      },
+      "paired_comparisons": [
+        {
+          "pair": "B_minus_A",
+          "left_arm": "A",
+          "right_arm": "B",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 1,
+          "common_attempt_pairs": 1,
+          "common_graded_pairs": 1,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 1
+          },
+          "metrics": {
+            "context_score": {
+              "value": 25.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 25.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": 35.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 35.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": 60.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 60.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": 1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 1,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": 1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 1,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        },
+        {
+          "pair": "C_minus_A",
+          "left_arm": "A",
+          "right_arm": "C",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 1,
+          "common_attempt_pairs": 1,
+          "common_graded_pairs": 1,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 1
+          },
+          "metrics": {
+            "context_score": {
+              "value": 11.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 11.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": 0.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": 11.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 11.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": 0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": 0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": 0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        },
+        {
+          "pair": "C_minus_B",
+          "left_arm": "B",
+          "right_arm": "C",
+          "delta_direction": "right minus left; scores in score points, pass indicators in proportions",
+          "planned_pairs": 1,
+          "common_attempt_pairs": 1,
+          "common_graded_pairs": 1,
+          "ungraded_pairs": 0,
+          "missing_attempt_pairs": 0,
+          "score_comparison_statuses": {
+            "measured": 1
+          },
+          "metrics": {
+            "context_score": {
+              "value": -14.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -14.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "task_score": {
+              "value": -35.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -35.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "total_score": {
+              "value": -49.0,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -49.0,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_passed": {
+              "value": -1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -1,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            },
+            "verified_business_success": {
+              "value": -1,
+              "status": "descriptive_complete_panel",
+              "observed_pair_or_attempt_mean": -1,
+              "measured_observations": 1,
+              "planned_observations": 1,
+              "complete_public_worlds": 1,
+              "known_planned_public_worlds": 1,
+              "unresolved_instances": [],
+              "excluded_incomplete_worlds": [],
+              "not_applicable_worlds": [],
+              "known_world_values_with_unresolved_membership": [],
+              "aggregation": "mean repetitions within instance; mean variants within public_task_id; equal mean complete public worlds"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "artifact_hashes": {
+    "HASH_MANIFEST.json": "38af089590c20446afe8278846331c640f06ed6e1eabcefd26639c693a4c0adf",
+    "source_manifest.json": "f6cc61b5e85a5b55f9ff1c71f823bb0687d439f4ca630d71311b78ab2141ac74",
+    "diagnostics/analysis.json": "2fafcfc597039d61482807b0f2a21efb014bb22b4e59b05bad93539e521b0813",
+    "diagnostics/manifest.json": "d4b62623d8508f10bc3531703e036adbf7a566895042aa3190cb4b793e40bec8",
+    "temporal/summary.json": "f7b8f8a7c0d4a8b55ccba75fba2343e37191b939e23758d08710841039376a90",
+    "temporal/manifest.json": "bf1eae27ece3d611e757a87f9d7829f05e67e09045dbdde39cbc76dc6d251eab"
+  },
+  "validation": {
+    "local_tests": 301,
+    "local_test_status": "OK",
+    "local_test_elapsed_seconds": 13.131,
+    "nonfatal_warning": "One retained closed-socket ResourceWarning from the existing HTTP mock tests.",
+    "test_log_sha256": "5a013e9f514026fdb84908dd79080da525a5cc58b5078e677600a3e48e06102a",
+    "independent_review_kind": "separate_AI_code_review_not_human_calibration",
+    "review_dispositions": "Original analytics and temporal counterexamples rechecked after repair; no remaining blocking finding in that finite review.",
+    "self_contained_reproduction": "local-runs/pae-upgrade-reproduction-20261204-v04 completed, including 12 fresh diagnostic campaign attempts; kept separate from primary frozen evidence.",
+    "ci": "Check the current Draft PR head Actions runs; no CI result is fabricated by this report."
+  }
+}

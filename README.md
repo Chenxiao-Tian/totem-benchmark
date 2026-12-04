@@ -1,4 +1,18 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.3.0
+# Totem 动态组合 Benchmark & Eval 引擎 v1.4.0
+
+## v1.4.0：参考 MatrAIx，补强连续 Context 与可复核 Eval
+
+[v0.4 交付主线任务书](docs/PAE_UPGRADE_TASKBOOK.md)把 PersonalAgentEval v2 的公开结果转化为两项独立增强：[多时点 Context](docs/TEMPORAL_CONTEXT_PROTOCOL.md)和[能力/配对诊断](reports/pae_upgrade/REPORT.md)。[来源核查](docs/PAE_V2_FINDINGS.md)附官方数据摘要和复算脚本，区分完整解决率、部分分数、覆盖与不同时间口径。
+
+- 时间层使用 10 个作者化情境、每个 3 个观察点，候选只接收当前可见增量和自己的上一轮记忆。检查更正、撤回、迟到、重复、适用政策和授权变化；4 个规则模式共 40 episode attempts / 120 checkpoint attempts。
+- 分析层只读旧 campaign；保留计划/已尝试/已判分/适用分母、失败与未知值，按同实例/重复/政策配对，并按公开世界聚合。改期的 3 个实例仅含 2 份公开输入；环境变体不增加独立世界数。
+- 原 50+50 分数与历史运行保持原样，新时间 profile 不混入旧分数。规则计时不是产品延迟，不计算伪精度的置信区间或效率排名。真实 Totem 与独立人审仍为零。
+
+```bash
+python3 scripts/run_pae_upgrade.py --out local-runs/pae-upgrade-new
+```
+
+该入口在新目录复演四例模拟、分析结果并跑时间情境，打开 `index.html` 查看。若只读分析旧证据，增加 `--source-demo EXISTING_SIMULATION_DIR`，不会新建 campaign attempts。安装包也提供 `totem-temporal` 与 `totem-diagnostics`。十个情境是公开开发控制，尚不构成独立盲测；新时间协议也未串联跨观察点的业务动作。
 
 ## 当前优先交付：Simulation会议验收
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "totem-benchmark-engine"
-version = "1.3.0"
+version = "1.4.0"
 description = "Composable context benchmarks with reproducible stateful evaluation"
 requires-python = ">=3.11"
 dependencies = []
@@ -15,6 +15,11 @@ totem-campaign = "totem_bench.campaign:main"
 totem-phase1 = "totem_bench.phase1:main"
 totem-calibrate = "totem_bench.calibration:main"
 totem-context-http = "totem_bench.http_adapter:main"
+totem-diagnostics = "totem_bench.eval_diagnostics:main"
+totem-temporal = "totem_bench.temporal_eval:main"
 
 [tool.setuptools.packages.find]
 include = ["totem_bench*"]
+
+[tool.setuptools.package-data]
+totem_bench = ["data/*.json"]

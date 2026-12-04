@@ -241,6 +241,35 @@ def verify(output, checkout, summary):
     summary['checks']['independent_expense_provider'] = True
     summary['expense_run_id'] = expense_run['run_id']
 
+    # Package data and additive module entry points must also work away from
+    # the checkout. This does not re-label the old single-snapshot runs.
+    temporal = command('08-temporal-context', [sys.executable, '-I', '-B', '-m',
+                         'totem_bench.temporal_eval', '--out-dir', output / 'temporal',
+                         '--modes', 'reference'])
+    reference = temporal.get('results', {}).get('reference', {})
+    require(isinstance(temporal.get('authored_episodes'), int) and temporal['authored_episodes'] > 0,
+            'Installed temporal package contains no authored fixtures.')
+    require(reference.get('episode_passes') == reference.get('episode_count') == temporal['authored_episodes'],
+            'Installed temporal reference did not pass every authored episode.')
+    require(reference.get('checkpoint_passes') == reference.get('checkpoint_count') == temporal['checkpoints_per_candidate'],
+            'Installed temporal reference did not pass every checkpoint.')
+    probe = command('09-additive-entry-points', [sys.executable, '-I', '-B', '-c',
+        "from importlib import metadata; import json; from pathlib import Path; "
+        "from totem_bench import eval_diagnostics, temporal_eval; "
+        "d=metadata.distribution('totem-benchmark-engine'); "
+        "wanted={'totem-diagnostics':eval_diagnostics.main,'totem-temporal':temporal_eval.main}; "
+        "eps={ep.name:ep for ep in d.entry_points if ep.group=='console_scripts' and ep.name in wanted}; "
+        "print(json.dumps({'entries_valid':set(eps)==set(wanted) and all(eps[n].load() is f for n,f in wanted.items()), "
+        "'diagnostics_origin':str(Path(eval_diagnostics.__file__).resolve()), "
+        "'temporal_origin':str(Path(temporal_eval.__file__).resolve())}))"])
+    require(probe.get('entries_valid') is True, 'Installed additive console entry points are missing or incorrect.')
+    require(all(not Path(probe[name]).is_relative_to(checkout)
+                for name in ('diagnostics_origin', 'temporal_origin')),
+            'An additive module resolves inside the checkout.')
+    summary['checks']['temporal_package_data_and_reference'] = True
+    summary['checks']['additive_entry_points'] = True
+    summary['temporal'] = temporal
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

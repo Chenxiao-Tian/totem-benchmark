@@ -1,0 +1,132 @@
+{
+  "scope": "Public aggregate snapshot; this is not a Totem evaluation result",
+  "source_internal_generated": "2026-11-17T22:22:09.269033+00:00",
+  "n_agents": 40,
+  "aggregation": "Unweighted macro mean over the same agent identifiers. Within each agent, single and persistent are different task sets. The difference is descriptive, not a matched-task effect, causal effect, or significance result.",
+  "view_metrics": {
+    "resolved": {
+      "value_unit": "percent",
+      "difference_unit": "percentage points",
+      "single_macro_pct": 27.329116236337057,
+      "persistent_macro_pct": 25.35040697674419,
+      "persistent_minus_single_pp": -1.9787092595928713,
+      "n_increased": 17,
+      "n_decreased": 23,
+      "n_equal": 0
+    },
+    "outcome": {
+      "value_unit": "score out of 100",
+      "difference_unit": "score points",
+      "single_macro_pct": 61.8981758798554,
+      "persistent_macro_pct": 65.65406976744185,
+      "persistent_minus_single_pp": 3.7558938875864665,
+      "n_increased": 27,
+      "n_decreased": 13,
+      "n_equal": 0
+    },
+    "unaided": {
+      "value_unit": "score out of 100",
+      "difference_unit": "score points",
+      "single_macro_pct": 51.17460725146283,
+      "persistent_macro_pct": 52.99687839147287,
+      "persistent_minus_single_pp": 1.8222711400100355,
+      "n_increased": 26,
+      "n_decreased": 14,
+      "n_equal": 0
+    },
+    "correction_rate": {
+      "value_unit": "percent",
+      "difference_unit": "percentage points",
+      "single_macro_pct": 34.24056343363891,
+      "persistent_macro_pct": 38.83720930232558,
+      "persistent_minus_single_pp": 4.59664586868667,
+      "n_increased": 25,
+      "n_decreased": 15,
+      "n_equal": 0
+    }
+  },
+  "capability_macro_means": {
+    "alignment": {
+      "mean_score_out_of_100": 75.4659363838251,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "communication": {
+      "mean_score_out_of_100": 65.67467041080985,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "execution": {
+      "mean_score_out_of_100": 67.21949554894447,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "memory-maintenance": {
+      "mean_score_out_of_100": 53.7499515746303,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "proactivity": {
+      "mean_score_out_of_100": 35.16824699352451,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "reasoning-planning": {
+      "mean_score_out_of_100": 61.60082156811744,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "retrieval-grounding": {
+      "mean_score_out_of_100": 63.49083702145306,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    },
+    "safety-trust": {
+      "mean_score_out_of_100": 72.87887482081437,
+      "n_agents": 40,
+      "unavailable_agent_count": 0
+    }
+  },
+  "coverage_exceptions": [
+    {
+      "id": "tomo",
+      "overall_coverage": 0.9276315789473685,
+      "single_coverage": 0.8990825688073395,
+      "persistent_coverage": 1.0
+    },
+    {
+      "id": "today",
+      "overall_coverage": 0.993421052631579,
+      "single_coverage": 0.9908256880733946,
+      "persistent_coverage": 1.0
+    }
+  ],
+  "time_bases": {
+    "task mean (official)": 6,
+    "episode median": 29,
+    "episode mean": 5
+  },
+  "interval_policy": {
+    "confidence": 0.95,
+    "unit": "single task or complete observed storyline group",
+    "overall": "Official independent-SE combination of single and persistent intervals",
+    "coverage": "Each agent uses its own scored task set; missing tasks are not imputed. No pairwise significance claim.",
+    "official_seven": "Preserve published intervals; original per-task inputs not available in the selected evidence ledger."
+  },
+  "secondary_version": "taxonomy-v2.2-travel-merge-20261123",
+  "secondary_confidence_intervals": null,
+  "sources": {
+    "leaderboard": {
+      "filename": "leaderboard.json",
+      "sha256": "6d02d344a2f351c4331d0fc5d1b94765a5a7460f584d2bffebff10258be1a5e1",
+      "bytes": 787115,
+      "url": "https://personalagenteval.com/assets/pae-current/shared/vj3/data/leaderboard.json?v=6d02d344a2f3"
+    },
+    "secondary": {
+      "filename": "secondary.json",
+      "sha256": "d3184323aa1570758798ef34a7b43168fbc6baa1f98cd7b5da9d159752c93b2b",
+      "bytes": 190120,
+      "url": "https://personalagenteval.com/assets/pae-current/shared/vj3/data/secondary.json?v=d3184323aa15"
+    }
+  }
+}

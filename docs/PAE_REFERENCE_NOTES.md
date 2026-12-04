@@ -1,5 +1,7 @@
 # PersonalAgentEval v2：本轮核对与Totem设计取舍
 
+后续增强已落实为独立时间协议与只读诊断，详见 [v0.4 任务书](PAE_UPGRADE_TASKBOOK.md) 和 [公开数据深入复算](PAE_V2_FINDINGS.md)。本页保留原四例 Simulation 的设计背景；新协议不会倒改原证据或使其自动具备多轮能力。
+
 核对日期：2026-12-04。本记录用于当前Simulation设计，不复现或背书对方产品成绩，不修改Totem的评分策略。
 
 ## 1. 可确认的方法与需要区分的口径
