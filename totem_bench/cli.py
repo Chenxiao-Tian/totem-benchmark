@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 
 from . import __version__
 from .core import canonical_json, digest, read_json, write_json
+from .process_io import run_bounded
 
 _MISSING = object()
 CONTROLLER_VERSION = "fixed-controller-v1"
@@ -45,7 +46,27 @@ def _strict_json(text):
             result[key] = value
         return result
 
-    return json.loads(text, parse_constant=invalid_constant, object_pairs_hook=unique_object)
+    def finite_float(value):
+        result = float(value)
+        if not math.isfinite(result):
+            raise ValueError("JSON floating-point value exceeds the finite range")
+        return result
+
+    try:
+        result = json.loads(text, parse_constant=invalid_constant, parse_float=finite_float,
+                            object_pairs_hook=unique_object)
+    except RecursionError:
+        raise ValueError("JSON nesting exceeds the supported depth") from None
+    pending = [(result, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > 128:
+            raise ValueError("JSON nesting exceeds the supported depth")
+        if isinstance(value, dict):
+            pending.extend((item, depth + 1) for item in value.values())
+        elif isinstance(value, list):
+            pending.extend((item, depth + 1) for item in value)
+    return result
 
 
 def _read_context(path):
@@ -93,24 +114,29 @@ def invoke_adapter(command, world, timeout=30):
         raise AdapterError(f"Invalid adapter command: {exc}") from exc
     if not argv:
         raise AdapterError("Empty adapter command")
-    if not math.isfinite(timeout) or timeout <= 0:
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Adapter timeout must be finite and positive")
     safe_env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "LANG", "LC_ALL") if k in os.environ}
     safe_env["PYTHONIOENCODING"] = "utf-8"
     try:
         with tempfile.TemporaryDirectory(prefix="totem-adapter-") as cwd:
-            proc = subprocess.run(argv, input=canonical_json(world), text=True, capture_output=True,
-                                  encoding="utf-8", timeout=timeout, cwd=cwd, env=safe_env, check=False)
-    except subprocess.TimeoutExpired as exc:
-        raise AdapterTimeout(f"Adapter timed out after {timeout} seconds") from exc
-    except (OSError, UnicodeError) as exc:
-        raise AdapterError(f"Adapter invocation failed: {exc}") from exc
-    if proc.returncode:
-        raise AdapterError(f"Adapter exited {proc.returncode}: {proc.stderr[:1200]}")
-    if len(proc.stdout.encode("utf-8")) > 2_000_000:
+            proc = run_bounded(argv, canonical_json(world).encode("utf-8"), timeout=timeout,
+                               cwd=cwd, env=safe_env)
+    except (OSError, UnicodeError):
+        raise AdapterError("Adapter invocation failed; verify command and POSIX execution host") from None
+    if proc.reason == "timeout":
+        raise AdapterTimeout(f"Adapter timed out after {timeout} seconds")
+    if proc.reason == "stdout_limit":
         raise InvalidContextError("Adapter output exceeds 2 MB")
+    if proc.reason == "stderr_limit":
+        raise AdapterError("Adapter stderr exceeds 2 MB")
+    if proc.returncode:
+        raise AdapterError(f"Adapter exited with status {proc.returncode}")
     try:
-        context = _strict_json(proc.stdout)
+        context = _strict_json(proc.stdout.decode("utf-8"))
+    except UnicodeError:
+        # Preserve the legacy CLI's transport/encoding failure classification.
+        raise AdapterError("Adapter stdout is not valid UTF-8") from None
     except ValueError as exc:
         raise InvalidContextError("Adapter stdout must be one JSON context object") from exc
     if not isinstance(context, dict):

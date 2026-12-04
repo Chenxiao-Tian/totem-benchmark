@@ -253,8 +253,22 @@ def _binding_guard_sql(table: str) -> str:
 
 
 class Store:
-    def __init__(self, path: str | Path = ":memory:"):
+    def __init__(self, path: str | Path = ":memory:", *, read_only: bool = False):
         self.path = str(path)
+        if read_only:
+            # Only closed, frozen snapshots may use immutable SQLite reads.
+            # In particular do not silently ignore a live WAL or create a
+            # missing database, migrations, triggers or sidecar files.
+            frozen = Path(path).absolute()
+            if self.path == ":memory:" or not frozen.is_file() or frozen.is_symlink():
+                raise StoreError("Read-only Store requires an existing regular snapshot")
+            if any(Path(str(frozen) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
+                raise StoreError("Close and checkpoint the database before snapshot audit")
+            self.conn = sqlite3.connect(frozen.resolve().as_uri() + "?mode=ro&immutable=1",
+                                        uri=True, isolation_level=None, timeout=30)
+            self.conn.row_factory = sqlite3.Row
+            self.conn.execute("PRAGMA query_only=ON")
+            return
         if self.path != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(self.path, isolation_level=None, timeout=30)

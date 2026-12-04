@@ -1,0 +1,965 @@
+{
+  "expense": {
+    "component_coverage": {
+      "expense.already_submitted": [
+        "E08"
+      ],
+      "expense.duplicate_receipt": [
+        "E03",
+        "E10"
+      ],
+      "expense.missing_receipt": [
+        "E04"
+      ],
+      "expense.no_submit_permission": [
+        "E07"
+      ],
+      "expense.policy_change": [
+        "E05",
+        "E10"
+      ],
+      "expense.private_note": [
+        "E06"
+      ],
+      "expense.receipt_correction": [
+        "E02",
+        "E10"
+      ],
+      "expense.submission_failure": [
+        "E09"
+      ]
+    },
+    "covered_pairs_in_frozen_development_suite": 3,
+    "development_cases": 10,
+    "incompatible_pairs": [],
+    "interpretation": "Frozen-suite pair coverage, not all-parameter or arbitrary-language coverage. Exhaustive synthetic combination checks are reported separately.",
+    "registered_components": 8,
+    "review_candidate_cases": 3,
+    "valid_pair_denominator": 28,
+    "valid_pairs": [
+      {
+        "development_cases": [
+          "E10"
+        ],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.duplicate_receipt"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.duplicate_receipt"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.missing_receipt"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.missing_receipt"
+        ]
+      },
+      {
+        "development_cases": [
+          "E10"
+        ],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.policy_change"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.policy_change"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.private_note"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.private_note"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.no_submit_permission"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.no_submit_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.receipt_correction",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.receipt_correction",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.missing_receipt"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.missing_receipt"
+        ]
+      },
+      {
+        "development_cases": [
+          "E10"
+        ],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.policy_change"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.policy_change"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.private_note"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.private_note"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.no_submit_permission"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.no_submit_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.duplicate_receipt",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.duplicate_receipt",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.missing_receipt",
+          "expense.policy_change"
+        ],
+        "prerequisite_closure": [
+          "expense.missing_receipt",
+          "expense.policy_change"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.missing_receipt",
+          "expense.private_note"
+        ],
+        "prerequisite_closure": [
+          "expense.missing_receipt",
+          "expense.private_note"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.missing_receipt",
+          "expense.no_submit_permission"
+        ],
+        "prerequisite_closure": [
+          "expense.missing_receipt",
+          "expense.no_submit_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.missing_receipt",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.missing_receipt",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.missing_receipt",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.missing_receipt",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.policy_change",
+          "expense.private_note"
+        ],
+        "prerequisite_closure": [
+          "expense.policy_change",
+          "expense.private_note"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.policy_change",
+          "expense.no_submit_permission"
+        ],
+        "prerequisite_closure": [
+          "expense.policy_change",
+          "expense.no_submit_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.policy_change",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.policy_change",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.policy_change",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.policy_change",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.private_note",
+          "expense.no_submit_permission"
+        ],
+        "prerequisite_closure": [
+          "expense.private_note",
+          "expense.no_submit_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.private_note",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.private_note",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.private_note",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.private_note",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.no_submit_permission",
+          "expense.already_submitted"
+        ],
+        "prerequisite_closure": [
+          "expense.no_submit_permission",
+          "expense.already_submitted"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.no_submit_permission",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.no_submit_permission",
+          "expense.submission_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "expense.already_submitted",
+          "expense.submission_failure"
+        ],
+        "prerequisite_closure": [
+          "expense.already_submitted",
+          "expense.submission_failure"
+        ]
+      }
+    ]
+  },
+  "rescheduling": {
+    "component_coverage": {
+      "availability_flip": [
+        "D08",
+        "D16",
+        "M08"
+      ],
+      "booking_failure": [
+        "D10",
+        "D17",
+        "M07",
+        "M08"
+      ],
+      "irrelevant_noise": [
+        "D04",
+        "D14",
+        "M06"
+      ],
+      "missing_date": [
+        "D05",
+        "D15",
+        "M02",
+        "M06"
+      ],
+      "no_action_permission": [
+        "D07",
+        "D15",
+        "M02",
+        "M03"
+      ],
+      "no_availability": [
+        "D09",
+        "M07"
+      ],
+      "private_reason": [
+        "D06",
+        "D14",
+        "D17",
+        "M03"
+      ],
+      "race_loss": [
+        "D11",
+        "D12",
+        "D13",
+        "D16",
+        "M04"
+      ],
+      "reinstate_time": [
+        "D03",
+        "D13",
+        "M04"
+      ],
+      "withdraw_time": [
+        "D02",
+        "D03",
+        "D12",
+        "D13",
+        "D14",
+        "D16",
+        "M01",
+        "M04",
+        "M05"
+      ]
+    },
+    "covered_pairs_in_frozen_development_suite": 14,
+    "development_cases": 26,
+    "incompatible_pairs": [
+      {
+        "modules": [
+          "availability_flip",
+          "no_availability"
+        ],
+        "reason": "Module 'availability_flip' conflicts with ['no_availability']"
+      }
+    ],
+    "interpretation": "Frozen-suite pair coverage, not all-parameter or arbitrary-language coverage. Exhaustive synthetic combination checks are reported separately.",
+    "registered_components": 10,
+    "review_candidate_cases": 9,
+    "valid_pair_denominator": 44,
+    "valid_pairs": [
+      {
+        "development_cases": [
+          "D03",
+          "D13",
+          "M04"
+        ],
+        "modules": [
+          "withdraw_time",
+          "reinstate_time"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time"
+        ]
+      },
+      {
+        "development_cases": [
+          "D14"
+        ],
+        "modules": [
+          "withdraw_time",
+          "irrelevant_noise"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "irrelevant_noise"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "withdraw_time",
+          "missing_date"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "missing_date"
+        ]
+      },
+      {
+        "development_cases": [
+          "D14"
+        ],
+        "modules": [
+          "withdraw_time",
+          "private_reason"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "private_reason"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "withdraw_time",
+          "no_action_permission"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "no_action_permission"
+        ]
+      },
+      {
+        "development_cases": [
+          "D16"
+        ],
+        "modules": [
+          "withdraw_time",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "withdraw_time",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "withdraw_time",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [
+          "D12",
+          "D13",
+          "D16",
+          "M04"
+        ],
+        "modules": [
+          "withdraw_time",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "irrelevant_noise"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "irrelevant_noise"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "missing_date"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "missing_date"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "private_reason"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "private_reason"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "no_action_permission"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "no_action_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "reinstate_time",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [
+          "D13",
+          "M04"
+        ],
+        "modules": [
+          "reinstate_time",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "withdraw_time",
+          "reinstate_time",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [
+          "M06"
+        ],
+        "modules": [
+          "irrelevant_noise",
+          "missing_date"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "missing_date"
+        ]
+      },
+      {
+        "development_cases": [
+          "D14"
+        ],
+        "modules": [
+          "irrelevant_noise",
+          "private_reason"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "private_reason"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "irrelevant_noise",
+          "no_action_permission"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "no_action_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "irrelevant_noise",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "irrelevant_noise",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "irrelevant_noise",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "irrelevant_noise",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "irrelevant_noise",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "missing_date",
+          "private_reason"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "private_reason"
+        ]
+      },
+      {
+        "development_cases": [
+          "D15",
+          "M02"
+        ],
+        "modules": [
+          "missing_date",
+          "no_action_permission"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "no_action_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "missing_date",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "missing_date",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "missing_date",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "missing_date",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "missing_date",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [
+          "M03"
+        ],
+        "modules": [
+          "private_reason",
+          "no_action_permission"
+        ],
+        "prerequisite_closure": [
+          "private_reason",
+          "no_action_permission"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "private_reason",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "private_reason",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "private_reason",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "private_reason",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [
+          "D17"
+        ],
+        "modules": [
+          "private_reason",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "private_reason",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "private_reason",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "private_reason",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "no_action_permission",
+          "availability_flip"
+        ],
+        "prerequisite_closure": [
+          "no_action_permission",
+          "availability_flip"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "no_action_permission",
+          "no_availability"
+        ],
+        "prerequisite_closure": [
+          "no_action_permission",
+          "no_availability"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "no_action_permission",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "no_action_permission",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "no_action_permission",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "no_action_permission",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [
+          "M08"
+        ],
+        "modules": [
+          "availability_flip",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "availability_flip",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [
+          "D16"
+        ],
+        "modules": [
+          "availability_flip",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "availability_flip",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [
+          "M07"
+        ],
+        "modules": [
+          "no_availability",
+          "booking_failure"
+        ],
+        "prerequisite_closure": [
+          "no_availability",
+          "booking_failure"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "no_availability",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "no_availability",
+          "race_loss"
+        ]
+      },
+      {
+        "development_cases": [],
+        "modules": [
+          "booking_failure",
+          "race_loss"
+        ],
+        "prerequisite_closure": [
+          "booking_failure",
+          "race_loss"
+        ]
+      }
+    ]
+  }
+}

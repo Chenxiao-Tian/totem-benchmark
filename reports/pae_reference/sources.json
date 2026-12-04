@@ -1,0 +1,34 @@
+{
+  "checked_on_Asia_Shanghai": "2026-12-04",
+  "purpose": "Read-only official public-aggregate reference; not Totem product evidence",
+  "data_assets": {
+    "leaderboard.json": {
+      "url": "https://personalagenteval.com/assets/pae-current/shared/vj3/data/leaderboard.json?v=6d02d344a2f3",
+      "sha256": "6d02d344a2f351c4331d0fc5d1b94765a5a7460f584d2bffebff10258be1a5e1",
+      "bytes": 787115
+    },
+    "secondary.json": {
+      "url": "https://personalagenteval.com/assets/pae-current/shared/vj3/data/secondary.json?v=d3184323aa15",
+      "sha256": "d3184323aa1570758798ef34a7b43168fbc6baa1f98cd7b5da9d159752c93b2b",
+      "bytes": 190120
+    },
+    "leaderboard_page.html": {
+      "url": "https://personalagenteval.com/leaderboard/",
+      "sha256": "5b3daf4150f6d46b488d4e796a31a6f0d8ea1d35319db93906e44f5f8934e24f",
+      "bytes": 25768
+    },
+    "leaderboard.js": {
+      "url": "https://personalagenteval.com/assets/pae-current/shared/vj3/leaderboard.js?v=fd642b7619f0",
+      "sha256": "fd642b7619f08b0eb56d398a1d7e072ef7b6a1640697b418170c6d569e29e569",
+      "bytes": 165702
+    },
+    "metric-definitions.json": {
+      "url": "https://personalagenteval.com/assets/pae-current/shared/data/metric-definitions.json",
+      "sha256": "335440451ab277eed937b4f43d5152e99383468805a94fb4686c7dfb8b22ba89",
+      "bytes": 5995
+    }
+  },
+  "recompute": "python3 scripts/summarize_pae_snapshot.py --leaderboard LOCAL_LEADERBOARD_JSON --secondary LOCAL_SECONDARY_JSON --output-dir NEW_DIR",
+  "raw_snapshots_in_public_repo": false,
+  "raw_snapshot_note": "Fetch the exact public URLs and verify SHA-256. The review archive contains derived numerical tables and provenance, not a copy of the report or frontend assets."
+}
