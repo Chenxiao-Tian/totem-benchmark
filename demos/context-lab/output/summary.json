@@ -1,0 +1,17 @@
+{
+  "scenario_count": 4,
+  "observation_count": 24,
+  "checkpoint_count": 25,
+  "strict_pass": {
+    "baseline": "12/25",
+    "verified": "25/25"
+  },
+  "quality_checks": {
+    "passed": 43,
+    "total": 43
+  },
+  "review_candidates": 1,
+  "source_calls_unit": "local_observation_reads",
+  "external_calls": 0,
+  "scope": "受控结构化合成场景与本地代码基线；不是实际产品性能。"
+}

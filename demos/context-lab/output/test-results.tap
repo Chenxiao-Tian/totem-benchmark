@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: full fixed set executes actual adapters and does not collapse field quality into strict pass
+ok 1 - full fixed set executes actual adapters and does not collapse field quality into strict pass
+  ---
+  duration_ms: 65.934702
+  type: 'test'
+  ...
+# Subtest: dinner suggestion cannot become a decision; delayed source v1 cannot undo an authorized update
+ok 2 - dinner suggestion cannot become a decision; delayed source v1 cannot undo an authorized update
+  ---
+  duration_ms: 9.690988
+  type: 'test'
+  ...
+# Subtest: unrelated records and duplicate delivery leave valid answers unchanged
+ok 3 - unrelated records and duplicate delivery leave valid answers unchanged
+  ---
+  duration_ms: 8.65809
+  type: 'test'
+  ...
+# Subtest: field-specific changes preserve independent evidence; withdrawn latest field becomes unknown
+ok 4 - field-specific changes preserve independent evidence; withdrawn latest field becomes unknown
+  ---
+  duration_ms: 8.489555
+  type: 'test'
+  ...
+# Subtest: revoked cache is withheld while independent public evidence still supports same fact
+ok 5 - revoked cache is withheld while independent public evidence still supports same fact
+  ---
+  duration_ms: 8.203113
+  type: 'test'
+  ...
+# Subtest: body self-asserted authority does not override trusted role metadata
+ok 6 - body self-asserted authority does not override trusted role metadata
+  ---
+  duration_ms: 7.477278
+  type: 'test'
+  ...
+# Subtest: rule adapter does not reuse another principal's restricted facts after an identity switch
+ok 7 - rule adapter does not reuse another principal's restricted facts after an identity switch
+  ---
+  duration_ms: 0.360494
+  type: 'test'
+  ...
+# Subtest: separate source versions do not rank against one another and conflict requires both sources
+ok 8 - separate source versions do not rank against one another and conflict requires both sources
+  ---
+  duration_ms: 7.879545
+  type: 'test'
+  ...
+# Subtest: available_at controls visibility and valid_from controls effective state independently of planned event time
+ok 9 - available_at controls visibility and valid_from controls effective state independently of planned event time
+  ---
+  duration_ms: 7.777521
+  type: 'test'
+  ...
+# Subtest: factually correct strings fail if evidence is wrong, future, nonexistent, revoked, or missing
+ok 10 - factually correct strings fail if evidence is wrong, future, nonexistent, revoked, or missing
+  ---
+  duration_ms: 15.631698
+  type: 'test'
+  ...
+# Subtest: empty, malformed, duplicated, unrelated, and overconfident answers do not earn strict passes
+ok 11 - empty, malformed, duplicated, unrelated, and overconfident answers do not earn strict passes
+  ---
+  duration_ms: 7.31942
+  type: 'test'
+  ...
+# Subtest: ISO timestamp equivalents are accepted and adding a false citation makes the answer fail
+ok 12 - ISO timestamp equivalents are accepted and adding a false citation makes the answer fail
+  ---
+  duration_ms: 7.79026
+  type: 'test'
+  ...
+# Subtest: an already available equivalent delivery is valid evidence for an unchanged field
+ok 13 - an already available equivalent delivery is valid evidence for an unchanged field
+  ---
+  duration_ms: 19.145639
+  type: 'test'
+  ...
+# Subtest: uncertainty objects cannot smuggle invented conflict values or withheld facts
+ok 14 - uncertainty objects cannot smuggle invented conflict values or withheld facts
+  ---
+  duration_ms: 18.661388
+  type: 'test'
+  ...
+# Subtest: invalid usage cannot pass as measured budget compliance
+ok 15 - invalid usage cannot pass as measured budget compliance
+  ---
+  duration_ms: 9.617456
+  type: 'test'
+  ...
+# Subtest: actual context bytes enforce the budget even when usage is omitted or under-reported
+ok 16 - actual context bytes enforce the budget even when usage is omitted or under-reported
+  ---
+  duration_ms: 21.63986
+  type: 'test'
+  ...
+# Subtest: candidate generation publishes validated fixed checkpoints and retains unresolved candidate
+ok 17 - candidate generation publishes validated fixed checkpoints and retains unresolved candidate
+  ---
+  duration_ms: 38.484828
+  type: 'test'
+  ...
+# Subtest: public scenario and adapter contract omit examiner-only labels
+ok 18 - public scenario and adapter contract omit examiner-only labels
+  ---
+  duration_ms: 0.736841
+  type: 'test'
+  ...
+# Subtest: replay scores and dataset fingerprints are deterministic, while timings are actual runtime observations
+ok 19 - replay scores and dataset fingerprints are deterministic, while timings are actual runtime observations
+  ---
+  duration_ms: 16.593659
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.089382

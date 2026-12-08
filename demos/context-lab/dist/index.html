@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121c30">
+  <meta name="description" content="动态上下文评测的交互演示：回放变化、生成试题、比较代码基线，并检查每一条判分依据。">
+  <title>Context Lab · 动态评测台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%236152df'/%3E%3Cpath d='M13 15h14v8H13zM21 25h14v8H21z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="app"><div class="boot"><span class="boot-mark">C</span><h1>Context Lab</h1><p>正在准备可回放的评测环境…</p></div></div>
+  <div id="overlay"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>此演示需要启用 JavaScript。所有评测在浏览器内执行。</noscript>
+</body>
+</html>

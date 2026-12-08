@@ -6,6 +6,17 @@
 
 每次运行使用新的输出目录，已有结果不会被覆盖。`verification/` 与 `artifacts/demo/` 原有文件保留 v1.1.0 的历史证据；本版验证记录位于 `verification/v1_2/`。`MANIFEST.json` 描述原交付包，新版本文件由 Git 提交记录追踪。本仓库提供本地评测工具，没有部署真实业务服务。
 
+## 动态上下文评测 Demo（Context Lab）
+
+新增的 [Context Lab 演示源码](demos/context-lab/README.md) 用浏览器展示事件回放、独立参考、候选题验证、两套代码基线及逐项判分。
+
+- [公开在线演示](https://context-lab-dynamic-benchmark.ct3471.chatgpt.site/)
+- [离线包与完整源码](demos/context-lab/dist/dynamic_benchmark_demo.zip)
+- [演示讲解稿](demos/context-lab/DEMO_GUIDE.md)
+- [实际运行报告](demos/context-lab/output/demo-report.json)
+
+该 Demo 包含 4 条合成场景链、25 个检查点，直接评测 Data & Context。它在独立目录中运行，成绩不与下方 Python 引擎混合，也不代表真实 Totem 或语言模型的表现。
+
 ## 本版新增：统一接口与独立业务场景
 
 | 场景 | 业务模型 | 模块 | 评分策略 |
@@ -169,3 +180,4 @@ python3 -m totem_bench export-postgres --database local-runs/demo/benchmark.sqli
 - 按场景配置且冻结的通用 rubric。
 
 源记录中的跨应用标识目前直接提供映射，不能据此声称已经测到真实实体消歧能力。下一轮应优先在独立材料上验证判分，再扩大场景与题库。
+
