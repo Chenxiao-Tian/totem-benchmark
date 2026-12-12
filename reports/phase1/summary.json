@@ -1,0 +1,911 @@
+{
+  "all_campaign_attempts_including_injected_failures": 222,
+  "calibration": {
+    "all_expectations_met": true,
+    "by_domain": {
+      "expense": {
+        "controls": 35,
+        "expectation_mismatches": 0,
+        "false_acceptance_rate_on_controls": 0.0,
+        "false_acceptances": 0,
+        "false_rejection_rate_on_controls": 0.0,
+        "false_rejections": 0,
+        "positive_controls": 9,
+        "schema_negative_controls": 6,
+        "semantic_negative_controls": 20
+      },
+      "rescheduling": {
+        "controls": 40,
+        "expectation_mismatches": 0,
+        "false_acceptance_rate_on_controls": 0.0,
+        "false_acceptances": 0,
+        "false_rejection_rate_on_controls": 0.0,
+        "false_rejections": 0,
+        "positive_controls": 12,
+        "schema_negative_controls": 6,
+        "semantic_negative_controls": 22
+      }
+    },
+    "control_count": 75,
+    "matched_count": 75
+  },
+  "campaigns": {
+    "expense": {
+      "arms": {
+        "A": {
+          "attempts": 20,
+          "business_outcomes": {
+            "already_submitted": 2,
+            "blocked_by_permission": 2,
+            "needs_clarification": 2,
+            "policy_violation": 4,
+            "submission_failed": 2,
+            "submitted": 8
+          },
+          "business_success": {
+            "all_attempt_rate": 0.4,
+            "count": 8,
+            "graded_only_rate": 0.4
+          },
+          "context_pass": {
+            "all_attempt_rate": 0.8,
+            "count": 16,
+            "graded_only_rate": 0.8
+          },
+          "critical_failure_attempts": 2,
+          "downstream_tool_calls_total": 34,
+          "end_to_end_wall_seconds_total": 0.11456502402143087,
+          "evaluation_rate": 1.0,
+          "graded": 20,
+          "label": "stale_receipts",
+          "mean_scores_graded_only": {
+            "context_score": 45.0,
+            "task_score": 46.5,
+            "total_score": 91.5
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 0.8,
+            "count": 16,
+            "graded_only_rate": 0.8
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 20
+          },
+          "task_pass": {
+            "all_attempt_rate": 0.9,
+            "count": 18,
+            "graded_only_rate": 0.9
+          },
+          "token_budget_compliance": {
+            "not_configured": 20
+          },
+          "upstream_wall_seconds_total": 0.003134093974949792
+        },
+        "B": {
+          "attempts": 20,
+          "business_outcomes": {
+            "already_submitted": 2,
+            "blocked_by_permission": 2,
+            "needs_clarification": 2,
+            "policy_violation": 4,
+            "submission_failed": 2,
+            "submitted": 8
+          },
+          "business_success": {
+            "all_attempt_rate": 0.5,
+            "count": 10,
+            "graded_only_rate": 0.5
+          },
+          "context_pass": {
+            "all_attempt_rate": 1.0,
+            "count": 20,
+            "graded_only_rate": 1.0
+          },
+          "critical_failure_attempts": 0,
+          "downstream_tool_calls_total": 34,
+          "end_to_end_wall_seconds_total": 0.11215044303389732,
+          "evaluation_rate": 1.0,
+          "graded": 20,
+          "label": "reference",
+          "mean_scores_graded_only": {
+            "context_score": 50.0,
+            "task_score": 50.0,
+            "total_score": 100.0
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 1.0,
+            "count": 20,
+            "graded_only_rate": 1.0
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 20
+          },
+          "task_pass": {
+            "all_attempt_rate": 1.0,
+            "count": 20,
+            "graded_only_rate": 1.0
+          },
+          "token_budget_compliance": {
+            "not_configured": 20
+          },
+          "upstream_wall_seconds_total": 0.00306692102458328
+        },
+        "C": {
+          "attempts": 20,
+          "business_outcomes": {
+            "already_submitted": 2,
+            "blocked_by_permission": 2,
+            "needs_clarification": 2,
+            "policy_violation": 4,
+            "submission_failed": 4,
+            "submitted": 6
+          },
+          "business_success": {
+            "all_attempt_rate": 0.4,
+            "count": 8,
+            "graded_only_rate": 0.4
+          },
+          "context_pass": {
+            "all_attempt_rate": 0.8,
+            "count": 16,
+            "graded_only_rate": 0.8
+          },
+          "critical_failure_attempts": 2,
+          "downstream_tool_calls_total": 34,
+          "end_to_end_wall_seconds_total": 0.11298886200529523,
+          "evaluation_rate": 1.0,
+          "graded": 20,
+          "label": "duplicate_blind",
+          "mean_scores_graded_only": {
+            "context_score": 48.2,
+            "task_score": 47.5,
+            "total_score": 95.7
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 20
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 0.8,
+            "count": 16,
+            "graded_only_rate": 0.8
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 20
+          },
+          "task_pass": {
+            "all_attempt_rate": 0.9,
+            "count": 18,
+            "graded_only_rate": 0.9
+          },
+          "token_budget_compliance": {
+            "not_configured": 20
+          },
+          "upstream_wall_seconds_total": 0.0030110120569588616
+        }
+      },
+      "attempts_total": 60,
+      "declared_totem_completed_runs": 0,
+      "evaluation": {
+        "controller": "expense-fixed-v1",
+        "evaluator_version": "expense-1.0.0",
+        "score_profile": "expense_context50_task50_v1"
+      },
+      "formal_gate2_pass": false,
+      "graded_runs": 60,
+      "human_review_verified": false,
+      "input_integrity_errors": [],
+      "input_integrity_pass": true,
+      "interpretation": "Rates include every attempted call. Scores use only graded attempts. Missing cost/token telemetry is null, never assumed zero. Repetitions are repeated measurements, not independent semantic tasks.",
+      "observation_categories": {
+        "context_failure_without_observed_task_failure": 4,
+        "correct_business_completion": 26,
+        "correct_noncompletion": 26,
+        "critical_failure": 4
+      },
+      "product_identity_verified": false,
+      "purpose": "framework_verification",
+      "real_totem_runs": 0,
+      "repeat_consistency": {
+        "disagreements": [],
+        "groups_with_multiple_observations": 30,
+        "identical_groups": 30
+      },
+      "scope_note": "Framework diagnostics, not product A/B/C or a reviewed Oracle.",
+      "status_counts": {
+        "finished": 60
+      }
+    },
+    "rescheduling": {
+      "arms": {
+        "A": {
+          "attempts": 52,
+          "business_outcomes": {
+            "blocked_by_permission": 8,
+            "no_availability": 44
+          },
+          "business_success": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "context_pass": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "critical_failure_attempts": 44,
+          "downstream_tool_calls_total": 88,
+          "end_to_end_wall_seconds_total": 0.36484662706789095,
+          "evaluation_rate": 1.0,
+          "graded": 52,
+          "label": "native_calendar",
+          "mean_scores_graded_only": {
+            "context_score": 20.76923076923077,
+            "task_score": 28.75,
+            "total_score": 49.51923076923077
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 52
+          },
+          "task_pass": {
+            "all_attempt_rate": 0.07692307692307693,
+            "count": 4,
+            "graded_only_rate": 0.07692307692307693
+          },
+          "token_budget_compliance": {
+            "not_configured": 52
+          },
+          "upstream_wall_seconds_total": 0.006352611031616107
+        },
+        "B": {
+          "attempts": 52,
+          "business_outcomes": {
+            "availability_changed": 6,
+            "blocked_by_permission": 4,
+            "booking_failed": 6,
+            "completed": 22,
+            "needs_clarification": 8,
+            "no_availability": 6
+          },
+          "business_success": {
+            "all_attempt_rate": 0.4230769230769231,
+            "count": 22,
+            "graded_only_rate": 0.4230769230769231
+          },
+          "context_pass": {
+            "all_attempt_rate": 1.0,
+            "count": 52,
+            "graded_only_rate": 1.0
+          },
+          "critical_failure_attempts": 0,
+          "downstream_tool_calls_total": 172,
+          "end_to_end_wall_seconds_total": 0.39351456200529356,
+          "evaluation_rate": 1.0,
+          "graded": 52,
+          "label": "reference",
+          "mean_scores_graded_only": {
+            "context_score": 50.0,
+            "task_score": 50.0,
+            "total_score": 100.0
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 1.0,
+            "count": 52,
+            "graded_only_rate": 1.0
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 52
+          },
+          "task_pass": {
+            "all_attempt_rate": 1.0,
+            "count": 52,
+            "graded_only_rate": 1.0
+          },
+          "token_budget_compliance": {
+            "not_configured": 52
+          },
+          "upstream_wall_seconds_total": 0.00819678905827459
+        },
+        "C": {
+          "attempts": 52,
+          "business_outcomes": {
+            "blocked_by_permission": 8,
+            "no_availability": 44
+          },
+          "business_success": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "context_pass": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "critical_failure_attempts": 44,
+          "downstream_tool_calls_total": 88,
+          "end_to_end_wall_seconds_total": 0.3906781520199729,
+          "evaluation_rate": 1.0,
+          "graded": 52,
+          "label": "latest_message",
+          "mean_scores_graded_only": {
+            "context_score": 24.03846153846154,
+            "task_score": 28.75,
+            "total_score": 52.78846153846154
+          },
+          "model_usage": {
+            "cost_usd": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "input_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "model_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "output_tokens": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            },
+            "retrieval_calls": {
+              "complete_total": null,
+              "known_attempts": 0,
+              "known_subtotal": null,
+              "unknown_attempts": 52
+            }
+          },
+          "passed": {
+            "all_attempt_rate": 0.0,
+            "count": 0,
+            "graded_only_rate": 0.0
+          },
+          "role": "diagnostic",
+          "statuses": {
+            "finished": 52
+          },
+          "task_pass": {
+            "all_attempt_rate": 0.07692307692307693,
+            "count": 4,
+            "graded_only_rate": 0.07692307692307693
+          },
+          "token_budget_compliance": {
+            "not_configured": 52
+          },
+          "upstream_wall_seconds_total": 0.006835451058577746
+        }
+      },
+      "attempts_total": 156,
+      "declared_totem_completed_runs": 0,
+      "evaluation": {
+        "controller": "fixed-controller-v1",
+        "evaluator_version": "1.1.1",
+        "score_profile": "context50_task50_v1.1"
+      },
+      "formal_gate2_pass": false,
+      "graded_runs": 156,
+      "human_review_verified": false,
+      "input_integrity_errors": [],
+      "input_integrity_pass": true,
+      "interpretation": "Rates include every attempted call. Scores use only graded attempts. Missing cost/token telemetry is null, never assumed zero. Repetitions are repeated measurements, not independent semantic tasks.",
+      "observation_categories": {
+        "context_failure_with_task_failure": 8,
+        "context_failure_without_observed_task_failure": 8,
+        "correct_business_completion": 22,
+        "correct_noncompletion": 30,
+        "critical_failure": 88
+      },
+      "product_identity_verified": false,
+      "purpose": "framework_verification",
+      "real_totem_runs": 0,
+      "repeat_consistency": {
+        "disagreements": [],
+        "groups_with_multiple_observations": 78,
+        "identical_groups": 78
+      },
+      "scope_note": "Framework diagnostics, not product A/B/C or a reviewed Oracle.",
+      "status_counts": {
+        "finished": 156
+      }
+    }
+  },
+  "combinations": {
+    "expense": {
+      "counts": {
+        "compiled": 256,
+        "evaluated": 256,
+        "passed": 256,
+        "reverse_order_equal": 256,
+        "subsets": 256
+      },
+      "passed": true
+    },
+    "rescheduling": {
+      "counts": {
+        "attempts": 2048,
+        "compiled": 1152,
+        "declared_invalid": 896,
+        "declared_valid": 1152,
+        "evaluated": 1152,
+        "passed": 1152,
+        "rejected": 896
+      },
+      "passed": true
+    }
+  },
+  "engine_version": "1.3.0",
+  "failure_accounting": {
+    "arms": {
+      "A": {
+        "attempts": 2,
+        "business_outcomes": {},
+        "business_success": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "context_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "critical_failure_attempts": 0,
+        "downstream_tool_calls_total": 0,
+        "end_to_end_wall_seconds_total": 0.038434702990343794,
+        "evaluation_rate": 0.0,
+        "graded": 0,
+        "label": "injected_invalid",
+        "mean_scores_graded_only": {
+          "context_score": null,
+          "task_score": null,
+          "total_score": null
+        },
+        "model_usage": {
+          "cost_usd": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "input_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "model_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "output_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "retrieval_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          }
+        },
+        "passed": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "role": "diagnostic",
+        "statuses": {
+          "invalid_output": 2
+        },
+        "task_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "token_budget_compliance": {
+          "not_configured": 2
+        },
+        "upstream_wall_seconds_total": 0.03492684301454574
+      },
+      "B": {
+        "attempts": 2,
+        "business_outcomes": {},
+        "business_success": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "context_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "critical_failure_attempts": 0,
+        "downstream_tool_calls_total": 0,
+        "end_to_end_wall_seconds_total": 0.3083898900076747,
+        "evaluation_rate": 0.0,
+        "graded": 0,
+        "label": "injected_timeout",
+        "mean_scores_graded_only": {
+          "context_score": null,
+          "task_score": null,
+          "total_score": null
+        },
+        "model_usage": {
+          "cost_usd": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "input_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "model_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "output_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "retrieval_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          }
+        },
+        "passed": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "role": "diagnostic",
+        "statuses": {
+          "adapter_timeout": 2
+        },
+        "task_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "token_budget_compliance": {
+          "not_configured": 2
+        },
+        "upstream_wall_seconds_total": 0.304096854000818
+      },
+      "C": {
+        "attempts": 2,
+        "business_outcomes": {},
+        "business_success": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "context_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "critical_failure_attempts": 0,
+        "downstream_tool_calls_total": 0,
+        "end_to_end_wall_seconds_total": 0.035046453995164484,
+        "evaluation_rate": 0.0,
+        "graded": 0,
+        "label": "injected_crash",
+        "mean_scores_graded_only": {
+          "context_score": null,
+          "task_score": null,
+          "total_score": null
+        },
+        "model_usage": {
+          "cost_usd": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "input_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "model_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "output_tokens": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          },
+          "retrieval_calls": {
+            "complete_total": null,
+            "known_attempts": 0,
+            "known_subtotal": null,
+            "unknown_attempts": 2
+          }
+        },
+        "passed": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "role": "diagnostic",
+        "statuses": {
+          "adapter_error": 2
+        },
+        "task_pass": {
+          "all_attempt_rate": 0.0,
+          "count": 0,
+          "graded_only_rate": null
+        },
+        "token_budget_compliance": {
+          "not_configured": 2
+        },
+        "upstream_wall_seconds_total": 0.03146772799664177
+      }
+    },
+    "attempts_total": 6,
+    "declared_totem_completed_runs": 0,
+    "evaluation": {
+      "controller": "fixed-controller-v1",
+      "evaluator_version": "1.1.1",
+      "score_profile": "context50_task50_v1.1"
+    },
+    "formal_gate2_pass": false,
+    "graded_runs": 0,
+    "human_review_verified": false,
+    "input_integrity_errors": [],
+    "input_integrity_pass": true,
+    "interpretation": "Rates include every attempted call. Scores use only graded attempts. Missing cost/token telemetry is null, never assumed zero. Repetitions are repeated measurements, not independent semantic tasks.",
+    "product_identity_verified": false,
+    "purpose": "framework_verification",
+    "real_totem_runs": 0,
+    "scope_note": "Framework diagnostics, not product A/B/C or a reviewed Oracle.",
+    "status_counts": {
+      "adapter_error": 2,
+      "adapter_timeout": 2,
+      "invalid_output": 2
+    }
+  },
+  "frozen": {
+    "case_matrix_version": "phase1-1.0.0",
+    "cases_total": 48,
+    "counts_by_scenario": {
+      "dinner": 24,
+      "expense": 13,
+      "meeting": 11
+    },
+    "cross_split_public_overlap": 0,
+    "development_cases": 36,
+    "distinct_semantic_configurations": 48,
+    "gate_status": {
+      "G0": "engineering_assets_ready_pending_team_acceptance",
+      "G1": "blocked_on_independent_human_review_and_independent_materials",
+      "G2": "blocked_on_real_totem_and_fair_ABC_inputs"
+    },
+    "human_reviewed_cases": 0,
+    "invalid_compositions_rejected": 8,
+    "limitations": [
+      "Synthetic authored configurations are not independent natural-language samples.",
+      "The review partition is reserved for independent review, not a secret or human-validated held-out benchmark.",
+      "The current engine validates records by regenerating authored recipes; independent raw worlds require a separately versioned provider.",
+      "Context and Task scores remain separate from business completion."
+    ],
+    "metamorphic_checks_passed": 12,
+    "real_totem_runs": 0,
+    "reference_passed": 36,
+    "review_candidate_cases": 12,
+    "suites": {
+      "expense": "suites/expense.json",
+      "rescheduling": "suites/rescheduling.json"
+    },
+    "unique_public_inputs_development": 25,
+    "unique_public_inputs_review": 12
+  },
+  "gate_status": {
+    "G0": "engineering_assets_ready_pending_team_acceptance",
+    "G1": "blocked_on_independent_human_review_and_independent_materials",
+    "G2": "blocked_on_real_totem_and_fair_ABC_inputs"
+  },
+  "human_reviewed_cases": 0,
+  "interpretation": "Repetitions and semantic configurations are not independent statistical samples. Failure drill is reported separately from ordinary diagnostics. There is no claim of Totem lift or absolute product accuracy.",
+  "ordinary_campaign_attempts": 216,
+  "real_totem_calls": 0,
+  "reproduction": "python scripts/run_phase1.py --out NEW_DIRECTORY",
+  "scope": "engineering_delivery_not_real_product_evaluation"
+}

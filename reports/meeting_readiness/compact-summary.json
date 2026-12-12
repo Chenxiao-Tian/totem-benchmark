@@ -1,0 +1,94 @@
+{
+  "kind": "meeting_readiness_engineering_report",
+  "date": "2026-12-04",
+  "engine_version": "1.3.0",
+  "status": "evidence_ready_team_acceptance_pending",
+  "human_reviewed_cases": 0,
+  "real_totem_calls": 0,
+  "frozen_demo": {
+    "configurations": 4,
+    "unique_public_worlds": 3,
+    "campaign_attempts": 12,
+    "graded": 12,
+    "overall_passed": 4,
+    "overall_failed": 8,
+    "business_completed": 3,
+    "correct_permission_stops": 1,
+    "invariants_passed": 14,
+    "critical_attempts": 5,
+    "critical_code_occurrences": 6
+  },
+  "composition": {
+    "configuration_count": 15,
+    "single_module_configurations": 3,
+    "multi_module_configurations": 12,
+    "unique_public_worlds": 12,
+    "reference_checks_planned": 15,
+    "graded_reference_checks": 15,
+    "passed_reference_checks": 15,
+    "invalid_rejection_checks": 4,
+    "expected_rejections_passed": 4,
+    "authored_literal_cases": 14,
+    "authored_literal_checks": 162,
+    "cases_without_separate_authored_literals": [
+      "X01"
+    ],
+    "review_candidate_cases_executed": 0,
+    "campaign_attempts_created": 0
+  },
+  "authored_expectation_interpretation": {
+    "unique_declared_fields": 81,
+    "comparison_stages": 2,
+    "field_comparisons": 162,
+    "independent_human_judgments": 0
+  },
+  "shared": {
+    "contract_version": "0.1.0-draft",
+    "unique_public_worlds": 3,
+    "private_source_configurations": 4,
+    "snapshot_checks_passed": true,
+    "new_context_generations": 0,
+    "new_simulator_executions": 0,
+    "new_campaign_attempts": 0,
+    "draft_contract_accepted_by_team": false,
+    "source_manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+    "exporter_sha256": "a1168354bd4e3cbbc475584fac181d3170a8abeb3b6fbc3b2cd7cb6f20eb58b5",
+    "snapshot_checks_count": 15
+  },
+  "review_materials": {
+    "requirements": 17,
+    "case_check_items": 40,
+    "pending_scope_records": 7,
+    "discrepancy_rows": 0,
+    "interpretation": "No recorded discrepancy is not a reviewed finding of no discrepancies."
+  },
+  "validation": {
+    "tests": 263,
+    "seconds": 13.85,
+    "result": "OK",
+    "nonfatal_warning": "closed-socket ResourceWarning retained",
+    "markdown_local_links_checked": 452,
+    "json_pointer_references_checked": 292,
+    "referenced_evidence_files": 116
+  },
+  "bundles": [
+    {
+      "directory": "local-runs/simulation-demo-20261204",
+      "manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+      "manifest_entries": 175,
+      "file_count": 176
+    },
+    {
+      "directory": "local-runs/meeting-coverage-20261204",
+      "manifest_sha256": "1f5d0ef5614854af8941770c123cf4b2865530a9116354a9d60466ddc5c08a94",
+      "manifest_entries": 144,
+      "file_count": 145
+    },
+    {
+      "directory": "local-runs/shared-contract-20261204-v03",
+      "manifest_sha256": "7cea95ce4c68aa00eaa53abba4a3fc19f1f0f27658a212b90d3fa6c0eeb1a8d3",
+      "manifest_entries": 22,
+      "file_count": 23
+    }
+  ]
+}

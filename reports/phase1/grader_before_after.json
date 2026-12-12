@@ -1,0 +1,29 @@
+{
+  "scope": "Pinned historical grader using unchanged current runtime and fixture generator; not a full historical package replay.",
+  "cases": [
+    {
+      "id": "R-trace-unknown_trace_event",
+      "expected_decision": "reject_grade",
+      "before_decision": "accept",
+      "after_decision": "reject_grade"
+    },
+    {
+      "id": "R-trace-extra_trace_key",
+      "expected_decision": "reject_grade",
+      "before_decision": "accept",
+      "after_decision": "reject_grade"
+    },
+    {
+      "id": "R-regression-na-forged-update-missing-date",
+      "expected_decision": "reject_grade",
+      "before_decision": "accept",
+      "after_decision": "reject_grade"
+    },
+    {
+      "id": "R-regression-na-forged-update-no-permission",
+      "expected_decision": "reject_grade",
+      "before_decision": "accept",
+      "after_decision": "reject_grade"
+    }
+  ]
+}

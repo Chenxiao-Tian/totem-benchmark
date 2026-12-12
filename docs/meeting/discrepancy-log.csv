@@ -1,0 +1,1 @@
+﻿discrepancy_id,requirement_id,check_id,case_id,bundle,evidence_path,json_pointer,evidence_sha256,observed,expected,impact,severity,reported_by,reported_at,assigned_to,status,proposed_resolution,new_revision,recheck_evidence,resolution,approved_by,approved_at

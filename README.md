@@ -1,4 +1,85 @@
-# Totem 动态组合 Benchmark & Eval 引擎 v1.2.0
+# Totem 动态组合 Benchmark & Eval 引擎 v1.5.0rc1
+
+## v1.5.0rc1：商业接入工程加固与严格验收
+
+[商业接入工程验收](docs/COMMERCIAL_READINESS.md)将外部进程资源边界、静态和动态盲审交接、原始证据审计与快照恢复加入可复演交付。当前用户已确认没有真实 Totem 接口；本版真实调用和独立人工评审均为 0，商业上线仍未批准。它是经工程检查的候选版，不能把 Simulation 结果表述为产品效果。
+
+```bash
+python3 scripts/run_commercial_readiness.py --out local-runs/commercial-new
+```
+
+命令生成完整会议复演、1 个静态审阅包中的 3 份公开世界、10 个动态首步包、运行前冻结的工程策略、两域证据审计、诊断不能冒充产品的负控和本地恢复记录。安装包增加 `totem-review` 和 `totem-evidence-audit`；[运行手册](docs/OPERATIONS.md)说明 POSIX 适配器、原始日志、恢复、隔离与版本回退。新的工程报告见 [验证报告](reports/commercial_readiness/REPORT.md)。旧评分、题单和历史证据保留，下面的旧版本数字仍只描述对应历史运行。
+
+## v1.4.1：会议交付自审与完整复演
+
+[本次自审](docs/meeting/DELIVERY_REVIEW.md)发现 v0.4 增强包漏带了原会议的共同数据、组合展示和验收实物；本版把这条主线与时间/诊断增强统一。使用 [十五分钟综合讲稿](docs/meeting/TALK_TRACK_15MIN.md) 展示来源、转换、组合、执行、时间变化和逐项验收。原四张任务卡和原 17 项验收表继续保留，新增 [时间审阅清单](docs/meeting/temporal-review-items.json)；所有人工结论仍 pending。
+
+```bash
+python3 scripts/run_meeting_delivery.py --out local-runs/meeting-delivery-new
+```
+
+这条命令在全新目录生成业务基线、共享投影、组合检查和时间/诊断证据，并校验各部分的成功状态、文件摘要与同源绑定；缺少必要部分不能就绪。CI 使用完整会议复演。它只产生工程材料，不能自动形成团队验收、真人语义认可或真实产品结论。时间协议的额外自审修补见 [Temporal 协议](docs/TEMPORAL_CONTEXT_PROTOCOL.md)，原冻结输入与历史评分保留。
+
+## v1.4.0：参考 MatrAIx，补强连续 Context 与可复核 Eval
+
+[v0.4 交付主线任务书](docs/PAE_UPGRADE_TASKBOOK.md)把 PersonalAgentEval v2 的公开结果转化为两项独立增强：[多时点 Context](docs/TEMPORAL_CONTEXT_PROTOCOL.md)和[能力/配对诊断](reports/pae_upgrade/REPORT.md)。[来源核查](docs/PAE_V2_FINDINGS.md)附官方数据摘要和复算脚本，区分完整解决率、部分分数、覆盖与不同时间口径。
+
+- 时间层使用 10 个作者化情境、每个 3 个观察点，候选只接收当前可见增量和自己的上一轮记忆。检查更正、撤回、迟到、重复、适用政策和授权变化；4 个规则模式共 40 episode attempts / 120 checkpoint attempts。
+- 分析层只读旧 campaign；保留计划/已尝试/已判分/适用分母、失败与未知值，按同实例/重复/政策配对，并按公开世界聚合。改期的 3 个实例仅含 2 份公开输入；环境变体不增加独立世界数。
+- 原 50+50 分数与历史运行保持原样，新时间 profile 不混入旧分数。规则计时不是产品延迟，不计算伪精度的置信区间或效率排名。真实 Totem 与独立人审仍为零。
+
+```bash
+python3 scripts/run_pae_upgrade.py --out local-runs/pae-upgrade-new
+```
+
+该入口在新目录复演四例模拟、分析结果并跑时间情境，打开 `index.html` 查看。若只读分析旧证据，增加 `--source-demo EXISTING_SIMULATION_DIR`，不会新建 campaign attempts。安装包也提供 `totem-temporal` 与 `totem-diagnostics`。十个情境是公开开发控制，尚不构成独立盲测；新时间协议也未串联跨观察点的业务动作。
+
+## 当前优先交付：Simulation会议验收
+
+本阶段已明确先做Simulation，真实Totem接口后续接入。首场景采用聚餐改期，第二场景采用票据修订与去重后的报销提交。运行下面的入口，可在新目录生成四个现有配方的逐步证据与离线索引；它包含相同公开输入、不同隐藏余位的反事实对照，以及缺写权限时的正确停止。
+
+```bash
+python3 scripts/run_simulation_demo.py --out local-runs/simulation-demo-new
+```
+
+详见[本期范围与验收](docs/SIMULATION_MAINLINE.md)及[PersonalAgentEval方法核对](docs/PAE_REFERENCE_NOTES.md)。演示使用内置规则和诊断控制，不报告真实Totem成绩；原人工校准与产品对照关口继续保留。
+
+### 本轮补齐的会议工作包
+
+[会议入口](docs/meeting/README.md)包含17项验收登记、四张八段任务卡（共40个检查点）、七个待审范围、分歧记录、决议模板和10分钟逐字讲稿。[会议需求矩阵](docs/meeting/MEETING_REQUIREMENTS.md)区分原记录、后续决定、v0.1建议与实际实现；[共享契约](docs/meeting/SHARED_CONTRACT.md)定义六类对象和各侧转换，保持同源数据与不同可见范围。全部人工结论仍为pending。
+
+```bash
+python3 scripts/build_meeting_coverage.py --out local-runs/meeting-coverage-new
+python3 scripts/build_shared_contract_sample.py --source local-runs/simulation-demo-new --out local-runs/shared-contract-new
+```
+
+组合补充是15个既有配置的reference checks（3单模块、12多模块），另有4个非法组合拒绝。共享导出从原演示读取3份公开world，完成15个有限快照检查，不新建Context或模拟执行。这些计数与原12个campaign attempts分开；不增加独立题、人审或真实Totem调用。新envelope用于契约审阅，当前候选协议仍接收原world；商家视图仅准备而未发送，授权用途/期限/撤销和条件Brief分支尚未建模。
+
+测得结果及完整性摘要见[会议准备报告](reports/meeting_readiness/REPORT.md)。公开仓库不含被忽略的原运行目录，逐项原证据应配合维护者交付包读取；完整包含答案与隐藏环境，不能作为候选输入或首次world-only独立审阅材料。
+
+
+## v1.3.0：第一阶段可审查的工程交付
+
+本版按《动态 Benchmark 交付主线任务书 v0.1》补齐正式契约、冻结题集构建、判分对抗校准、配对实验运行器和复现工具。原 v1.2.0 场景及模拟器继续复用。**本次交付仍是工程验证；人工审阅和真实 Totem 对照需要外部证据，不能由规则参考器代替。**
+
+- `docs/TASK_SPEC.md` / `COMPONENT_SPEC.md`：八段任务契约、18 个组件逐项依赖/冲突/公开私有变化及三个完整样例。
+- `python -m totem_bench.phase1 build --out NEW_DIR`：生成 48 个不同模块/约束配置；36 个开发配置执行参考检查，12 个候选留给后续独立复核。不同 seed 不计为新增语义；这些公开合成配置不等于独立人工盲测材料。
+- `python -m totem_bench.calibration --out NEW_DIR --baseline-revision 69a6c023`：运行 75 个预先声明的正负控制，保留完整证据与旧裁判前后对照。改期裁判升级 `1.1.1`，修复 N/A 分支伪造回写、未知轨迹事件与额外轨迹字段漏检；生成器和旧冻结实例不变。
+- `python -m totem_bench.campaign --config CONFIG --out NEW_DIR`：逐题、逐组、逐次保存全部 attempt；错误/超时无回退；记录配对结果、完整性、用量未知值和归因。A/B/C 诊断槽位不冒充 Without/With/Oracle。
+- `python -m totem_bench.http_adapter`：可配置的 Context HTTP 传输模板，已用本地 mock 验证；需要实际 Totem 接口和身份/版本证据后才构成真实接入。
+
+### 一条命令重现本轮工程证据
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/run_phase1.py --out local-runs/phase1-new
+```
+
+输出包含冻结公开输入与私有评估件、审阅表、版本与摘要、75 项校准、两域分别运行的三组诊断（2 次重复）、6 次故意失败的账本演练、全组件子集检查、配对 CSV/JSON/HTML 和 SQLite。仅 `frozen/instances/public` 与复核候选的 `instances/public` 可交给被测系统；整包是维护者资料。使用新目录，避免改写旧证据。
+
+验收状态与交接见 [交付主线](docs/DELIVERY_MAINLINE.md)、[独立审阅流程](docs/INDEPENDENT_REVIEW_PROTOCOL.md)、[配对协议](docs/CAMPAIGN_PROTOCOL.md)、[真实接入交接](docs/PRODUCT_HANDOFF.md)。实际运行结论以 `reports/phase1` 和重现目录中的记录为准。G0 的工程资产可供团队验收；G1 仍需要独立人工校准与独立材料；G2 仍需要真实 Totem 和公平 A/B/C 证据。程序不会自动宣布 G2 通过。
+
+## v1.2.0 既有基础
 
 本版把出题、Context 协议、模拟执行和评分接入统一场景接口。聚餐改期、会议改期和报销材料提交共用命令行、外部适配器、失败账本、数据库、版本管理与离线报告。新增报销场景有独立的材料、任务语义、模拟工具和评分器；原来的改期生成器、评分器及冻结实例保持原版本。
 

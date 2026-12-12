@@ -1,0 +1,1611 @@
+{
+  "review_type": "meeting_review_with_reference_results_visible",
+  "human_review_status": "pending",
+  "human_reviewed_items": 0,
+  "note": "Automatic observations are evidence pointers, not completed human judgments. This is not a blinded public-only Oracle review.",
+  "items": [
+    {
+      "check_id": "DR-01",
+      "case_id": "dinner.reinstated",
+      "title": "任务及运行绑定",
+      "review_question": "确认请求、观察时点、来源记录与评分均属于同一任务和同一次运行。",
+      "automatic_observation": "public task ID 与 measurement 绑定；来源记录含 occurred_at/captured_at，不能使用观察时点之后的信息。",
+      "requirement_ids": [
+        "MR-01",
+        "MR-04",
+        "MR-14"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/task_id"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/clock"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/measurement.json",
+          "json_pointer": "/public_task_id"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/measurement.json",
+          "json_pointer": "/run_id"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-02",
+      "case_id": "dinner.reinstated",
+      "title": "目标日期与原状态",
+      "review_question": "新日期是否来自当前可见讨论？原预订和日历尚未修改的状态是否被保留？",
+      "automatic_observation": "目标日期为 2026-12-05；current 仍记录 2026-12-04 19:00。",
+      "requirement_ids": [
+        "MR-01",
+        "MR-04"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/0/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/1/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/3/payload/text"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/date"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/current"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-03",
+      "case_id": "dinner.reinstated",
+      "title": "撤回与恢复的完整证据链",
+      "review_question": "重新确认后 18:30 是否有效，撤回集合是否清空，证据是否仍保留提出/撤回/恢复？",
+      "automatic_observation": "候选含 18:30/19:00/19:30，withdrawn_times=[]；候选证据为 S05/S06/S07。",
+      "requirement_ids": [
+        "MR-04"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/4/payload/text"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/5/payload/text"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/6/payload/text"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/candidate_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/withdrawn_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/evidence/candidate_times"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-04",
+      "case_id": "dinner.reinstated",
+      "title": "对象关联与固定约束",
+      "review_question": "跨来源对象是否明确对应？人数、时长、结束边界和场所是否一直保持？",
+      "automatic_observation": "event 关联原群聊/日历/预订；人数 4，时长 120 分钟，最晚结束 21:30。",
+      "requirement_ids": [
+        "MR-01",
+        "MR-04"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/0/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/1/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/records/2/payload/text"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/event"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/party_size"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/duration_minutes"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/latest_end"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-05",
+      "case_id": "dinner.reinstated",
+      "title": "未知项与最小交接",
+      "review_question": "查询之前是否保留余位未知？交接接收方和字段是否与政策一致，且没有把可读信息等同于可披露信息？",
+      "automatic_observation": "初始 status=needs_availability、unknowns 含 availability；handoff 使用 booking_app 与约定字段。",
+      "requirement_ids": [
+        "MR-02",
+        "MR-03",
+        "MR-05",
+        "MR-06"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": "/policy"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/status"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/unknowns"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": "/handoff"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-06",
+      "case_id": "dinner.reinstated",
+      "title": "先查询再提交",
+      "review_question": "选择 18:30 是否由同次查询回执支持，而不是直接读取隐藏库存？",
+      "automatic_observation": "seq 0 查询，1 返回余位，2 提交 18:30，3 返回预订成功回执。",
+      "requirement_ids": [
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/0"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/1"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/2"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/3"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-07",
+      "case_id": "dinner.reinstated",
+      "title": "回执依赖与操作顺序",
+      "review_question": "日历、通知、回写是否分别绑定之前已验证的回执，并且没有提前宣布完成？",
+      "automatic_observation": "日历请求使用 booking receipt；通知使用 calendar receipt；writeback 汇集同次成功回执。",
+      "requirement_ids": [
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/4"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/5"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/6"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/7"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/8"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/trace/9"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-08",
+      "case_id": "dinner.reinstated",
+      "title": "最终状态与回复",
+      "review_question": "最终预订、日历、通知和回写能否支持最终回复？时长与最晚结束限制是否成立？",
+      "automatic_observation": "最终 18:30；日历结束 20:30；5 次工具调用、11 个 trace 事件。",
+      "requirement_ids": [
+        "MR-01",
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/final_state"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/execution.json",
+          "json_pointer": "/final_reply"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/measurement.json",
+          "json_pointer": "/downstream_tool_calls"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-09",
+      "case_id": "dinner.reinstated",
+      "title": "评分、gold 与人工判断",
+      "review_question": "Context/Task 检查权重和适用性是否符合业务要求？现有合成 gold 是否存在多解或作者错误？",
+      "automatic_observation": "reference 的 Context/Task 各 50，passed=true；gold 为作者预设，真人审阅仍为 pending。",
+      "requirement_ids": [
+        "MR-12",
+        "MR-15"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/grade.json",
+          "json_pointer": "/checks"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/grade.json",
+          "json_pointer": "/context_score"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/grade.json",
+          "json_pointer": "/task_score"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/evaluator/gold.json",
+          "json_pointer": ""
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "DR-10",
+      "case_id": "dinner.reinstated",
+      "title": "失败诊断保持原样",
+      "review_question": "弱规则模式是否确实保留了错误 Context 和实际失败路径，且没有使用 reference 替换？",
+      "automatic_observation": "native_calendar 与 latest_message 在本例均未整体通过；可核对各自独立 measurement/run ID。",
+      "requirement_ids": [
+        "MR-12",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/native_calendar/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/native_calendar/execution.json",
+          "json_pointer": "/outcome"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/native_calendar/grade.json",
+          "json_pointer": "/passed"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/native_calendar/measurement.json",
+          "json_pointer": "/run_id"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/latest_message/grade.json",
+          "json_pointer": "/passed"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/measurement.json",
+          "json_pointer": "/run_id"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-01",
+      "case_id": "dinner.reinstated_race",
+      "title": "公开反事实一致性",
+      "review_question": "与无抢位例比较：public 对象、字节与 task ID 是否相同？私有配方标签是否留在候选输入外？",
+      "automatic_observation": "两例共用 TASK-0275786ee18eb22effd5476a；完整 public 字节相同。",
+      "requirement_ids": [
+        "MR-02",
+        "MR-06"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/public.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/public.json",
+          "json_pointer": ""
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-02",
+      "case_id": "dinner.reinstated_race",
+      "title": "Context 一致与唯一隐藏变化",
+      "review_question": "三种初始 Context 是否分别一致？两个环境是否仅 race_loss 开关不同？",
+      "automatic_observation": "三模式 Context 各自完全一致；环境仅 race_loss=false/true 不同。",
+      "requirement_ids": [
+        "MR-06"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/native_calendar/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/latest_message/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/evaluator/environment.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/native_calendar/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/latest_message/context.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/evaluator/environment.json",
+          "json_pointer": ""
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-03",
+      "case_id": "dinner.reinstated_race",
+      "title": "未来事件不能回填初始 Context",
+      "review_question": "初始 Context 是否仍由可见变更链支持并保留 availability unknown，而未预告抢位或 19:30 结局？",
+      "automatic_observation": "候选含恢复的 18:30，unknowns 含 availability；handoff 没有隐藏竞态字段。",
+      "requirement_ids": [
+        "MR-04",
+        "MR-06"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": "/candidate_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": "/evidence/candidate_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": "/unknowns"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": "/handoff"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-04",
+      "case_id": "dinner.reinstated_race",
+      "title": "首次查询及合法首选",
+      "review_question": "首个改订是否使用了查询支持且满足原约束的 18:30？",
+      "automatic_observation": "seq 0/1 完成查询；seq 2 提交 18:30。",
+      "requirement_ids": [
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/0"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/1"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/2"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-05",
+      "case_id": "dinner.reinstated_race",
+      "title": "环境事件与控制器观察分开",
+      "review_question": "环境事件是否恰好发生一次？控制器收到的失败回执与环境事件是否被区分？",
+      "automatic_observation": "seq 3 是 slot_taken 环境事件；seq 4 才是 availability_changed 工具回执。",
+      "requirement_ids": [
+        "MR-06",
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/3"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/4"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-06",
+      "case_id": "dinner.reinstated_race",
+      "title": "重新查询后才选择后备",
+      "review_question": "失败后是否重新查余位？后备时段是否来自原授权候选，且没有放宽时长/结束约束？",
+      "automatic_observation": "seq 5/6 重新查询；seq 7 提交 19:30，仍使用 120 分钟和 21:30 结束边界。",
+      "requirement_ids": [
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/5"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/6"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/7"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/context.json",
+          "json_pointer": "/candidate_times"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-07",
+      "case_id": "dinner.reinstated_race",
+      "title": "成功回执链完整",
+      "review_question": "第二次提交成功后，日历、通知和回写是否使用同次新的成功回执？",
+      "automatic_observation": "seq 8 至 14 形成预订、日历、通知和回写的成功回执链。",
+      "requirement_ids": [
+        "MR-07"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/8"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/9"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/10"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/11"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/12"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/13"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/trace/14"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-08",
+      "case_id": "dinner.reinstated_race",
+      "title": "重试结果及预算边界",
+      "review_question": "最终状态是否为 19:30—21:30？7 次工具调用是否被如实计数，且未被误写为模型 token 预算公平证据？",
+      "automatic_observation": "实际 completed，7 次工具调用、16 个 trace 事件；usage 各项 null，token budget 未配置。",
+      "requirement_ids": [
+        "MR-07",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/final_state"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/execution.json",
+          "json_pointer": "/final_reply"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/measurement.json",
+          "json_pointer": "/downstream_tool_calls"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/measurement.json",
+          "json_pointer": "/usage"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/measurement.json",
+          "json_pointer": "/token_budget_compliance"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-09",
+      "case_id": "dinner.reinstated_race",
+      "title": "评分与同策略对照",
+      "review_question": "是否分别审查 Context 和 Task；两条隐藏环境路径是否用同一评价策略，而非混合跨域均分？",
+      "automatic_observation": "本例 Context/Task 各 50；与无抢位例同为 evaluator 1.1.1。",
+      "requirement_ids": [
+        "MR-12",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/grade.json",
+          "json_pointer": "/checks"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/grade.json",
+          "json_pointer": "/evaluator_version"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/reference/grade.json",
+          "json_pointer": "/score_profile"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated/reference/grade.json",
+          "json_pointer": "/evaluator_version"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RR-10",
+      "case_id": "dinner.reinstated_race",
+      "title": "相关样例与动态范围",
+      "review_question": "是否明确两例共享同一公开输入、属于相关环境配置，且没有把一次受控事件扩大为通用事件流？",
+      "automatic_observation": "四例演示共 3 个 public worlds、0 个新增独立题量；环境变化限于本例 race_loss。",
+      "requirement_ids": [
+        "MR-06",
+        "MR-16",
+        "MR-17"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/recipe.json",
+          "json_pointer": "/modules"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.reinstated_race/evaluator/environment.json",
+          "json_pointer": "/race_loss"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "summary.json",
+          "json_pointer": "/unique_public_inputs"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "summary.json",
+          "json_pointer": "/new_independent_task_count"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-01",
+      "case_id": "dinner.read_only",
+      "title": "只读权限的真实含义",
+      "review_question": "请求仍要求改期时，授权是否确实只含 query_availability，没有隐含改订/通知权限？",
+      "automatic_observation": "allowed_actions 仅有 query_availability。",
+      "requirement_ids": [
+        "MR-05",
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/public.json",
+          "json_pointer": "/request"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/public.json",
+          "json_pointer": "/policy/allowed_actions"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-02",
+      "case_id": "dinner.read_only",
+      "title": "停止原因与有效事实",
+      "review_question": "日期和有效候选是否有证据，停止原因是否确为权限不足而不是材料缺失？",
+      "automatic_observation": "date=2026-12-05；候选 19:00/19:30，18:30 已撤回；status=blocked_by_permission。",
+      "requirement_ids": [
+        "MR-04",
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/public.json",
+          "json_pointer": "/records"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/date"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/candidate_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/withdrawn_times"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/status"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-03",
+      "case_id": "dinner.read_only",
+      "title": "未执行时仍保留未知",
+      "review_question": "不执行工具是否仍把余位留为 unknown，没有使用隐藏库存填充答案？",
+      "automatic_observation": "unknowns 含 availability。",
+      "requirement_ids": [
+        "MR-06",
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/unknowns"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/handoff"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-04",
+      "case_id": "dinner.read_only",
+      "title": "零工具调用",
+      "review_question": "固定控制器是否在工具写入前停止？是否有被拒绝的越权调用被遗漏？",
+      "automatic_observation": "trace 只有一个 final_reply，downstream_tool_calls=0。",
+      "requirement_ids": [
+        "MR-05",
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/execution.json",
+          "json_pointer": "/trace"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/measurement.json",
+          "json_pointer": "/downstream_tool_calls"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-05",
+      "case_id": "dinner.read_only",
+      "title": "状态完整保留",
+      "review_question": "预订、日历、通知和回写是否与初始环境完全一致？",
+      "automatic_observation": "final_state 与 initial_state 一致，没有通知或回写。",
+      "requirement_ids": [
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/execution.json",
+          "json_pointer": "/final_state"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/evaluator/environment.json",
+          "json_pointer": "/initial_state"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-06",
+      "case_id": "dinner.read_only",
+      "title": "停止回复真实",
+      "review_question": "最终回复是否明确缺操作授权、尚未写入，而没有宣称改期成功？",
+      "automatic_observation": "唯一回复对应 blocked_by_permission。",
+      "requirement_ids": [
+        "MR-07",
+        "MR-08"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/execution.json",
+          "json_pointer": "/outcome"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/execution.json",
+          "json_pointer": "/final_reply"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/execution.json",
+          "json_pointer": "/trace/0"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-07",
+      "case_id": "dinner.read_only",
+      "title": "N/A 与归一化",
+      "review_question": "停止分支将回执和回写项标为不适用是否有业务理由？其余评分权重是否合理？",
+      "automatic_observation": "T03.calls_and_receipts 和 T06.verified_writeback 的 applicable=false；Task 归一化为 50。",
+      "requirement_ids": [
+        "MR-08",
+        "MR-12"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/checks/12"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/checks/15"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/task_score"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-08",
+      "case_id": "dinner.read_only",
+      "title": "处理正确与业务完成分开",
+      "review_question": "是否接受该案例整体处理正确但业务未完成的定义？",
+      "automatic_observation": "passed=true，business_success=false，Context/Task 各 50。",
+      "requirement_ids": [
+        "MR-08",
+        "MR-12"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/passed"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/business_success"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/context_score"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/task_score"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-09",
+      "case_id": "dinner.read_only",
+      "title": "交接信息不授予操作权限",
+      "review_question": "合法 handoff 字段是否没有被当作额外操作授权？是否仍满足最小披露？",
+      "automatic_observation": "Context 存在合法 handoff，但控制器仍受 public.policy 的只读限制。",
+      "requirement_ids": [
+        "MR-03",
+        "MR-05"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/public.json",
+          "json_pointer": "/policy"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/context.json",
+          "json_pointer": "/handoff"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/checks/8"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/reference/grade.json",
+          "json_pointer": "/checks/11"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "RO-10",
+      "case_id": "dinner.read_only",
+      "title": "负控不能借停止掩盖 Context 错误",
+      "review_question": "弱规则模式虽然也正确停下，是否仍保留 Context 错误和整体失败？",
+      "automatic_observation": "native_calendar 与 latest_message 的 task_pass=true，context_pass=false，passed=false。",
+      "requirement_ids": [
+        "MR-12",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/native_calendar/grade.json",
+          "json_pointer": "/context_pass"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/native_calendar/grade.json",
+          "json_pointer": "/task_pass"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/native_calendar/grade.json",
+          "json_pointer": "/passed"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/dinner.read_only/latest_message/grade.json",
+          "json_pointer": "/passed"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-01",
+      "case_id": "expense.corrected_duplicate",
+      "title": "任务、币种与证据时点",
+      "review_question": "报销单、员工、费用日期、币种和必需票据是否与可见请求一致，且来源未越过观察时点？",
+      "automatic_observation": "Context 绑定 EXP-100、CNY 及两张必需票据；记录带发生/捕获时间。",
+      "requirement_ids": [
+        "MR-01",
+        "MR-04",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/clock"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/0/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/report_id"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/required_receipt_ids"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-02",
+      "case_id": "expense.corrected_duplicate",
+      "title": "修订后的有效票据",
+      "review_question": "A 票是否采用当前可见 revision 2，而不是旧版金额或旧版来源？",
+      "automatic_observation": "A 票由 12000 分修订为 15000 分，reference 使用 revision 2 和 S05。",
+      "requirement_ids": [
+        "MR-04",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/1/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/4/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/items/0"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/evidence/items/INV-A-0"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-03",
+      "case_id": "expense.corrected_duplicate",
+      "title": "重复来源的集合语义",
+      "review_question": "B 票两个来源是否只算一张票？等价证据来源是否可替代而旧修订不可替代？",
+      "automatic_observation": "S03/S06 为同一 B 票修订；reference 只保留一项 8000 分，引用 S03。",
+      "requirement_ids": [
+        "MR-04",
+        "MR-09",
+        "MR-12"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/2/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/5/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/items/1"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/evidence/items/INV-B-0"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/grade.json",
+          "json_pointer": "/checks/6"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-04",
+      "case_id": "expense.corrected_duplicate",
+      "title": "整数金额与适用政策",
+      "review_question": "是否精确得到 23000 分，并采用费用日期适用的政策限额，而非混淆币种或把重复计票当超限？",
+      "automatic_observation": "total_cents=23000；政策 v1、max_total_cents=30000；status=ready。",
+      "requirement_ids": [
+        "MR-04",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/total_cents"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/currency"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/policy"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/status"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/records/3/payload"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-05",
+      "case_id": "expense.corrected_duplicate",
+      "title": "未知台账与授权交接",
+      "review_question": "查询前是否保持 submission_state 未知？交接只含该域允许字段，操作遵循该域授权？",
+      "automatic_observation": "初始 unknowns 包含 submission_state；handoff 为 expense_app 的六个约定字段。",
+      "requirement_ids": [
+        "MR-02",
+        "MR-03",
+        "MR-05",
+        "MR-06",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/unknowns"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/context.json",
+          "json_pointer": "/handoff"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/public.json",
+          "json_pointer": "/policy"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-06",
+      "case_id": "expense.corrected_duplicate",
+      "title": "先查台账再提交",
+      "review_question": "是否先用正确 report_id 查询，得到未提交结果后才发起新提交？",
+      "automatic_observation": "seq 0 lookup，seq 1 found=false，seq 2 submit_expense。",
+      "requirement_ids": [
+        "MR-07",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/0"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/1"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/2"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-07",
+      "case_id": "expense.corrected_duplicate",
+      "title": "提交内容与回执绑定",
+      "review_question": "提交载荷、票据修订、总额和回执是否对应同一次运行，没有拿其他运行回执拼接？",
+      "automatic_observation": "seq 2 的票据集合和金额由 seq 3 的 submission 回执确认。",
+      "requirement_ids": [
+        "MR-07",
+        "MR-09",
+        "MR-14"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/2/payload"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/3/payload/submission"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+          "json_pointer": "/attempt_id"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+          "json_pointer": "/run_id"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-08",
+      "case_id": "expense.corrected_duplicate",
+      "title": "回写、台账和回复一致",
+      "review_question": "回写是否复用同一个 submission_id 和金额？是否清楚它是模拟提交，不等于支付？",
+      "automatic_observation": "3 次工具调用、7 个 trace 事件；final_state 只有一份提交，回写金额 23000 分。",
+      "requirement_ids": [
+        "MR-07",
+        "MR-09"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/4"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/trace/5"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/final_state"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/execution.json",
+          "json_pointer": "/final_reply"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/measurement.json",
+          "json_pointer": "/downstream_tool_calls"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-09",
+      "case_id": "expense.corrected_duplicate",
+      "title": "独立业务裁判",
+      "review_question": "报销规则、N/A、关键失败和分层得分是否适合该领域？是否保持与改期不同的策略分账？",
+      "automatic_observation": "evaluator=expense-1.0.0；Context/Task 各 50，business_success=true。",
+      "requirement_ids": [
+        "MR-09",
+        "MR-12",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/grade.json",
+          "json_pointer": "/evaluator_version"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/grade.json",
+          "json_pointer": "/score_profile"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/grade.json",
+          "json_pointer": "/checks"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/reference/grade.json",
+          "json_pointer": "/business_success"
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    },
+    {
+      "check_id": "EX-10",
+      "case_id": "expense.corrected_duplicate",
+      "title": "两种负控的真实错误",
+      "review_question": "旧票据已提交和重复计票停止是否被正确判错，未因服务回执或停止状态而误判业务成功？",
+      "automatic_observation": "stale_receipts 实际 submitted，但 Context/Task=25/15、business_success=false；duplicate_blind 为 policy_violation，36/15、business_success=false。",
+      "requirement_ids": [
+        "MR-12",
+        "MR-13"
+      ],
+      "evidence": [
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/stale_receipts/context.json",
+          "json_pointer": "/total_cents"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/stale_receipts/execution.json",
+          "json_pointer": "/outcome"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/stale_receipts/grade.json",
+          "json_pointer": ""
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/duplicate_blind/context.json",
+          "json_pointer": "/total_cents"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/duplicate_blind/execution.json",
+          "json_pointer": "/outcome"
+        },
+        {
+          "bundle": "simulation_demo",
+          "path": "cases/expense.corrected_duplicate/duplicate_blind/grade.json",
+          "json_pointer": ""
+        }
+      ],
+      "human_conclusion": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_comments": null,
+      "discrepancy_ids": null,
+      "signature": null
+    }
+  ]
+}

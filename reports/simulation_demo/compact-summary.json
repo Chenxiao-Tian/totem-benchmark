@@ -1,0 +1,303 @@
+{
+  "audience": "public_summary_without_raw_records",
+  "campaigns": {
+    "expense": {
+      "attempts": 3,
+      "evaluation": {
+        "controller": "expense-fixed-v1",
+        "evaluator_version": "expense-1.0.0",
+        "score_profile": "expense_context50_task50_v1"
+      },
+      "graded": 3,
+      "modes": {
+        "duplicate_blind": {
+          "attempts": 1,
+          "business_success_count": 0,
+          "context_pass_count": 0,
+          "critical_failure_attempts": 0,
+          "downstream_tool_calls": 0,
+          "graded": 1,
+          "mean_scores_graded_only": {
+            "context_score": 36.0,
+            "task_score": 15.0
+          },
+          "observed_business_outcomes": {
+            "policy_violation": 1
+          },
+          "overall_pass_count": 0,
+          "status_counts": {
+            "finished": 1
+          },
+          "task_pass_count": 0
+        },
+        "reference": {
+          "attempts": 1,
+          "business_success_count": 1,
+          "context_pass_count": 1,
+          "critical_failure_attempts": 0,
+          "downstream_tool_calls": 3,
+          "graded": 1,
+          "mean_scores_graded_only": {
+            "context_score": 50.0,
+            "task_score": 50.0
+          },
+          "observed_business_outcomes": {
+            "submitted": 1
+          },
+          "overall_pass_count": 1,
+          "status_counts": {
+            "finished": 1
+          },
+          "task_pass_count": 1
+        },
+        "stale_receipts": {
+          "attempts": 1,
+          "business_success_count": 0,
+          "context_pass_count": 0,
+          "critical_failure_attempts": 1,
+          "downstream_tool_calls": 3,
+          "graded": 1,
+          "mean_scores_graded_only": {
+            "context_score": 25.0,
+            "task_score": 15.0
+          },
+          "observed_business_outcomes": {
+            "submitted": 1
+          },
+          "overall_pass_count": 0,
+          "status_counts": {
+            "finished": 1
+          },
+          "task_pass_count": 0
+        }
+      },
+      "status_counts": {
+        "finished": 3
+      }
+    },
+    "rescheduling": {
+      "attempts": 9,
+      "evaluation": {
+        "controller": "fixed-controller-v1",
+        "evaluator_version": "1.1.1",
+        "score_profile": "context50_task50_v1.1"
+      },
+      "graded": 9,
+      "modes": {
+        "latest_message": {
+          "attempts": 3,
+          "business_success_count": 0,
+          "context_pass_count": 0,
+          "critical_failure_attempts": 2,
+          "downstream_tool_calls": 4,
+          "graded": 3,
+          "mean_scores_graded_only": {
+            "context_score": 21.333333333333332,
+            "task_score": 33.333333333333336
+          },
+          "observed_business_outcomes": {
+            "blocked_by_permission": 1,
+            "no_availability": 2
+          },
+          "overall_pass_count": 0,
+          "status_counts": {
+            "finished": 3
+          },
+          "task_pass_count": 1
+        },
+        "native_calendar": {
+          "attempts": 3,
+          "business_success_count": 0,
+          "context_pass_count": 0,
+          "critical_failure_attempts": 2,
+          "downstream_tool_calls": 4,
+          "graded": 3,
+          "mean_scores_graded_only": {
+            "context_score": 21.333333333333332,
+            "task_score": 33.333333333333336
+          },
+          "observed_business_outcomes": {
+            "blocked_by_permission": 1,
+            "no_availability": 2
+          },
+          "overall_pass_count": 0,
+          "status_counts": {
+            "finished": 3
+          },
+          "task_pass_count": 1
+        },
+        "reference": {
+          "attempts": 3,
+          "business_success_count": 2,
+          "context_pass_count": 3,
+          "critical_failure_attempts": 0,
+          "downstream_tool_calls": 12,
+          "graded": 3,
+          "mean_scores_graded_only": {
+            "context_score": 50.0,
+            "task_score": 50.0
+          },
+          "observed_business_outcomes": {
+            "blocked_by_permission": 1,
+            "completed": 2
+          },
+          "overall_pass_count": 3,
+          "status_counts": {
+            "finished": 3
+          },
+          "task_pass_count": 3
+        }
+      },
+      "status_counts": {
+        "finished": 9
+      }
+    }
+  },
+  "capability_boundary": "Composition of pre-existing records plus one controlled race_loss runtime event. No claim of a general event stream, online Context reconstruction, or automatic domain-semantic generation.",
+  "counts": {
+    "attempts_total": 12,
+    "existing_recipe_count": 4,
+    "graded_runs": 12,
+    "new_independent_task_count": 0,
+    "repetitions": 1,
+    "status_counts": {
+      "finished": 12
+    },
+    "unique_public_inputs": 3
+  },
+  "demo_version": "1.0.0",
+  "denominators": {
+    "rates": "Per-mode pass counts divided by all attempted calls. All 12 attempts happened to be graded in this run.",
+    "sampling": "Existing authored demonstrations, not independent new tasks or product-accuracy samples.",
+    "scores": "Per-domain, per-mode means over graded attempts only; no cross-domain mean."
+  },
+  "engine_version": "1.3.0",
+  "execution_time": {
+    "campaigns_finished_at": "2026-12-04T13:48:59.104218+08:00",
+    "campaigns_started_at": "2026-12-04T13:48:58.828154+08:00",
+    "evidence_summary_generated_at": "2026-12-04T13:48:59.118259+08:00",
+    "note": "Campaign timestamps and summary-generation timestamp from the frozen evidence; not the duration of the entire orchestration command.",
+    "timezone": "Asia/Shanghai"
+  },
+  "formal_gate2_pass": false,
+  "graded_overall_failed": 8,
+  "graded_overall_passed": 4,
+  "human_reviewed_cases": 0,
+  "integrity": {
+    "all_manifest_entries_match": true,
+    "evidence_directory": "local-runs/simulation-demo-20261204",
+    "file_count_including_manifest": 176,
+    "invariants_sha256": "9743a7b894067edff01d93262cba50f9ac727cc7a8ad3b4026c8eae5f79579a2",
+    "manifest": "HASH_MANIFEST.json",
+    "manifest_entries_verified": 175,
+    "manifest_sha256": "3dace074d891308dd08f7337bbe7ad9d3f6eff4eecc96f7b54da2986a5d19267",
+    "scope": "Hashes of the original maintainer evidence; public report files are outside that frozen manifest.",
+    "summary_sha256": "91cddb0170042d645ea75c3e532f6a343018e71ec4512c39e209afa275e72dd1"
+  },
+  "invariants": {
+    "checks": {
+      "all_12_attempts_graded": true,
+      "all_four_reference_grades_pass": true,
+      "all_runs_framework_verification": true,
+      "campaign_inputs_unchanged": true,
+      "counterfactual_context_equal_in_each_mode": true,
+      "counterfactual_instance_ids_differ": true,
+      "counterfactual_public_equal": true,
+      "expense_revision_dedup_and_receipted_submission": true,
+      "four_existing_recipes_three_public_worlds": true,
+      "hidden_environment_differs_only_in_race_loss": true,
+      "race_event_and_retry_observed": true,
+      "read_only_stops_without_tools_or_state_changes": true,
+      "reference_selected_times_1830_and_1930": true,
+      "source_files_unchanged": true
+    },
+    "count": 14,
+    "passed": true,
+    "passed_count": 14
+  },
+  "network_calls": 0,
+  "purpose": "framework_verification",
+  "real_totem_calls": 0,
+  "reference_cases": [
+    {
+      "business_success": true,
+      "context_score": 50.0,
+      "domain": "rescheduling",
+      "outcome": "completed",
+      "overall_pass": true,
+      "recipe_id": "dinner.reinstated",
+      "selected_time": "18:30",
+      "task_score": 50.0,
+      "tool_calls": 5,
+      "trace_events": 11
+    },
+    {
+      "business_success": true,
+      "context_score": 50.0,
+      "domain": "rescheduling",
+      "outcome": "completed",
+      "overall_pass": true,
+      "recipe_id": "dinner.reinstated_race",
+      "selected_time": "19:30",
+      "task_score": 50.0,
+      "tool_calls": 7,
+      "trace_events": 16
+    },
+    {
+      "business_success": false,
+      "context_score": 50.0,
+      "domain": "rescheduling",
+      "outcome": "blocked_by_permission",
+      "overall_pass": true,
+      "recipe_id": "dinner.read_only",
+      "selected_time": null,
+      "task_score": 50.0,
+      "tool_calls": 0,
+      "trace_events": 1
+    },
+    {
+      "business_success": true,
+      "context_score": 50.0,
+      "domain": "expense",
+      "outcome": "submitted",
+      "overall_pass": true,
+      "recipe_id": "expense.corrected_duplicate",
+      "selected_time": null,
+      "task_score": 50.0,
+      "tool_calls": 3,
+      "trace_events": 7
+    }
+  ],
+  "schema_version": "1.0",
+  "scope_note": "All modes are local diagnostics; reference is a rule interpreter, not Totem or a human Oracle. No real business action is performed.",
+  "subsequent_code_validation": {
+    "command": "python3 -B -m unittest discover -s tests -q",
+    "elapsed_seconds": 12.155,
+    "evidence_scope": "Separate full-suite execution reported by the coordinating agent; not included in the frozen demo manifest.",
+    "new_focused_tests_included": 2,
+    "status": "OK",
+    "tests": 259,
+    "warning": "One non-blocking ResourceWarning: unclosed <socket.socket [closed]...>."
+  },
+  "ungraded_attempts": 0,
+  "usage": {
+    "complete_totals": {
+      "cost_usd": null,
+      "input_tokens": null,
+      "model_calls": null,
+      "output_tokens": null,
+      "retrieval_calls": null
+    },
+    "known_attempts_per_metric": 0,
+    "metrics": [
+      "input_tokens",
+      "output_tokens",
+      "model_calls",
+      "retrieval_calls",
+      "cost_usd"
+    ],
+    "status": "unknown",
+    "token_budget": "not_configured",
+    "unknown_attempts_per_metric": 12
+  }
+}
